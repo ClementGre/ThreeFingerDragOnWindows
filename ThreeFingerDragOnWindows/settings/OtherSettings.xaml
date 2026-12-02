@@ -16,8 +16,7 @@
                     Spacing="5">
 
 
-            <wuc:SettingsCard Header="Run at startup"
-                              Description="ThreeFingerDragOnWindows will launch automatically."
+            <wuc:SettingsCard x:Uid="Other_RunAtStartup"
                               HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily},
                                                                     Glyph=&#xF83E;}">
                 <ToggleSwitch x:Name="RunAtStartup"
@@ -31,15 +30,14 @@
                      Severity="Informational" />
 
             <InfoBar
-                Title="The app is set to run with administrator privileges. The start task of the task manager is then disabled. Another task is registered in the task scheduler to start the app without the UAC prompt."
+                x:Uid="Other_ElevatedStartupInfo"
                 x:Name="ElevatedStartupInformation"
                 IsClosable="False"
                 IsOpen="True"
                 Severity="Informational" />
 
 
-            <wuc:SettingsCard Header="Run as administrator"
-                              Description="If the app is not running as an administrator, the dragging process will not function when a window with administrator privileges is in focus."
+            <wuc:SettingsCard x:Uid="Other_RunAsAdmin"
                               HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily},
                                                                     Glyph=&#xE7EF;}">
                 <ToggleSwitch x:Name="RunElevated" Toggled="RunElevated_Toggled"
@@ -51,55 +49,73 @@
                      IsOpen="True"
                      Severity="Informational" />
 
-            <wuc:SettingsCard Header="Show system tray icon"
-                              Description="Show the app icon in the taskbar notification area. If hidden, launch the app again to reopen Settings."
+            <wuc:SettingsCard x:Uid="Other_ShowTrayIcon"
                               HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xE75B;}">
                 <ToggleSwitch x:Name="ShowSystemTrayIcon"
                               IsOn="{x:Bind ShowSystemTrayIconProperty, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             </wuc:SettingsCard>
 
-            <wuc:SettingsCard Header="Record logs"
-                              Description="To record logs, enable logging, reproduce the issue you are having, disable logging, save the file and add it to a GitHub issue. The log file contains only the last 10000 lines of logs."
+            <wuc:SettingsCard x:Uid="Other_Language"
+                              HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xE774;}">
+                <ComboBox x:Name="LanguageComboBox"
+                          MinWidth="240"
+                          SelectionChanged="LanguageComboBox_SelectionChanged">
+                    <ComboBoxItem x:Uid="Other_LanguageSystem" Tag="" />
+                    <ComboBoxItem Content="English" Tag="en-US" />
+                    <ComboBoxItem Content="简体中文" Tag="zh-CN" />
+                    <ComboBoxItem Content="繁體中文" Tag="zh-TW" />
+                    <ComboBoxItem Content="Français" Tag="fr-FR" />
+                    <ComboBoxItem Content="日本語" Tag="ja-JP" />
+                </ComboBox>
+            </wuc:SettingsCard>
+            <InfoBar x:Uid="Other_LanguageRestartInfo"
+                     x:Name="LanguageRestartInfo"
+                     Visibility="Collapsed"
+                     IsClosable="False"
+                     IsOpen="True"
+                     Severity="Informational" />
+
+            <wuc:SettingsCard x:Uid="Other_RecordLogs"
                               HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xE8E5;}">
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="10">
                     <ToggleSwitch x:Name="RecordLogs" IsOn="{x:Bind RecordLogsProperty, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                    <Button x:Name="SaveLogsButton" Content="Save log file" Click="SaveLogsButton_Click" />
+                    <Button x:Uid="Other_SaveLogsButton" x:Name="SaveLogsButton" Click="SaveLogsButton_Click" />
                 </StackPanel>
 
             </wuc:SettingsCard>
 
 
-            <wuc:SettingsGroup Header="About">
+            <wuc:SettingsGroup x:Uid="Other_AboutGroup">
                 <wuc:SettingsGroup.Items>
-                    <wuc:SettingsExpander Description="© 2023-2025. All rights reserved."
+                    <wuc:SettingsExpander x:Uid="Other_AboutCopyright"
                                           Header="ThreeFingerDragOnWindows">
                         <wuc:SettingsExpander.HeaderIcon>
                             <BitmapIcon ShowAsMonochrome="False"
                                         UriSource="ms-appx:///Assets/icon-52.png" />
                         </wuc:SettingsExpander.HeaderIcon>
 
-                        <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        <TextBlock x:Name="VersionText"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                    IsTextSelectionEnabled="True"
-                                   Style="{StaticResource CaptionTextBlockStyle}"
-                                   Text="Version 2.0.7.0" />
+                                   Style="{StaticResource CaptionTextBlockStyle}" />
 
                         <wuc:SettingsExpander.Items>
                             <wuc:SettingsCard HorizontalContentAlignment="Left"
                                               ContentAlignment="Left">
                                 <StackPanel Margin="-12,0,0,0"
                                             Orientation="Vertical">
-                                    <HyperlinkButton Content="GitHub repository"
+                                    <HyperlinkButton x:Uid="Other_GitHubRepo"
                                                      NavigateUri="https://github.com/ClementGre/ThreeFingerDragOnWindows"
                                                      Margin="0,0,0,5" />
-                                    <HyperlinkButton Content="Donate with Paypal"
+                                    <HyperlinkButton x:Uid="Other_DonatePaypal"
                                                      NavigateUri="https://www.paypal.com/paypalme/themsou" />
                                 </StackPanel>
                             </wuc:SettingsCard>
                         </wuc:SettingsExpander.Items>
                     </wuc:SettingsExpander>
-                    <HyperlinkButton Margin="0,8,0,0"
-                                     Content="Open GitHub issue"
+                    <HyperlinkButton x:Uid="Other_OpenGitHubIssue"
+                                     Margin="0,8,0,0"
                                      NavigateUri="https://github.com/ClementGre/ThreeFingerDragOnWindows/issues/new" />
                 </wuc:SettingsGroup.Items>
             </wuc:SettingsGroup>

@@ -13,8 +13,7 @@
             <XamlUICommand
                 x:Uid="Taskbar_Menu_QuitApp"
                 x:Key="QuitAppCommand"
-                ExecuteRequested="QuitApp"
-                Label="Quit App">
+                ExecuteRequested="QuitApp">
                 <XamlUICommand.IconSource>
                     <SymbolIconSource Symbol="Cancel" />
                 </XamlUICommand.IconSource>
@@ -22,8 +21,7 @@
             <XamlUICommand
                 x:Uid="Taskbar_Menu_OpenSettingsWindow"
                 x:Key="OpenSettingsWindowCommand"
-                ExecuteRequested="OpenSettingsWindow"
-                Label="Open Settings Window">
+                ExecuteRequested="OpenSettingsWindow">
                 <XamlUICommand.IconSource>
                     <SymbolIconSource Symbol="Setting" />
                 </XamlUICommand.IconSource>
@@ -32,7 +30,6 @@
 
         <tb:TaskbarIcon
             x:Name="TaskbarIcon"
-            ToolTipText="Click to open ThreeFingerDragOnWindows' settings window."
             IconSource="ms-appx:///Assets/icon.ico"
             MenuActivation="RightClick"
             NoLeftClickDelay="True"

@@ -78,6 +78,7 @@ public class SettingsData{
         DISABLE_ELEVATED_RUN_WITH_STARTUP,
         ENABLE_ELEVATED_STARTUP,
         DISABLE_ELEVATED_STARTUP,
+        OPEN_OTHER_SETTINGS,
     }
 
     public StartupActionType StartupAction { get; set; } = StartupActionType.NONE;
@@ -87,6 +88,8 @@ public class SettingsData{
     public bool ShowSystemTrayIcon { get; set; } = true;
 
     public bool RecordLogs { get; set; } = false;
+
+    public string Language { get; set; } = string.Empty;
 
 
     public static SettingsData load(){
@@ -106,6 +109,7 @@ public class SettingsData{
         }
 
         var loadedSettingsVersion = up.SettingsVersion;
+        up.Language ??= string.Empty;
 
         if (up.ThreeFingerDeviceDragCursorConfigs == null)
         {
@@ -134,9 +138,9 @@ public class SettingsData{
                         ContentDialog dialog = new ContentDialog{
                             XamlRoot = App.SettingsWindow.Content.XamlRoot,
                             Style = Application.Current.Resources["DefaultContentDialogStyle"] as Style,
-                            Title = "Fixing startup task issue",
-                            Content = "The v2.0.3 fixed a bug in the app startup task with elevated privileges. Please disable and re-enable the \"Run at startup\" option in the Other Settings tab to fix this bug.",
-                            CloseButtonText = "Ok"
+                            Title = Localization.Get("Dialog_StartupFixTitle"),
+                            Content = Localization.Get("Dialog_StartupFixContent"),
+                            CloseButtonText = Localization.Get("Common_Ok")
                         };
                         dialog.ShowAsyncDraggable();
                     });

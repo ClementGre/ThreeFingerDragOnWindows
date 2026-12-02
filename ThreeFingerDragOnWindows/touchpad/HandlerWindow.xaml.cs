@@ -23,6 +23,7 @@ public sealed partial class HandlerWindow : Window {
     public HandlerWindow(App app){
         Logger.Log("Starting HandlerWindow...");
         InitializeComponent();
+        TaskbarIcon.ToolTipText = Localization.Get("Taskbar_Tooltip");
 
         _app = app;
         _contactsManager = new ContactsManager(this);

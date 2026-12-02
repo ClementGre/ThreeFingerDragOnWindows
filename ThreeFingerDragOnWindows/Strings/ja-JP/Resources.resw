@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Common & Dialogs -->
+  <data name="Common_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Dialog_StartupFixTitle" xml:space="preserve">
+    <value>スタートアップ タスクの不具合修正</value>
+  </data>
+  <data name="Dialog_StartupFixContent" xml:space="preserve">
+    <value>v2.0.3 で管理者権限でのスタートアップ タスクに関する不具合を修正しました。この修正を適用するには、「その他の設定」タブで「スタートアップ時に実行」を一度オフにしてから再度オンにしてください。</value>
+  </data>
+  <data name="Dialog_LogsSavedTitle" xml:space="preserve">
+    <value>ログを保存しました</value>
+  </data>
+  <data name="Dialog_LogsSavedContent" xml:space="preserve">
+    <value>ログ ファイルは「ダウンロード」フォルダーに保存されました。</value>
+  </data>
+
+  <!-- Taskbar / System Tray -->
+  <data name="Taskbar_Menu_OpenSettingsWindow.Label" xml:space="preserve">
+    <value>設定ウィンドウを開く</value>
+  </data>
+  <data name="Taskbar_Menu_QuitApp.Label" xml:space="preserve">
+    <value>アプリを終了</value>
+  </data>
+  <data name="Taskbar_Tooltip" xml:space="preserve">
+    <value>クリックして ThreeFingerDragOnWindows の設定ウィンドウを開きます。</value>
+  </data>
+
+  <!-- Navigation -->
+  <data name="Nav_Touchpad.Content" xml:space="preserve">
+    <value>タッチパッド</value>
+  </data>
+  <data name="Nav_ThreeFingerDrag.Content" xml:space="preserve">
+    <value>3 本指ドラッグ</value>
+  </data>
+  <data name="Nav_OtherSettings.Content" xml:space="preserve">
+    <value>その他の設定</value>
+  </data>
+  <data name="Nav_CloseSettings.Content" xml:space="preserve">
+    <value>設定を閉じる</value>
+  </data>
+  <data name="Nav_QuitApp.Content" xml:space="preserve">
+    <value>アプリを終了</value>
+  </data>
+
+  <!-- Touchpad Settings -->
+  <data name="Touchpad_Initializing.Text" xml:space="preserve">
+    <value>タッチパッド サービスを初期化しています...</value>
+  </data>
+  <data name="Touchpad_ContactsDebugPrompt.Title" xml:space="preserve">
+    <value>タッチパッドに触れると入力情報が表示されます。</value>
+  </data>
+  <data name="Touchpad_InputsHeader" xml:space="preserve">
+    <value>入力情報:&#x0A;{0}</value>
+  </data>
+  <data name="Touchpad_ContactsDebugFormat" xml:space="preserve">
+    <value>タッチパッド デバイス: {0}&#x0A;{1}&#x0A;イベント間隔: {2} ms</value>
+  </data>
+  <data name="Touchpad_StatusRegistered" xml:space="preserve">
+    <value>タッチパッドが検出され、登録されました！&#x0A;{0}</value>
+  </data>
+  <data name="Touchpad_StatusReceiverFailed" xml:space="preserve">
+    <value>タッチパッドは検出されましたが、入力レシーバーをインストールできませんでした。</value>
+  </data>
+  <data name="Touchpad_StatusNotDetected" xml:space="preserve">
+    <value>タッチパッドが検出されませんでした。Windows 高精度タッチパッドに対応しているか確認してください。</value>
+  </data>
+
+  <!-- Three Finger Drag Settings -->
+  <data name="ThreeFingerDrag_WindowWarning.Title" xml:space="preserve">
+    <value>この設定ウィンドウ内では 3 本指ドラッグが正常に動作しない場合があります。他のウィンドウでお試しください。</value>
+  </data>
+  <data name="ThreeFingerDrag_Enable.Header" xml:space="preserve">
+    <value>3 本指ドラッグを有効にする</value>
+  </data>
+  <data name="ThreeFingerDrag_Enable.Description" xml:space="preserve">
+    <value>タッチパッド上で 3 本の指を使ってテキストの選択やウィンドウ・オブジェクトのドラッグを行えます（主ボタンのドラッグをシミュレートします）。</value>
+  </data>
+  <data name="ThreeFingerDrag_DisableWindowsGestures.Header" xml:space="preserve">
+    <value>Windows 標準の 3 本指ジェスチャを無効にしてください</value>
+  </data>
+  <data name="ThreeFingerDrag_DisableWindowsGestures.Description" xml:space="preserve">
+    <value>Windows の設定（Bluetooth とデバイス &gt; タッチパッド）から無効にできます。「2 回タップしてドラッグし、複数選択する」も無効にすることをおすすめします。</value>
+  </data>
+  <data name="ThreeFingerDrag_GoToSettings.Content" xml:space="preserve">
+    <value>設定を開く</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseButton.Header" xml:space="preserve">
+    <value>ドラッグ中に押し続けるマウス ボタン</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseButton.Description" xml:space="preserve">
+    <value>主ボタンと副ボタンは Windows のマウス主ボタン設定に従います。</value>
+  </data>
+  <data name="ThreeFingerDrag_ButtonNone.Content" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="ThreeFingerDrag_ButtonPrimary.Content" xml:space="preserve">
+    <value>主ボタン</value>
+  </data>
+  <data name="ThreeFingerDrag_ButtonSecondary.Content" xml:space="preserve">
+    <value>副ボタン</value>
+  </data>
+  <data name="ThreeFingerDrag_ButtonMiddle.Content" xml:space="preserve">
+    <value>中ボタン</value>
+  </data>
+  <data name="ThreeFingerDrag_ReleaseAndRestart.Header" xml:space="preserve">
+    <value>指を離してドラッグを再開してもクリックを解除しない</value>
+  </data>
+  <data name="ThreeFingerDrag_ReleaseAndRestart.Description" xml:space="preserve">
+    <value>3 本の指を離した後、1 本または 2 本の指で操作すると即座にクリックが解除されます。そのまま待った場合は短い遅延の後にクリックが解除されるため、ドラッグを中断せずに指の位置を戻せます。</value>
+  </data>
+  <data name="ThreeFingerDrag_ReleaseDelay.Header" xml:space="preserve">
+    <value>クリック解除までの遅延（ms）</value>
+  </data>
+  <data name="ThreeFingerDrag_ReleaseDelay.Description" xml:space="preserve">
+    <value>推奨: 500 ms</value>
+  </data>
+  <data name="ThreeFingerDrag_CursorMoveHeader" xml:space="preserve">
+    <value>3 本指でのカーソル移動を有効にする（{0}）</value>
+  </data>
+  <data name="ThreeFingerDrag_CursorMove.Description" xml:space="preserve">
+    <value>既定では、タッチパッド上の 3 本指の動きはマウス ポインターに影響しません。ThreeFingerDragOnWindows が独自にカーソル移動を処理するため、1 本指操作と感触が異なる場合があります。ここで動作をカスタマイズしたり、別の方法で 3 本指移動を行う場合は無効にできます。</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseSpeed.Header" xml:space="preserve">
+    <value>カーソル速度</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseSpeed.Description" xml:space="preserve">
+    <value>既定値: 30</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseAcceleration.Header" xml:space="preserve">
+    <value>カーソル加速</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseAcceleration.Description" xml:space="preserve">
+    <value>既定値: 10（0 で無効）</value>
+  </data>
+  <data name="ThreeFingerDrag_StartThreshold.Header" xml:space="preserve">
+    <value>ドラッグ開始の移動しきい値</value>
+  </data>
+  <data name="ThreeFingerDrag_StartThreshold.Description" xml:space="preserve">
+    <value>3 本指の移動によるカーソル移動量がこの距離に達した場合にのみドラッグを開始します。3 本指ジェスチャと 4 本指ジェスチャを区別するために使用されます。推奨: 100px。</value>
+  </data>
+  <data name="ThreeFingerDrag_StopThreshold.Header" xml:space="preserve">
+    <value>ドラッグ終了の移動しきい値</value>
+  </data>
+  <data name="ThreeFingerDrag_StopThreshold.Description" xml:space="preserve">
+    <value>1 本指の移動によるカーソル移動量がこの距離に達するとドラッグを終了します。推奨: 10px。開始しきい値より大きくすることはできません。</value>
+  </data>
+  <data name="ThreeFingerDrag_Troubleshooting.Header" xml:space="preserve">
+    <value>トラブルシューティング</value>
+  </data>
+  <data name="ThreeFingerDrag_MaxFingerMoveDistance.Header" xml:space="preserve">
+    <value>1 回の入力で許可する最大指移動距離を制限</value>
+  </data>
+  <data name="ThreeFingerDrag_MaxFingerMoveDistance.Description" xml:space="preserve">
+    <value>1 回の入力で指がこの距離を超えて移動した場合、そのデータを破棄します。タッチパッドの異常報告によるカーソル飛びの防止に役立ちます。0 で制限を無効化します。既定値: 0。</value>
+  </data>
+  <data name="ThreeFingerDrag_CursorAveraging.Header" xml:space="preserve">
+    <value>カーソル移動の平滑化</value>
+  </data>
+  <data name="ThreeFingerDrag_CursorAveraging.Description" xml:space="preserve">
+    <value>直近 N 回の入力の平均値でカーソルを移動します。値を大きくすると動きが滑らかになりますが遅延が増えるため、問題がある場合のみ変更してください。既定値: 1。</value>
+  </data>
+
+  <!-- Other Settings -->
+  <data name="Other_RunAtStartup.Header" xml:space="preserve">
+    <value>スタートアップ時に実行</value>
+  </data>
+  <data name="Other_RunAtStartup.Description" xml:space="preserve">
+    <value>Windows 起動時に ThreeFingerDragOnWindows を自動的に起動します。</value>
+  </data>
+  <data name="Other_ElevatedStartupInfo.Title" xml:space="preserve">
+    <value>アプリは管理者権限で実行されるよう設定されています。タスク マネージャーのスタートアップ項目は無効化され、UAC プロンプトなしで起動するタスクがタスク スケジューラに登録されます。</value>
+  </data>
+  <data name="Other_StartupElevatedOn" xml:space="preserve">
+    <value>現在、スタートアップ時の自動起動が有効です（UAC スキップ設定済み）。</value>
+  </data>
+  <data name="Other_StartupElevatedOnNotAdmin" xml:space="preserve">
+    <value>現在、スタートアップ時の自動起動が有効です（UAC スキップ設定済み）。無効にするには管理者権限でアプリを再起動する必要があります。</value>
+  </data>
+  <data name="Other_StartupElevatedOff" xml:space="preserve">
+    <value>現在、スタートアップ時の自動起動は無効です。ここで UAC スキップ付きで有効にできます。</value>
+  </data>
+  <data name="Other_StartupElevatedOffNotAdmin" xml:space="preserve">
+    <value>現在、スタートアップ時の自動起動は無効です。ここで UAC スキップ付きで有効にできますが、管理者権限でアプリを再起動する必要があります。</value>
+  </data>
+  <data name="Other_StartupEnabled" xml:space="preserve">
+    <value>現在、スタートアップ時の自動起動が有効です。</value>
+  </data>
+  <data name="Other_StartupDisabled" xml:space="preserve">
+    <value>現在、スタートアップ時の自動起動は無効です。</value>
+  </data>
+  <data name="Other_StartupDisabledByUser" xml:space="preserve">
+    <value>タスク マネージャーでスタートアップ タスクが無効になっているため自動起動できません。タスク マネージャーで再度有効にしてからこのページを再読み込みしてください。</value>
+  </data>
+  <data name="Other_StartupEnabledByPolicy" xml:space="preserve">
+    <value>スタートアップ タスクはグループ ポリシーによって有効化されています。管理者権限で起動するタスクは別途設定できます。</value>
+  </data>
+  <data name="Other_StartupDisabledByPolicy" xml:space="preserve">
+    <value>スタートアップ タスクはグループ ポリシーによって無効化されています。管理者権限で起動するタスクは別途設定できます。</value>
+  </data>
+  <data name="Other_RunAsAdmin.Header" xml:space="preserve">
+    <value>管理者として実行</value>
+  </data>
+  <data name="Other_RunAsAdmin.Description" xml:space="preserve">
+    <value>管理者として実行されていない場合、管理者権限を持つウィンドウがアクティブなときにドラッグ機能が動作しません。</value>
+  </data>
+  <data name="Other_ElevatedStatusAdmin" xml:space="preserve">
+    <value>アプリは現在、管理者権限で実行されています。</value>
+  </data>
+  <data name="Other_ElevatedStatusNotAdmin" xml:space="preserve">
+    <value>アプリは現在、管理者権限なしで実行されています。</value>
+  </data>
+  <data name="Other_ShowTrayIcon.Header" xml:space="preserve">
+    <value>システム トレイ アイコンを表示</value>
+  </data>
+  <data name="Other_ShowTrayIcon.Description" xml:space="preserve">
+    <value>タスク バーの通知領域にアプリアイコンを表示します。非表示にした場合は、アプリを再度起動すると設定ウィンドウを開けます。</value>
+  </data>
+  <data name="Other_Language.Header" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Other_Language.Description" xml:space="preserve">
+    <value>アプリの表示言語を選択します。既定では Windows の言語に従います。</value>
+  </data>
+  <data name="Other_LanguageSystem.Content" xml:space="preserve">
+    <value>Windows の言語に従う</value>
+  </data>
+  <data name="Other_LanguageRestartInfo.Title" xml:space="preserve">
+    <value>言語の変更を適用するにはアプリを再起動してください。</value>
+  </data>
+  <data name="Other_RecordLogs.Header" xml:space="preserve">
+    <value>ログを記録</value>
+  </data>
+  <data name="Other_RecordLogs.Description" xml:space="preserve">
+    <value>ログを記録するには、この設定を有効にして問題を再現した後、無効にしてファイルを保存し、GitHub の Issue に添付してください。ログ ファイルには直近 10000 行のみが含まれます。</value>
+  </data>
+  <data name="Other_SaveLogsButton.Content" xml:space="preserve">
+    <value>ログ ファイルを保存</value>
+  </data>
+  <data name="Other_AboutGroup.Header" xml:space="preserve">
+    <value>このアプリについて</value>
+  </data>
+  <data name="Other_AboutCopyright.Description" xml:space="preserve">
+    <value>© 2023-2025. All rights reserved.</value>
+  </data>
+  <data name="Other_Version" xml:space="preserve">
+    <value>バージョン {0}</value>
+  </data>
+  <data name="Other_GitHubRepo.Content" xml:space="preserve">
+    <value>GitHub リポジトリ</value>
+  </data>
+  <data name="Other_DonatePaypal.Content" xml:space="preserve">
+    <value>PayPal で寄付</value>
+  </data>
+  <data name="Other_OpenGitHubIssue.Content" xml:space="preserve">
+    <value>GitHub Issue を作成</value>
+  </data>
+</root>

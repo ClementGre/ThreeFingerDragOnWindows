@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using ThreeFingerDragOnWindows.settings;
+using ThreeFingerDragOnWindows.utils;
 
 namespace ThreeFingerDragOnWindows.touchpad;
 
@@ -17,7 +18,7 @@ public class MouseSpeedSettings : INotifyPropertyChanged
     public MouseSpeedSettings(SettingsData.ThreeFingerDragConfig dragConfig, TouchpadDeviceInfo device)
     {
         TouchpadDevice = device;
-        Header = "Enable three finger mouse move (" + TouchpadDevice + ")";
+        Header = Localization.Format("ThreeFingerDrag_CursorMoveHeader", TouchpadDevice);
 
         CursorMoveProperty = dragConfig.ThreeFingerDragCursorMove;
         CursorSpeedProperty = dragConfig.ThreeFingerDragCursorSpeed;

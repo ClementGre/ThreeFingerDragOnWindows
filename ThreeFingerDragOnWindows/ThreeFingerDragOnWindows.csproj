@@ -16,6 +16,7 @@
     <RepositoryUrl>https://github.com/ClementGre/ThreeFingerDragOnWindows</RepositoryUrl>
     <PackageTags>touchpad;tool;automation;finger</PackageTags>
     <NeutralLanguage>en</NeutralLanguage>
+    <DefaultLanguage>en-US</DefaultLanguage>
     <AssemblyVersion>2.0.7.0</AssemblyVersion>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Title>ThreeFingerDragOnWindows</Title>
