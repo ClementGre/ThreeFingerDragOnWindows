@@ -17,27 +17,25 @@
                     Spacing="5">
 
             <InfoBar
-                Title="The three finger drag might not work properly on this Settings window, but you can try it out on other windows!"
+                x:Uid="ThreeFingerDrag_WindowWarning"
                 IsIconVisible="False"
                 IsOpen="True"
                 IsClosable="True"
                 Severity="Warning" />
 
             <wuc:SettingsCard
-                Description="Allows to select text, drag windows and other objects with three fingers on the touchpad (primary click simulation)."
-                HeaderIcon="{wuc:BitmapIcon Source='ms-appx:///Assets/icon-threefinger.png', ShowAsMonochrome=True}"
-                Header="Enable three finger drag">
+                x:Uid="ThreeFingerDrag_Enable"
+                HeaderIcon="{wuc:BitmapIcon Source='ms-appx:///Assets/icon-threefinger.png', ShowAsMonochrome=True}">
                 <ToggleSwitch x:Name="Enabled"
                               IsOn="{x:Bind EnabledProperty, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             </wuc:SettingsCard>
 
             <wuc:SettingsExpander
+                x:Uid="ThreeFingerDrag_DisableWindowsGestures"
                 IsEnabled="{Binding ElementName=Enabled, Path=IsOn}"
-                Description="You can do this in the windows settings (Bluetooth &amp; Devices > Touchpad). You can also disable the &quot;Tap twice and drag to multi-select&quot;."
-                Header="Make sure to disable windows three finger drag gestures"
                 IsExpanded="False"
                 HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xEA37;}">
-                <HyperlinkButton Content="Go to Settings"
+                <HyperlinkButton x:Uid="ThreeFingerDrag_GoToSettings"
                                  Click="OpenSettings" />
                 <wuc:SettingsExpander.ItemsHeader>
                     <InfoBar
@@ -68,30 +66,27 @@
             </wuc:SettingsExpander>
 
             <wuc:SettingsCard
-                Description="Primary and secondary follow the Windows primary mouse button setting."
-                HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xE962;}"
-                Header="Mouse button to be hold while dragging">
+                x:Uid="ThreeFingerDrag_MouseButton"
+                HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xE962;}">
                 <ComboBox x:Name="ButtonType"
                           SelectedIndex="{x:Bind ButtonTypeProperty, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                           MinWidth="240">
-                    <x:String>None</x:String>
-                    <x:String>Primary</x:String>
-                    <x:String>Secondary</x:String>
-                    <x:String>Middle</x:String>
+                    <ComboBoxItem x:Uid="ThreeFingerDrag_ButtonNone" />
+                    <ComboBoxItem x:Uid="ThreeFingerDrag_ButtonPrimary" />
+                    <ComboBoxItem x:Uid="ThreeFingerDrag_ButtonSecondary" />
+                    <ComboBoxItem x:Uid="ThreeFingerDrag_ButtonMiddle" />
                 </ComboBox>
             </wuc:SettingsCard>
 
             <wuc:SettingsExpander
+                x:Uid="ThreeFingerDrag_ReleaseAndRestart"
                 IsEnabled="{Binding ElementName=Enabled, Path=IsOn}"
-                Description="After releasing the three fingers, using only one or two fingers will instantly release the click. However, if you hang on, the click will be released only after a short delay. This feature allows you to reposition your fingers on the touchpad without releasing the click."
-                Header="Allow releasing fingers and restarting drag without releasing the click"
                 HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xE8B0;}"
                 IsExpanded="True">
                 <ToggleSwitch x:Name="AllowReleaseAndRestart"
                               IsOn="{x:Bind AllowReleaseAndRestartProperty, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                 <wuc:SettingsExpander.Items>
-                    <wuc:SettingsCard Description="Recommended: 500 ms."
-                                      Header="Delay before click release (ms)"
+                    <wuc:SettingsCard x:Uid="ThreeFingerDrag_ReleaseDelay"
                                       IsEnabled="{Binding ElementName=AllowReleaseAndRestart, Path=IsOn}">
                         <NumberBox MinWidth="240"
                                    LargeChange="50"
@@ -109,8 +104,8 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="local:MouseSpeedSettings">
                         <wuc:SettingsExpander
+                            x:Uid="ThreeFingerDrag_CursorMove"
                             IsEnabled="{Binding ElementName=Enabled, Path=IsOn}"
-                            Description="By default, three-finger movement on the touchpad doesn't affect the mouse pointer. ThreeFingerDragOnWindows autonomously handles cursor movement. This might result in some variations compared to single-finger control. You can customize this behavior here or disable it if you found another way to move the cursor with three fingers."
                             Header="{x:Bind Header}"
                             HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xE7C2;}"
                             IsExpanded="True">
@@ -118,8 +113,7 @@
                                           IsOn="{x:Bind CursorMoveProperty, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                             <wuc:SettingsExpander.Items>
                                 <!-- content is an alignment of a numberbox and a slider  in a horizontal box -->
-                                <wuc:SettingsCard Header="Mouse Speed"
-                                                  Description="Default to 30"
+                                <wuc:SettingsCard x:Uid="ThreeFingerDrag_MouseSpeed"
                                                   IsEnabled="{Binding ElementName=CursorMove, Path=IsOn}">
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="10">
                                         <!-- Slider -->
@@ -140,8 +134,7 @@
                                     </StackPanel>
                                 </wuc:SettingsCard>
                                        
-                                <wuc:SettingsCard Description="Default to 10, 0 to disable."
-                                                  Header="Mouse acceleration"
+                                <wuc:SettingsCard x:Uid="ThreeFingerDrag_MouseAcceleration"
                                                   IsEnabled="{Binding ElementName=CursorMove, Path=IsOn}">
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="10">
                                         <Slider MinWidth="200"
@@ -168,9 +161,8 @@
             </ItemsControl>
 
             <wuc:SettingsCard
-                HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xE768;}"
-                Header="Start drag mouse move threshold"
-                Description="The drag will only start if the cursor would have moved at least this distance due to three fingers movement. This is used to differentiate three finger gesture from four finger gestures. Recommended: 100px">
+                x:Uid="ThreeFingerDrag_StartThreshold"
+                HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xE768;}">
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="10">
                     <Slider MinWidth="150"
@@ -190,9 +182,8 @@
 
             </wuc:SettingsCard>
             <wuc:SettingsCard
-                HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xE71A;}"
-                Header="End drag mouse move threshold"
-                Description="The drag will end if the cursor have already moved at least this distance due to one finger movement. Recommended: 10px. This threshold can’t be higher than the start drag threshold.">
+                x:Uid="ThreeFingerDrag_StopThreshold"
+                HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xE71A;}">
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="10">
                     <Slider MinWidth="150"
@@ -212,19 +203,18 @@
             </wuc:SettingsCard>
 
             <Expander
+                x:Uid="ThreeFingerDrag_Troubleshooting"
                 IsExpanded="False"
                 ExpandDirection="Down"
                 VerticalAlignment="Top"
-                HorizontalAlignment="Stretch"
-                Header="Troubleshooting">
+                HorizontalAlignment="Stretch">
 
                 <StackPanel Margin="0,0,0,0"
                             ChildrenTransitions="{StaticResource SettingsCardsAnimations}"
                             Spacing="5">
 
                     <wuc:SettingsCard
-                        Description="If the fingers move more than this distance at once, the record will be discarded. Can be used to prevent cursor jumps due to jumpy touchpad reports. Set to 0 to disable the limit. Default to 0."
-                        Header="Limit the maximum allowed distance the finger can be moved at once">
+                        x:Uid="ThreeFingerDrag_MaxFingerMoveDistance">
 
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="10">
                             <Slider MinWidth="150"
@@ -244,8 +234,7 @@
                     </wuc:SettingsCard>
 
                     <wuc:SettingsCard
-                        Description="Move the cursor based on an average of the last N inputs. Raise the value to smooth the cursor movement. Change this setting only if you are having issues as it will raise latency. Default to 1."
-                        Header="Average cursor movement">
+                        x:Uid="ThreeFingerDrag_CursorAveraging">
                         <NumberBox MinWidth="60"
                                    Value="{x:Bind CursorAveragingProperty, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                    Minimum="1"

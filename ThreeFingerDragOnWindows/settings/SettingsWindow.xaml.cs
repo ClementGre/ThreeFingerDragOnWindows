@@ -40,15 +40,15 @@ public sealed partial class SettingsWindow {
 
     private void NavigationView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs e){
         if(e.SelectedItem.Equals(Touchpad)){
-            sender.Header = "Touchpad";
+            sender.Header = Touchpad.Content;
             ContentFrame.Navigate(typeof(TouchpadSettings));
 
-        }if(e.SelectedItem.Equals(ThreeFingerDrag)){
-            sender.Header = "Three Finger Drag";
+        } else if(e.SelectedItem.Equals(ThreeFingerDrag)){
+            sender.Header = ThreeFingerDrag.Content;
             ContentFrame.Navigate(typeof(ThreeFingerDragSettings));
 
         } else if(e.SelectedItem.Equals(OtherSettings)){
-            sender.Header = "Other Settings";
+            sender.Header = OtherSettings.Content;
             ContentFrame.Navigate(typeof(OtherSettings));
         }
     }
@@ -89,7 +89,11 @@ public sealed partial class SettingsWindow {
         }
         Page currentPage = ContentFrame.Content as Page;
         if(currentPage is TouchpadSettings touchpadSettings){
-            touchpadSettings.UpdateContactsText("TouchpadDevice: " + TouchpadHelper.GetDeivceInfo(currentDevice).ToString() + "\n" + string.Join('\n', contacts.Select(c => c.ToString())) + "\nEvent speed: " + _lastEventSpeed + "ms");
+            touchpadSettings.UpdateContactsText(Localization.Format(
+                "Touchpad_ContactsDebugFormat",
+                TouchpadHelper.GetDeivceInfo(currentDevice),
+                string.Join('\n', contacts.Select(c => c.ToString())),
+                _lastEventSpeed));
         }
     }
     public void OnTouchpadInitialized(){

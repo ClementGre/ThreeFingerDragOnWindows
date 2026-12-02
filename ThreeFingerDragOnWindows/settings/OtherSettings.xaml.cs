@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
+using System.Reflection;
 using System.Timers;
 using Windows.ApplicationModel;
 using Windows.Storage;
@@ -18,13 +20,21 @@ namespace ThreeFingerDragOnWindows.settings;
 
 public sealed partial class OtherSettings{
     private readonly Timer _timer = new(1000);
+    private bool _isInitializingLanguage;
 
     public OtherSettings(){
+        _isInitializingLanguage = true;
         InitializeComponent();
 
+        var version = Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "2.0.7.0";
+        VersionText.Text = Localization.Format("Other_Version", version);
+
+        InitializeLanguageSelector();
+        _isInitializingLanguage = false;
+
         ElevatedStatus.Title = Utils.IsAppRunningAsAdministrator()
-            ? "The app is currently elevated (running with administrator privileges)."
-            : "The app is currently not elevated (not running with administrator privileges).";
+            ? Localization.Get("Other_ElevatedStatusAdmin")
+            : Localization.Get("Other_ElevatedStatusNotAdmin");
         if(Utils.IsAppRunningAsAdministrator()) ElevatedStatus.Severity = InfoBarSeverity.Success;
 
         UpdateStartupStatus();
@@ -100,23 +110,18 @@ public sealed partial class OtherSettings{
             ElevatedStartupInformation.Visibility = Visibility.Visible;
             if(StartupManager.IsElevatedStartupOn()){
                 Logger.Log("UpdateStartupStatus : Elevated startup is on");
-                if(Utils.IsAppRunningAsAdministrator()){
-                    StartupStatus.Title = "The app is currently set to run at startup with UAC skip configured.";
-                } else{
-                    StartupStatus.Title =
-                        "The app is currently set set to run at startup with UAC skip configured. Disabling this requires the app to restart with administrator privileges.";
-                }
+                StartupStatus.Title = Utils.IsAppRunningAsAdministrator()
+                    ? Localization.Get("Other_StartupElevatedOn")
+                    : Localization.Get("Other_StartupElevatedOnNotAdmin");
 
                 StartupStatus.Severity = InfoBarSeverity.Success;
             } else{
                 Logger.Log("UpdateStartupStatus : Elevated startup is off");
                 if(Utils.IsAppRunningAsAdministrator()){
-                    StartupStatus.Title =
-                        "The app is currently not set to run at startup. You can enable it here with UAC skip configured.";
+                    StartupStatus.Title = Localization.Get("Other_StartupElevatedOff");
                     StartupStatus.Severity = InfoBarSeverity.Informational;
                 } else{
-                    StartupStatus.Title =
-                        "The app is currently not set to run at startup. You can enable it here with UAC skip configured, but this requires the app to restart with administrator privileges.";
+                    StartupStatus.Title = Localization.Get("Other_StartupElevatedOffNotAdmin");
                     StartupStatus.Severity = InfoBarSeverity.Warning;
                 }
 
@@ -134,30 +139,27 @@ public sealed partial class OtherSettings{
             DispatcherQueue.TryEnqueue(() => {
                 switch(task.Result){
                     case StartupTaskState.Enabled:
-                        StartupStatus.Title = "The app is currently set to run at startup.";
+                        StartupStatus.Title = Localization.Get("Other_StartupEnabled");
                         StartupStatus.Severity = InfoBarSeverity.Success;
                         break;
                     case StartupTaskState.Disabled:
-                        StartupStatus.Title = "The app is currently not set to run at startup.";
+                        StartupStatus.Title = Localization.Get("Other_StartupDisabled");
                         StartupStatus.Severity = InfoBarSeverity.Informational;
                         doTurnOnStartupToggle = false;
                         break;
                     case StartupTaskState.DisabledByUser:
-                        StartupStatus.Title =
-                            "The app can't run at startup because the startup task was disabled in the tasks manager. You can re-enable it there and then reload this page.";
+                        StartupStatus.Title = Localization.Get("Other_StartupDisabledByUser");
                         StartupStatus.Severity = InfoBarSeverity.Warning;
                         doTurnOnStartupToggle = false;
                         doDisableStartupToggle = true;
                         break;
                     case StartupTaskState.EnabledByPolicy:
-                        StartupStatus.Title =
-                            "The app startup task is enabled by a group policy. You can still setup an elevated startup task enabling the app to run as administrator.";
+                        StartupStatus.Title = Localization.Get("Other_StartupEnabledByPolicy");
                         StartupStatus.Severity = InfoBarSeverity.Warning;
                         doTurnOnStartupToggle = false;
                         break;
                     case StartupTaskState.DisabledByPolicy:
-                        StartupStatus.Title =
-                            "The app startup task is disabled by a group policy. You can still setup an elevated startup task enabling the app to run as administrator.";
+                        StartupStatus.Title = Localization.Get("Other_StartupDisabledByPolicy");
                         StartupStatus.Severity = InfoBarSeverity.Error;
                         doTurnOnStartupToggle = false;
                         doDisableStartupToggle = true;
@@ -253,6 +255,40 @@ public sealed partial class OtherSettings{
         }
     }
 
+    private void InitializeLanguageSelector(){
+        var savedLanguage = App.SettingsData.Language ?? string.Empty;
+        var selectedItem = LanguageComboBox.Items
+            .OfType<ComboBoxItem>()
+            .FirstOrDefault(item => string.Equals(item.Tag as string ?? string.Empty, savedLanguage, StringComparison.OrdinalIgnoreCase));
+
+        LanguageComboBox.SelectedItem = selectedItem ?? LanguageComboBox.Items.FirstOrDefault();
+        UpdateLanguageRestartNotice(savedLanguage);
+    }
+
+    private void LanguageComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e){
+        if(_isInitializingLanguage) return;
+        if(LanguageComboBox.SelectedItem is not ComboBoxItem selectedItem) return;
+
+        var selectedLanguage = selectedItem.Tag as string ?? string.Empty;
+        if(string.Equals(App.SettingsData.Language ?? string.Empty, selectedLanguage, StringComparison.OrdinalIgnoreCase)){
+            UpdateLanguageRestartNotice(selectedLanguage);
+            return;
+        }
+
+        App.SettingsData.Language = selectedLanguage;
+        App.SettingsData.save();
+        Localization.SetStartupLanguage(selectedLanguage);
+
+        if(!App.RestartApp(SettingsData.StartupActionType.OPEN_OTHER_SETTINGS)){
+            UpdateLanguageRestartNotice(selectedLanguage);
+        }
+    }
+
+    private void UpdateLanguageRestartNotice(string selectedLanguage){
+        var changed = !string.Equals(selectedLanguage ?? string.Empty, Localization.ActiveLanguage, StringComparison.OrdinalIgnoreCase);
+        LanguageRestartInfo.Visibility = changed ? Visibility.Visible : Visibility.Collapsed;
+    }
+
     private async void SaveLogsButton_Click(object sender, RoutedEventArgs e){
 
         string path = Path.Combine(KnownFolders.GetPath(KnownFolder.Downloads), "Logs_ThreeFingerDragOnWindows.txt");
@@ -261,9 +297,9 @@ public sealed partial class OtherSettings{
         ContentDialog dialog = new ContentDialog{
             XamlRoot = XamlRoot,
             Style = Application.Current.Resources["DefaultContentDialogStyle"] as Style,
-            Title = "Logs saved",
-            Content = "The logs have been saved to the Downloads folder.",
-            CloseButtonText = "Ok"
+            Title = Localization.Get("Dialog_LogsSavedTitle"),
+            Content = Localization.Get("Dialog_LogsSavedContent"),
+            CloseButtonText = Localization.Get("Common_Ok")
         };
         await dialog.ShowAsync();
     }

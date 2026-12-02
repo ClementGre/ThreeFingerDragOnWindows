@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Common & Dialogs -->
+  <data name="Common_Ok" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="Dialog_StartupFixTitle" xml:space="preserve">
+    <value>修复开机启动任务问题</value>
+  </data>
+  <data name="Dialog_StartupFixContent" xml:space="preserve">
+    <value>v2.0.3 修复了管理员权限下开机启动任务的缺陷。请在“其他设置”选项卡中关闭并重新启用“开机自动运行”以完成修复。</value>
+  </data>
+  <data name="Dialog_LogsSavedTitle" xml:space="preserve">
+    <value>日志已保存</value>
+  </data>
+  <data name="Dialog_LogsSavedContent" xml:space="preserve">
+    <value>日志文件已保存至“下载”文件夹。</value>
+  </data>
+
+  <!-- Taskbar / System Tray -->
+  <data name="Taskbar_Menu_OpenSettingsWindow.Label" xml:space="preserve">
+    <value>打开设置窗口</value>
+  </data>
+  <data name="Taskbar_Menu_QuitApp.Label" xml:space="preserve">
+    <value>退出应用</value>
+  </data>
+  <data name="Taskbar_Tooltip" xml:space="preserve">
+    <value>点击打开 ThreeFingerDragOnWindows 设置窗口。</value>
+  </data>
+
+  <!-- Navigation -->
+  <data name="Nav_Touchpad.Content" xml:space="preserve">
+    <value>触摸板</value>
+  </data>
+  <data name="Nav_ThreeFingerDrag.Content" xml:space="preserve">
+    <value>三指拖移</value>
+  </data>
+  <data name="Nav_OtherSettings.Content" xml:space="preserve">
+    <value>其他设置</value>
+  </data>
+  <data name="Nav_CloseSettings.Content" xml:space="preserve">
+    <value>关闭设置</value>
+  </data>
+  <data name="Nav_QuitApp.Content" xml:space="preserve">
+    <value>退出应用</value>
+  </data>
+
+  <!-- Touchpad Settings -->
+  <data name="Touchpad_Initializing.Text" xml:space="preserve">
+    <value>正在初始化触摸板服务...</value>
+  </data>
+  <data name="Touchpad_ContactsDebugPrompt.Title" xml:space="preserve">
+    <value>轻触触摸板以查看输入信息。</value>
+  </data>
+  <data name="Touchpad_InputsHeader" xml:space="preserve">
+    <value>输入信息：&#x0A;{0}</value>
+  </data>
+  <data name="Touchpad_ContactsDebugFormat" xml:space="preserve">
+    <value>触摸板设备：{0}&#x0A;{1}&#x0A;事件间隔：{2} ms</value>
+  </data>
+  <data name="Touchpad_StatusRegistered" xml:space="preserve">
+    <value>已检测到触摸板并成功注册！&#x0A;{0}</value>
+  </data>
+  <data name="Touchpad_StatusReceiverFailed" xml:space="preserve">
+    <value>已检测到触摸板，但无法安装输入接收器！</value>
+  </data>
+  <data name="Touchpad_StatusNotDetected" xml:space="preserve">
+    <value>未检测到触摸板，请确保设备配备兼容 Windows 精确式触摸板的硬件。</value>
+  </data>
+
+  <!-- Three Finger Drag Settings -->
+  <data name="ThreeFingerDrag_WindowWarning.Title" xml:space="preserve">
+    <value>三指拖移可能在此设置窗口内无法正常工作，请在其他窗口中进行测试！</value>
+  </data>
+  <data name="ThreeFingerDrag_Enable.Header" xml:space="preserve">
+    <value>启用三指拖移</value>
+  </data>
+  <data name="ThreeFingerDrag_Enable.Description" xml:space="preserve">
+    <value>允许在触摸板上使用三指选择文本、拖动窗口和其他对象（模拟鼠标主按钮按住操作）。</value>
+  </data>
+  <data name="ThreeFingerDrag_DisableWindowsGestures.Header" xml:space="preserve">
+    <value>请确保关闭 Windows 自带的三指手势</value>
+  </data>
+  <data name="ThreeFingerDrag_DisableWindowsGestures.Description" xml:space="preserve">
+    <value>你可以在 Windows 设置（蓝牙和其他设备 &gt; 触摸板）中关闭。建议同时关闭“轻击两次并拖动以进行多选”。</value>
+  </data>
+  <data name="ThreeFingerDrag_GoToSettings.Content" xml:space="preserve">
+    <value>前往系统设置</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseButton.Header" xml:space="preserve">
+    <value>拖移时按住的鼠标按键</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseButton.Description" xml:space="preserve">
+    <value>主按钮与次按钮将跟随 Windows 系统的鼠标主按钮设置。</value>
+  </data>
+  <data name="ThreeFingerDrag_ButtonNone.Content" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="ThreeFingerDrag_ButtonPrimary.Content" xml:space="preserve">
+    <value>主按钮</value>
+  </data>
+  <data name="ThreeFingerDrag_ButtonSecondary.Content" xml:space="preserve">
+    <value>次按钮</value>
+  </data>
+  <data name="ThreeFingerDrag_ButtonMiddle.Content" xml:space="preserve">
+    <value>中键</value>
+  </data>
+  <data name="ThreeFingerDrag_ReleaseAndRestart.Header" xml:space="preserve">
+    <value>允许抬起手指并继续拖移而不松开按键</value>
+  </data>
+  <data name="ThreeFingerDrag_ReleaseAndRestart.Description" xml:space="preserve">
+    <value>抬起三指后，若立即使用单指或双指操作会立刻松开按键；若保持手指离开，按键会在短暂延迟后松开。此功能可让你在触摸板上重新调整手指位置而不中断拖移。</value>
+  </data>
+  <data name="ThreeFingerDrag_ReleaseDelay.Header" xml:space="preserve">
+    <value>松开按键前的延迟（毫秒）</value>
+  </data>
+  <data name="ThreeFingerDrag_ReleaseDelay.Description" xml:space="preserve">
+    <value>推荐值：500 ms。</value>
+  </data>
+  <data name="ThreeFingerDrag_CursorMoveHeader" xml:space="preserve">
+    <value>启用三指光标移动（{0}）</value>
+  </data>
+  <data name="ThreeFingerDrag_CursorMove.Description" xml:space="preserve">
+    <value>默认情况下，在触摸板上三指移动不会控制鼠标指针。ThreeFingerDragOnWindows 会独立处理光标移动，手感可能与单指控制略有差异。你可以在此处自定义行为，或者如果你通过其他方式实现了三指移动光标，可将其关闭。</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseSpeed.Header" xml:space="preserve">
+    <value>光标速度</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseSpeed.Description" xml:space="preserve">
+    <value>默认值：30</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseAcceleration.Header" xml:space="preserve">
+    <value>光标加速</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseAcceleration.Description" xml:space="preserve">
+    <value>默认值：10，设为 0 可禁用。</value>
+  </data>
+  <data name="ThreeFingerDrag_StartThreshold.Header" xml:space="preserve">
+    <value>开始拖移的移动阈值</value>
+  </data>
+  <data name="ThreeFingerDrag_StartThreshold.Description" xml:space="preserve">
+    <value>仅当三指移动使光标累计移动达到此距离时才会开始拖移，用于区分三指与四指手势。推荐值：100px。</value>
+  </data>
+  <data name="ThreeFingerDrag_StopThreshold.Header" xml:space="preserve">
+    <value>结束拖移的移动阈值</value>
+  </data>
+  <data name="ThreeFingerDrag_StopThreshold.Description" xml:space="preserve">
+    <value>当单指移动使光标累计移动达到此距离时将结束拖移。推荐值：10px。此阈值不能高于开始拖移的阈值。</value>
+  </data>
+  <data name="ThreeFingerDrag_Troubleshooting.Header" xml:space="preserve">
+    <value>故障排查</value>
+  </data>
+  <data name="ThreeFingerDrag_MaxFingerMoveDistance.Header" xml:space="preserve">
+    <value>限制单次上报允许的最大手指移动距离</value>
+  </data>
+  <data name="ThreeFingerDrag_MaxFingerMoveDistance.Description" xml:space="preserve">
+    <value>如果手指单次移动超过此距离，该条记录将被丢弃，可用于防止触摸板异常上报导致的光标跳动。设为 0 可禁用此限制。默认值：0。</value>
+  </data>
+  <data name="ThreeFingerDrag_CursorAveraging.Header" xml:space="preserve">
+    <value>光标移动平滑平均</value>
+  </data>
+  <data name="ThreeFingerDrag_CursorAveraging.Description" xml:space="preserve">
+    <value>根据最近 N 次输入的平均值移动光标。调高此值可使光标移动更平滑，但会增加延迟，仅在遇到异常抖动时调整。默认值：1。</value>
+  </data>
+
+  <!-- Other Settings -->
+  <data name="Other_RunAtStartup.Header" xml:space="preserve">
+    <value>开机自动运行</value>
+  </data>
+  <data name="Other_RunAtStartup.Description" xml:space="preserve">
+    <value>登录 Windows 时自动启动 ThreeFingerDragOnWindows。</value>
+  </data>
+  <data name="Other_ElevatedStartupInfo.Title" xml:space="preserve">
+    <value>应用已设置为以管理员权限运行。任务管理器中的启动项已禁用，并在任务计划程序中注册了无需 UAC 弹窗的启动任务。</value>
+  </data>
+  <data name="Other_StartupElevatedOn" xml:space="preserve">
+    <value>当前已开启开机自动运行（已配置跳过 UAC 提示）。</value>
+  </data>
+  <data name="Other_StartupElevatedOnNotAdmin" xml:space="preserve">
+    <value>当前已开启开机自动运行（已配置跳过 UAC 提示）。关闭此选项需要以管理员权限重启应用。</value>
+  </data>
+  <data name="Other_StartupElevatedOff" xml:space="preserve">
+    <value>当前未开启开机自动运行。你可以在此启用并自动配置跳过 UAC 提示。</value>
+  </data>
+  <data name="Other_StartupElevatedOffNotAdmin" xml:space="preserve">
+    <value>当前未开启开机自动运行。你可以在此启用并配置跳过 UAC 提示，但这需要以管理员权限重启应用。</value>
+  </data>
+  <data name="Other_StartupEnabled" xml:space="preserve">
+    <value>当前已开启开机自动运行。</value>
+  </data>
+  <data name="Other_StartupDisabled" xml:space="preserve">
+    <value>当前未开启开机自动运行。</value>
+  </data>
+  <data name="Other_StartupDisabledByUser" xml:space="preserve">
+    <value>由于启动项已在任务管理器中被禁用，应用无法开机自动运行。你可以在任务管理器中重新启用后刷新此页面。</value>
+  </data>
+  <data name="Other_StartupEnabledByPolicy" xml:space="preserve">
+    <value>应用启动项已由组策略启用。你仍可以配置管理员权限的开机启动任务。</value>
+  </data>
+  <data name="Other_StartupDisabledByPolicy" xml:space="preserve">
+    <value>应用启动项已由组策略禁用。你仍可以配置管理员权限的开机启动任务。</value>
+  </data>
+  <data name="Other_RunAsAdmin.Header" xml:space="preserve">
+    <value>以管理员身份运行</value>
+  </data>
+  <data name="Other_RunAsAdmin.Description" xml:space="preserve">
+    <value>如果未以管理员身份运行，当焦点位于管理员权限窗口时，三指拖移将无法生效。</value>
+  </data>
+  <data name="Other_ElevatedStatusAdmin" xml:space="preserve">
+    <value>应用当前已提权（正在以管理员权限运行）。</value>
+  </data>
+  <data name="Other_ElevatedStatusNotAdmin" xml:space="preserve">
+    <value>应用当前未提权（未以管理员权限运行）。</value>
+  </data>
+  <data name="Other_ShowTrayIcon.Header" xml:space="preserve">
+    <value>显示系统托盘图标</value>
+  </data>
+  <data name="Other_ShowTrayIcon.Description" xml:space="preserve">
+    <value>在任务栏通知区域显示应用图标。若隐藏，可再次运行应用以重新打开设置窗口。</value>
+  </data>
+  <data name="Other_Language.Header" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Other_Language.Description" xml:space="preserve">
+    <value>选择应用的显示语言，默认跟随 Windows 系统语言。</value>
+  </data>
+  <data name="Other_LanguageSystem.Content" xml:space="preserve">
+    <value>跟随 Windows 语言</value>
+  </data>
+  <data name="Other_LanguageRestartInfo.Title" xml:space="preserve">
+    <value>重启应用以应用语言更改。</value>
+  </data>
+  <data name="Other_RecordLogs.Header" xml:space="preserve">
+    <value>记录日志</value>
+  </data>
+  <data name="Other_RecordLogs.Description" xml:space="preserve">
+    <value>如需记录日志，请先开启此开关，复现你遇到的问题后关闭开关，保存日志文件并附在 GitHub Issue 中。日志文件仅保留最近 10000 行日志。</value>
+  </data>
+  <data name="Other_SaveLogsButton.Content" xml:space="preserve">
+    <value>保存日志文件</value>
+  </data>
+  <data name="Other_AboutGroup.Header" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="Other_AboutCopyright.Description" xml:space="preserve">
+    <value>© 2023-2025. 保留所有权利。</value>
+  </data>
+  <data name="Other_Version" xml:space="preserve">
+    <value>版本 {0}</value>
+  </data>
+  <data name="Other_GitHubRepo.Content" xml:space="preserve">
+    <value>GitHub 仓库</value>
+  </data>
+  <data name="Other_DonatePaypal.Content" xml:space="preserve">
+    <value>通过 PayPal 捐赠</value>
+  </data>
+  <data name="Other_OpenGitHubIssue.Content" xml:space="preserve">
+    <value>提交 GitHub Issue</value>
+  </data>
+</root>

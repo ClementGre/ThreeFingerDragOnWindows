@@ -18,7 +18,7 @@ public sealed partial class TouchpadSettings {
     }
 
     public void UpdateContactsText(string text){
-        ContactsDebug.Title = "Inputs:\n" + text;
+        ContactsDebug.Title = Localization.Format("Touchpad_InputsHeader", text);
     }
 
     public void OnTouchpadInitialized(){
@@ -28,16 +28,16 @@ public sealed partial class TouchpadSettings {
         if(App.Instance.HandlerWindow.TouchpadExists){
             if(App.Instance.HandlerWindow.InputReceiverInstalled) {
                 string deviceInfosString = String.Join("\n", TouchpadHelper.GetAllDeivceInfos().Select(deviceInfo => deviceInfo.ToString()));
-                TouchpadStatus.Title = "Touchpad exists and is registered! \n" + deviceInfosString;
+                TouchpadStatus.Title = Localization.Format("Touchpad_StatusRegistered", deviceInfosString);
                 TouchpadStatus.Severity = Microsoft.UI.Xaml.Controls.InfoBarSeverity.Success;
                 ContactsDebug.Visibility = Microsoft.UI.Xaml.Visibility.Visible;
             } else{
-                TouchpadStatus.Title = "Touchpad exists, but the input receiver can't be installed!.";
+                TouchpadStatus.Title = Localization.Get("Touchpad_StatusReceiverFailed");
                 TouchpadStatus.Severity = Microsoft.UI.Xaml.Controls.InfoBarSeverity.Warning;
                 ContactsDebug.Visibility = Microsoft.UI.Xaml.Visibility.Collapsed;
             } 
         } else{
-            TouchpadStatus.Title = "Touchpad not detected, make sure to have a Windows Precision compatible touchpad.";
+            TouchpadStatus.Title = Localization.Get("Touchpad_StatusNotDetected");
             TouchpadStatus.Severity = Microsoft.UI.Xaml.Controls.InfoBarSeverity.Error;
             ContactsDebug.Visibility = Microsoft.UI.Xaml.Visibility.Collapsed;
         }

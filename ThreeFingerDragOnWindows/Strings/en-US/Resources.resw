@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Common & Dialogs -->
+  <data name="Common_Ok" xml:space="preserve">
+    <value>Ok</value>
+  </data>
+  <data name="Dialog_StartupFixTitle" xml:space="preserve">
+    <value>Fixing startup task issue</value>
+  </data>
+  <data name="Dialog_StartupFixContent" xml:space="preserve">
+    <value>The v2.0.3 fixed a bug in the app startup task with elevated privileges. Please disable and re-enable the "Run at startup" option in the Other Settings tab to fix this bug.</value>
+  </data>
+  <data name="Dialog_LogsSavedTitle" xml:space="preserve">
+    <value>Logs saved</value>
+  </data>
+  <data name="Dialog_LogsSavedContent" xml:space="preserve">
+    <value>The logs have been saved to the Downloads folder.</value>
+  </data>
+
+  <!-- Taskbar / System Tray -->
+  <data name="Taskbar_Menu_OpenSettingsWindow.Label" xml:space="preserve">
+    <value>Open Settings Window</value>
+  </data>
+  <data name="Taskbar_Menu_QuitApp.Label" xml:space="preserve">
+    <value>Quit App</value>
+  </data>
+  <data name="Taskbar_Tooltip" xml:space="preserve">
+    <value>Click to open ThreeFingerDragOnWindows' settings window.</value>
+  </data>
+
+  <!-- Navigation -->
+  <data name="Nav_Touchpad.Content" xml:space="preserve">
+    <value>Touchpad</value>
+  </data>
+  <data name="Nav_ThreeFingerDrag.Content" xml:space="preserve">
+    <value>Three Finger Drag</value>
+  </data>
+  <data name="Nav_OtherSettings.Content" xml:space="preserve">
+    <value>Other Settings</value>
+  </data>
+  <data name="Nav_CloseSettings.Content" xml:space="preserve">
+    <value>Close Settings</value>
+  </data>
+  <data name="Nav_QuitApp.Content" xml:space="preserve">
+    <value>Quit App</value>
+  </data>
+
+  <!-- Touchpad Settings -->
+  <data name="Touchpad_Initializing.Text" xml:space="preserve">
+    <value>Initializing touchpad service...</value>
+  </data>
+  <data name="Touchpad_ContactsDebugPrompt.Title" xml:space="preserve">
+    <value>Touch the touchpad to view inputs.</value>
+  </data>
+  <data name="Touchpad_InputsHeader" xml:space="preserve">
+    <value>Inputs:&#x0A;{0}</value>
+  </data>
+  <data name="Touchpad_ContactsDebugFormat" xml:space="preserve">
+    <value>Touchpad device: {0}&#x0A;{1}&#x0A;Event speed: {2} ms</value>
+  </data>
+  <data name="Touchpad_StatusRegistered" xml:space="preserve">
+    <value>Touchpad exists and is registered!&#x0A;{0}</value>
+  </data>
+  <data name="Touchpad_StatusReceiverFailed" xml:space="preserve">
+    <value>Touchpad exists, but the input receiver can't be installed!</value>
+  </data>
+  <data name="Touchpad_StatusNotDetected" xml:space="preserve">
+    <value>Touchpad not detected, make sure to have a Windows Precision compatible touchpad.</value>
+  </data>
+
+  <!-- Three Finger Drag Settings -->
+  <data name="ThreeFingerDrag_WindowWarning.Title" xml:space="preserve">
+    <value>The three finger drag might not work properly on this Settings window, but you can try it out on other windows!</value>
+  </data>
+  <data name="ThreeFingerDrag_Enable.Header" xml:space="preserve">
+    <value>Enable three finger drag</value>
+  </data>
+  <data name="ThreeFingerDrag_Enable.Description" xml:space="preserve">
+    <value>Allows to select text, drag windows and other objects with three fingers on the touchpad (primary click simulation).</value>
+  </data>
+  <data name="ThreeFingerDrag_DisableWindowsGestures.Header" xml:space="preserve">
+    <value>Make sure to disable windows three finger drag gestures</value>
+  </data>
+  <data name="ThreeFingerDrag_DisableWindowsGestures.Description" xml:space="preserve">
+    <value>You can do this in the windows settings (Bluetooth &amp; Devices &gt; Touchpad). You can also disable the "Tap twice and drag to multi-select".</value>
+  </data>
+  <data name="ThreeFingerDrag_GoToSettings.Content" xml:space="preserve">
+    <value>Go to Settings</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseButton.Header" xml:space="preserve">
+    <value>Mouse button to be hold while dragging</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseButton.Description" xml:space="preserve">
+    <value>Primary and secondary follow the Windows primary mouse button setting.</value>
+  </data>
+  <data name="ThreeFingerDrag_ButtonNone.Content" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="ThreeFingerDrag_ButtonPrimary.Content" xml:space="preserve">
+    <value>Primary</value>
+  </data>
+  <data name="ThreeFingerDrag_ButtonSecondary.Content" xml:space="preserve">
+    <value>Secondary</value>
+  </data>
+  <data name="ThreeFingerDrag_ButtonMiddle.Content" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="ThreeFingerDrag_ReleaseAndRestart.Header" xml:space="preserve">
+    <value>Allow releasing fingers and restarting drag without releasing the click</value>
+  </data>
+  <data name="ThreeFingerDrag_ReleaseAndRestart.Description" xml:space="preserve">
+    <value>After releasing the three fingers, using only one or two fingers will instantly release the click. However, if you hang on, the click will be released only after a short delay. This feature allows you to reposition your fingers on the touchpad without releasing the click.</value>
+  </data>
+  <data name="ThreeFingerDrag_ReleaseDelay.Header" xml:space="preserve">
+    <value>Delay before click release (ms)</value>
+  </data>
+  <data name="ThreeFingerDrag_ReleaseDelay.Description" xml:space="preserve">
+    <value>Recommended: 500 ms.</value>
+  </data>
+  <data name="ThreeFingerDrag_CursorMoveHeader" xml:space="preserve">
+    <value>Enable three finger mouse move ({0})</value>
+  </data>
+  <data name="ThreeFingerDrag_CursorMove.Description" xml:space="preserve">
+    <value>By default, three-finger movement on the touchpad doesn't affect the mouse pointer. ThreeFingerDragOnWindows autonomously handles cursor movement. This might result in some variations compared to single-finger control. You can customize this behavior here or disable it if you found another way to move the cursor with three fingers.</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseSpeed.Header" xml:space="preserve">
+    <value>Mouse Speed</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseSpeed.Description" xml:space="preserve">
+    <value>Default to 30</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseAcceleration.Header" xml:space="preserve">
+    <value>Mouse acceleration</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseAcceleration.Description" xml:space="preserve">
+    <value>Default to 10, 0 to disable.</value>
+  </data>
+  <data name="ThreeFingerDrag_StartThreshold.Header" xml:space="preserve">
+    <value>Start drag mouse move threshold</value>
+  </data>
+  <data name="ThreeFingerDrag_StartThreshold.Description" xml:space="preserve">
+    <value>The drag will only start if the cursor would have moved at least this distance due to three fingers movement. This is used to differentiate three finger gesture from four finger gestures. Recommended: 100px</value>
+  </data>
+  <data name="ThreeFingerDrag_StopThreshold.Header" xml:space="preserve">
+    <value>End drag mouse move threshold</value>
+  </data>
+  <data name="ThreeFingerDrag_StopThreshold.Description" xml:space="preserve">
+    <value>The drag will end if the cursor have already moved at least this distance due to one finger movement. Recommended: 10px. This threshold can’t be higher than the start drag threshold.</value>
+  </data>
+  <data name="ThreeFingerDrag_Troubleshooting.Header" xml:space="preserve">
+    <value>Troubleshooting</value>
+  </data>
+  <data name="ThreeFingerDrag_MaxFingerMoveDistance.Header" xml:space="preserve">
+    <value>Limit the maximum allowed distance the finger can be moved at once</value>
+  </data>
+  <data name="ThreeFingerDrag_MaxFingerMoveDistance.Description" xml:space="preserve">
+    <value>If the fingers move more than this distance at once, the record will be discarded. Can be used to prevent cursor jumps due to jumpy touchpad reports. Set to 0 to disable the limit. Default to 0.</value>
+  </data>
+  <data name="ThreeFingerDrag_CursorAveraging.Header" xml:space="preserve">
+    <value>Average cursor movement</value>
+  </data>
+  <data name="ThreeFingerDrag_CursorAveraging.Description" xml:space="preserve">
+    <value>Move the cursor based on an average of the last N inputs. Raise the value to smooth the cursor movement. Change this setting only if you are having issues as it will raise latency. Default to 1.</value>
+  </data>
+
+  <!-- Other Settings -->
+  <data name="Other_RunAtStartup.Header" xml:space="preserve">
+    <value>Run at startup</value>
+  </data>
+  <data name="Other_RunAtStartup.Description" xml:space="preserve">
+    <value>ThreeFingerDragOnWindows will launch automatically.</value>
+  </data>
+  <data name="Other_ElevatedStartupInfo.Title" xml:space="preserve">
+    <value>The app is set to run with administrator privileges. The start task of the task manager is then disabled. Another task is registered in the task scheduler to start the app without the UAC prompt.</value>
+  </data>
+  <data name="Other_StartupElevatedOn" xml:space="preserve">
+    <value>The app is currently set to run at startup with UAC skip configured.</value>
+  </data>
+  <data name="Other_StartupElevatedOnNotAdmin" xml:space="preserve">
+    <value>The app is currently set to run at startup with UAC skip configured. Disabling this requires the app to restart with administrator privileges.</value>
+  </data>
+  <data name="Other_StartupElevatedOff" xml:space="preserve">
+    <value>The app is currently not set to run at startup. You can enable it here with UAC skip configured.</value>
+  </data>
+  <data name="Other_StartupElevatedOffNotAdmin" xml:space="preserve">
+    <value>The app is currently not set to run at startup. You can enable it here with UAC skip configured, but this requires the app to restart with administrator privileges.</value>
+  </data>
+  <data name="Other_StartupEnabled" xml:space="preserve">
+    <value>The app is currently set to run at startup.</value>
+  </data>
+  <data name="Other_StartupDisabled" xml:space="preserve">
+    <value>The app is currently not set to run at startup.</value>
+  </data>
+  <data name="Other_StartupDisabledByUser" xml:space="preserve">
+    <value>The app can't run at startup because the startup task was disabled in the tasks manager. You can re-enable it there and then reload this page.</value>
+  </data>
+  <data name="Other_StartupEnabledByPolicy" xml:space="preserve">
+    <value>The app startup task is enabled by a group policy. You can still setup an elevated startup task enabling the app to run as administrator.</value>
+  </data>
+  <data name="Other_StartupDisabledByPolicy" xml:space="preserve">
+    <value>The app startup task is disabled by a group policy. You can still setup an elevated startup task enabling the app to run as administrator.</value>
+  </data>
+  <data name="Other_RunAsAdmin.Header" xml:space="preserve">
+    <value>Run as administrator</value>
+  </data>
+  <data name="Other_RunAsAdmin.Description" xml:space="preserve">
+    <value>If the app is not running as an administrator, the dragging process will not function when a window with administrator privileges is in focus.</value>
+  </data>
+  <data name="Other_ElevatedStatusAdmin" xml:space="preserve">
+    <value>The app is currently elevated (running with administrator privileges).</value>
+  </data>
+  <data name="Other_ElevatedStatusNotAdmin" xml:space="preserve">
+    <value>The app is currently not elevated (not running with administrator privileges).</value>
+  </data>
+  <data name="Other_ShowTrayIcon.Header" xml:space="preserve">
+    <value>Show system tray icon</value>
+  </data>
+  <data name="Other_ShowTrayIcon.Description" xml:space="preserve">
+    <value>Show the app icon in the taskbar notification area. If hidden, launch the app again to reopen Settings.</value>
+  </data>
+  <data name="Other_Language.Header" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Other_Language.Description" xml:space="preserve">
+    <value>Choose the display language for the app. Defaults to your Windows language.</value>
+  </data>
+  <data name="Other_LanguageSystem.Content" xml:space="preserve">
+    <value>Follow Windows language</value>
+  </data>
+  <data name="Other_LanguageRestartInfo.Title" xml:space="preserve">
+    <value>Restart the app to apply the language change.</value>
+  </data>
+  <data name="Other_RecordLogs.Header" xml:space="preserve">
+    <value>Record logs</value>
+  </data>
+  <data name="Other_RecordLogs.Description" xml:space="preserve">
+    <value>To record logs, enable logging, reproduce the issue you are having, disable logging, save the file and add it to a GitHub issue. The log file contains only the last 10000 lines of logs.</value>
+  </data>
+  <data name="Other_SaveLogsButton.Content" xml:space="preserve">
+    <value>Save log file</value>
+  </data>
+  <data name="Other_AboutGroup.Header" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Other_AboutCopyright.Description" xml:space="preserve">
+    <value>© 2023-2025. All rights reserved.</value>
+  </data>
+  <data name="Other_Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Other_GitHubRepo.Content" xml:space="preserve">
+    <value>GitHub repository</value>
+  </data>
+  <data name="Other_DonatePaypal.Content" xml:space="preserve">
+    <value>Donate with Paypal</value>
+  </data>
+  <data name="Other_OpenGitHubIssue.Content" xml:space="preserve">
+    <value>Open GitHub issue</value>
+  </data>
+</root>
