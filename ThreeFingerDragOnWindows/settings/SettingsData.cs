@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
@@ -16,174 +15,87 @@ namespace ThreeFingerDragOnWindows.settings;
 
 public class SettingsData
 {
-    private const int CURRENT_SETTINGS_VERSION = 6;
+    private const int CURRENT_SETTINGS_VERSION = 7;
 
     // Other
     public static bool DidVersionChanged { get; set; } = false;
     public int SettingsVersion { get; set; } = 0;
 
-    // Profile management
-    public class ProfileInfo
-    {
-        public string Name { get; set; } = "Default";
-        public string FilePath { get; set; } = string.Empty;
-    }
+    // Profiles. All reads and writes go through these instances, on the UI thread.
+    public List<ThreeFingerDragProfile> Profiles { get; set; } = new();
 
-    public List<ProfileInfo> Profiles { get; set; } = new();
-    public string ActiveProfilePath { get; set; } = string.Empty;
+    /// <summary>The profile used when no program of another profile is in the foreground.</summary>
+    public string DefaultProfileId { get; set; }
 
     [JsonIgnore]
-    private ThreeFingerDragProfile _activeProfile;
+    public ThreeFingerDragProfile DefaultProfile =>
+        Profiles.FirstOrDefault(p => p.Id == DefaultProfileId) ?? Profiles[0];
 
+    /// <summary>The profile currently applied to the touchpad. Not saved.</summary>
     [JsonIgnore]
-    public ThreeFingerDragProfile ActiveProfile
+    public ThreeFingerDragProfile ActiveProfile { get; private set; }
+
+    public event Action ActiveProfileChanged;
+
+    /// <summary>A profile was added, renamed or removed.</summary>
+    public event Action ProfilesChanged;
+
+    /// <summary>The programs of a profile, or whether it switches automatically, were changed.</summary>
+    public event Action AssociationsChanged;
+
+    public void SaveAssociations()
     {
-        get
-        {
-            if (_activeProfile == null)
-            {
-                LoadActiveProfile();
-            }
-            return _activeProfile;
-        }
-    }
-
-    private void LoadActiveProfile()
-    {
-        Profiles ??= new List<ProfileInfo>();
-
-        bool needsSave = false;
-
-        if (string.IsNullOrEmpty(ActiveProfilePath) || !File.Exists(ActiveProfilePath))
-        {
-            var defaultProfilePath = GetProfileFilePath("Default");
-            _activeProfile = ThreeFingerDragProfile.Load(defaultProfilePath);
-            _activeProfile.ProfileName = "Default";
-            _activeProfile.Save(defaultProfilePath);
-
-            ActiveProfilePath = defaultProfilePath;
-            needsSave = true;
-        }
-        else
-        {
-            _activeProfile = ThreeFingerDragProfile.Load(ActiveProfilePath);
-        }
-
-        if (_activeProfile != null)
-        {
-            var profileEntry = Profiles.FirstOrDefault(p => p.FilePath == ActiveProfilePath);
-            if (profileEntry == null)
-            {
-                Profiles.Add(new ProfileInfo { Name = _activeProfile.ProfileName, FilePath = ActiveProfilePath });
-                needsSave = true;
-            }
-            else if (profileEntry.Name != _activeProfile.ProfileName)
-            {
-                profileEntry.Name = _activeProfile.ProfileName;
-                needsSave = true;
-            }
-        }
-
-        if (needsSave)
-        {
-            save();
-        }
-    }
-
-    public void SaveActiveProfile()
-    {
-        if (_activeProfile != null && !string.IsNullOrEmpty(ActiveProfilePath))
-        {
-            _activeProfile.Save(ActiveProfilePath);
-        }
-    }
-
-    /// <summary>
-    /// Switches to a different profile
-    /// </summary>
-    public void SwitchToProfile(string profilePath)
-    {
-        // Save current profile before switching
-        SaveActiveProfile();
-
-        // Load new profile
-        ActiveProfilePath = profilePath;
-        _activeProfile = ThreeFingerDragProfile.Load(profilePath);
-
-        if (!Profiles.Any(p => p.FilePath == profilePath))
-        {
-            Profiles.Add(new ProfileInfo { Name = _activeProfile.ProfileName, FilePath = profilePath });
-        }
-
         save();
-        Logger.Log($"Switched to profile: {_activeProfile.ProfileName}");
+        AssociationsChanged?.Invoke();
     }
 
-    /// <summary>
-    /// Renames the active profile and updates the filename to match
-    /// </summary>
-    public void RenameActiveProfile(string newName)
+    public void Activate(ThreeFingerDragProfile profile)
     {
-        if (_activeProfile == null || string.IsNullOrEmpty(ActiveProfilePath))
-        {
-            return;
-        }
-
-        var oldPath = ActiveProfilePath;
-        var newPath = GetProfileFilePath(newName);
-
-        // Update the profile name
-        _activeProfile.ProfileName = newName;
-
-        // If the path would be different, rename the file
-        if (oldPath != newPath)
-        {
-            // Save to new location
-            _activeProfile.Save(newPath);
-
-            // Delete old file - File.Delete doesn't throw if file doesn't exist
-            try
-            {
-                File.Delete(oldPath);
-                Logger.Log($"Renamed profile file from {oldPath} to {newPath}");
-            }
-            catch (Exception e)
-            {
-                Logger.Log($"Error deleting old profile file: {e.Message}");
-            }
-
-            ActiveProfilePath = newPath;
-
-            var profileInfo = Profiles.FirstOrDefault(p => p.FilePath == oldPath);
-            if (profileInfo != null)
-            {
-                profileInfo.Name = newName;
-                profileInfo.FilePath = newPath;
-            }
-
-            save();
-        }
-        else
-        {
-            // Just save the profile with the new name
-            _activeProfile.Save(ActiveProfilePath);
-        }
+        if (ActiveProfile == profile) return;
+        ActiveProfile = profile;
+        Logger.Log($"Active profile: {profile.Name}");
+        ActiveProfileChanged?.Invoke();
     }
 
-    public static string GetProfileFilePath(string profileName)
+    public void SetDefaultProfile(ThreeFingerDragProfile profile)
     {
-        var sanitizedName = ThreeFingerDragProfile.SanitizeProfileName(profileName);
-        return Path.Combine(GetProfilesDirectory(), $"{sanitizedName}.xml");
+        DefaultProfileId = profile.Id;
+        save();
+        ActiveProfile = profile;
+        ActiveProfileChanged?.Invoke(); // Also notifies when only the default profile changed
     }
 
-    private static string GetProfilesDirectory()
+    public void AddProfile(ThreeFingerDragProfile profile)
     {
-        var dirPath = Path.Combine(ApplicationData.Current.LocalFolder.Path, "profiles");
-        if (!Directory.Exists(dirPath))
-        {
-            Directory.CreateDirectory(dirPath);
-        }
-        return dirPath;
+        Profiles.Add(profile);
+        save();
+        ProfilesChanged?.Invoke();
+    }
+
+    public void RenameProfile(ThreeFingerDragProfile profile, string name)
+    {
+        profile.Name = name;
+        save();
+        ProfilesChanged?.Invoke();
+    }
+
+    /// <summary>Removes a profile. The last one cannot be removed.</summary>
+    public void RemoveProfile(ThreeFingerDragProfile profile)
+    {
+        if (Profiles.Count <= 1 || !Profiles.Remove(profile)) return;
+        if (DefaultProfileId == profile.Id) DefaultProfileId = Profiles[0].Id;
+        save();
+        if (ActiveProfile == profile) Activate(DefaultProfile);
+        ProfilesChanged?.Invoke();
+    }
+
+    private void InitializeProfiles()
+    {
+        Profiles ??= new List<ThreeFingerDragProfile>();
+        Profiles.RemoveAll(p => p == null);
+        if (Profiles.Count == 0) Profiles.Add(new ThreeFingerDragProfile());
+        DefaultProfileId = DefaultProfile.Id;
+        ActiveProfile = DefaultProfile;
     }
 
     public enum StartupActionType
@@ -222,23 +134,42 @@ public class SettingsData
 
         var filePath = getPath(true);
         SettingsData up;
+        string jsonString = null;
 
         try
         {
-            var jsonString = File.ReadAllText(filePath);
+            jsonString = File.ReadAllText(filePath);
             up = JsonSerializer.Deserialize<SettingsData>(jsonString) ?? new SettingsData();
             Logger.Log($"Settings loaded, version = {up.SettingsVersion}");
         }
         catch (Exception e)
         {
-            Console.WriteLine(e);
+            Logger.Log($"Could not read the settings, using the default ones: {e.Message}");
+            Backup(filePath);
+            jsonString = null;
             up = new SettingsData();
             up.save();
         }
 
-        up.Profiles ??= new List<ProfileInfo>();
         var loadedSettingsVersion = up.SettingsVersion;
         up.Language ??= string.Empty;
+
+        // Must run before any save(), which drops the fields that are not part of SettingsData anymore.
+        if (jsonString != null && ThreeFingerDragProfile.IsLegacySettings(jsonString))
+        {
+            Logger.Log("Updating settings to version 7: moving the three finger drag settings to a profile");
+            Backup(filePath);
+            var profile = ThreeFingerDragProfile.FromLegacySettings(jsonString);
+            // Before version 6, the button setting referred to a physical button.
+            if (loadedSettingsVersion < 6)
+            {
+                profile.ThreeFingerDragButton = MouseOperations.ConvertPhysicalButtonToLogical(
+                    profile.ThreeFingerDragButton, MouseOperations.AreMouseButtonsSwapped());
+            }
+            up.Profiles = new List<ThreeFingerDragProfile> { profile };
+        }
+
+        up.InitializeProfiles();
 
         if (loadedSettingsVersion < 1)
         {
@@ -279,18 +210,11 @@ public class SettingsData
             }
         }
 
-        if (loadedSettingsVersion < 6)
-        {
-            Logger.Log("Updating settings to version 6");
-        }
-
         if (loadedSettingsVersion != CURRENT_SETTINGS_VERSION)
         {
             DidVersionChanged = true;
             up.save();
         }
-
-        up.LoadActiveProfile();
 
         return up;
     }
@@ -303,7 +227,22 @@ public class SettingsData
         var jsonString = JsonSerializer.Serialize(this, options);
 
         var filePath = getPath(false);
-        File.WriteAllText(filePath, jsonString);
+        // Write to a temporary file first, so that an interrupted write can't leave a truncated file.
+        var temporaryPath = filePath + ".tmp";
+        File.WriteAllText(temporaryPath, jsonString);
+        File.Move(temporaryPath, filePath, true);
+    }
+
+    private static void Backup(string filePath)
+    {
+        try
+        {
+            File.Copy(filePath, filePath + ".bak", true);
+        }
+        catch (Exception e)
+        {
+            Logger.Log($"Could not back up the settings: {e.Message}");
+        }
     }
 
     private static string getPath(bool createIfEmpty)
@@ -311,11 +250,7 @@ public class SettingsData
         var dirPath = ApplicationData.Current.LocalFolder.Path;
         var filePath = Path.Combine(dirPath, "preferences.json");
 
-
-
         Logger.Log("filepath: " + filePath);
-
-
 
         if (!Directory.Exists(dirPath) || !File.Exists(filePath))
         {
@@ -329,8 +264,6 @@ public class SettingsData
             if (createIfEmpty) new SettingsData().save();  // Wait for the async save to complete
 
         }
-
-
 
         return filePath;
 

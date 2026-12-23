@@ -37,6 +37,9 @@ public sealed partial class OtherSettings{
             : Localization.Get("Other_ElevatedStatusNotAdmin");
         if(Utils.IsAppRunningAsAdministrator()) ElevatedStatus.Severity = InfoBarSeverity.Success;
 
+        DetectionInterval.Value = App.SettingsData.DetectionInterval;
+        DetectionMode.SelectedIndex = (int) App.SettingsData.DetectionMode;
+
         UpdateStartupStatus();
 
         // Checking if the user changed the startup settings in the task manager
@@ -56,6 +59,25 @@ public sealed partial class OtherSettings{
         _timer.Stop();
     }
 
+
+    private void DetectionMode_SelectionChanged(object sender, SelectionChangedEventArgs e){
+        var mode = (SettingsData.ProfileSwitchingDetectionMode) DetectionMode.SelectedIndex;
+        DetectionInterval.Visibility = mode == SettingsData.ProfileSwitchingDetectionMode.IntervalBased
+            ? Visibility.Visible : Visibility.Collapsed;
+        if(mode == App.SettingsData.DetectionMode) return;
+
+        App.SettingsData.DetectionMode = mode;
+        App.SettingsData.save();
+        App.SmartProfileSwitcher?.Restart();
+    }
+
+    private void DetectionInterval_ValueChanged(NumberBox sender, NumberBoxValueChangedEventArgs args){
+        if(double.IsNaN(args.NewValue) || (int) args.NewValue == App.SettingsData.DetectionInterval) return;
+
+        App.SettingsData.DetectionInterval = (int) args.NewValue;
+        App.SettingsData.save();
+        App.SmartProfileSwitcher?.Restart();
+    }
 
     private bool _runAtStartupLastValue;
 

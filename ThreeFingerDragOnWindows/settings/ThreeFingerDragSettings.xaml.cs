@@ -1,16 +1,34 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Navigation;
 using ThreeFingerDragOnWindows.settings.profiles;
+using ThreeFingerDragOnWindows.touchpad;
 using ThreeFingerDragOnWindows.utils;
 
 namespace ThreeFingerDragOnWindows.settings;
 
+/// <summary>Edits the three finger drag settings of one profile, whether or not it is the applied one.</summary>
 public sealed partial class ThreeFingerDragSettings : INotifyPropertyChanged{
+    private ThreeFingerDragProfile _profile;
+
+    public ThreeFingerDragProfile Profile => _profile;
+
     public ThreeFingerDragSettings(){
         InitializeComponent();
+    }
+
+    // Runs before the x:Bind bindings are first evaluated.
+    protected override void OnNavigatedTo(NavigationEventArgs e){
+        base.OnNavigatedTo(e);
+        _profile = (ThreeFingerDragProfile) e.Parameter;
+    }
+
+    protected override void OnNavigatedFrom(NavigationEventArgs e){
+        base.OnNavigatedFrom(e);
+        App.SettingsData.save();
     }
 
     private void OpenSettings(object sender, RoutedEventArgs e){
@@ -26,114 +44,70 @@ public sealed partial class ThreeFingerDragSettings : INotifyPropertyChanged{
 
 
     public bool EnabledProperty {
-        get{ return App.SettingsData.ActiveProfile.ThreeFingerDrag; }
-        set{ 
-            App.SettingsData.ActiveProfile.ThreeFingerDrag = value;
-            App.SettingsData.SaveActiveProfile();
-        }
+        get{ return _profile.ThreeFingerDrag; }
+        set{ _profile.ThreeFingerDrag = value; }
     }
 
     public int ButtonTypeProperty {
-        get{ return (int) App.SettingsData.ActiveProfile.ThreeFingerDragButton; }
-        set{ 
-            App.SettingsData.ActiveProfile.ThreeFingerDragButton = (ThreeFingerDragProfile.ThreeFingerDragButtonType) value;
-            App.SettingsData.SaveActiveProfile();
-        }
+        get{ return (int) _profile.ThreeFingerDragButton; }
+        set{ _profile.ThreeFingerDragButton = (ThreeFingerDragProfile.ThreeFingerDragButtonType) value; }
     }
 
     public bool AllowReleaseAndRestartProperty {
-        get{ return App.SettingsData.ActiveProfile.ThreeFingerDragAllowReleaseAndRestart; }
-        set{ 
-            App.SettingsData.ActiveProfile.ThreeFingerDragAllowReleaseAndRestart = value;
-            App.SettingsData.SaveActiveProfile();
-        }
+        get{ return _profile.ThreeFingerDragAllowReleaseAndRestart; }
+        set{ _profile.ThreeFingerDragAllowReleaseAndRestart = value; }
     }
 
     public int ReleaseDelayProperty {
-        get{ return App.SettingsData.ActiveProfile.ThreeFingerDragReleaseDelay; }
-        set{ 
-            App.SettingsData.ActiveProfile.ThreeFingerDragReleaseDelay = value;
-            App.SettingsData.SaveActiveProfile();
-        }
+        get{ return _profile.ThreeFingerDragReleaseDelay; }
+        set{ _profile.ThreeFingerDragReleaseDelay = value; }
     }
-
-    public bool CursorMoveProperty {
-        get{ return App.SettingsData.ActiveProfile.ThreeFingerDragCursorMove; }
-        set{ 
-            App.SettingsData.ActiveProfile.ThreeFingerDragCursorMove = value;
-            App.SettingsData.SaveActiveProfile();
-        }
-    }
-
-
-    public float CursorSpeedProperty {
-        get{ return App.SettingsData.ActiveProfile.ThreeFingerDragCursorSpeed; }
-        set{
-            if(App.SettingsData.ActiveProfile.ThreeFingerDragCursorSpeed != value){
-                App.SettingsData.ActiveProfile.ThreeFingerDragCursorSpeed = value;
-                App.SettingsData.SaveActiveProfile();
-                OnPropertyChanged(nameof(CursorSpeedProperty));
-            }
-        }
-    }
-
-    public float CursorAccelerationProperty {
-        get{ return App.SettingsData.ActiveProfile.ThreeFingerDragCursorAcceleration; }
-        set{
-            if(App.SettingsData.ActiveProfile.ThreeFingerDragCursorAcceleration != value){
-                App.SettingsData.ActiveProfile.ThreeFingerDragCursorAcceleration = value;
-                App.SettingsData.SaveActiveProfile();
-                OnPropertyChanged(nameof(CursorAccelerationProperty));
-            }
-        }
-    }
+    
+    public ObservableCollection<MouseSpeedSettings> MouseSpeedSettingItems =>
+        new(TouchpadHelper.GetAllDeivceInfos().Select(device => new MouseSpeedSettings(_profile, device)));
 
     public int CursorAveragingProperty {
-        get{ return App.SettingsData.ActiveProfile.ThreeFingerDragCursorAveraging; }
+        get{ return _profile.ThreeFingerDragCursorAveraging; }
         set{
-            if(App.SettingsData.ActiveProfile.ThreeFingerDragCursorAveraging != value){
-                App.SettingsData.ActiveProfile.ThreeFingerDragCursorAveraging = value;
-                App.SettingsData.SaveActiveProfile();
+            if(_profile.ThreeFingerDragCursorAveraging != value){
+                _profile.ThreeFingerDragCursorAveraging = value;
             }
         }
     }
 
     public int StartDragThresholdProperty {
-        get{ return App.SettingsData.ActiveProfile.ThreeFingerDragStartThreshold; }
+        get{ return _profile.ThreeFingerDragStartThreshold; }
         set{
-            if(App.SettingsData.ActiveProfile.ThreeFingerDragStartThreshold != value){
-                App.SettingsData.ActiveProfile.ThreeFingerDragStartThreshold = value;
+            if(_profile.ThreeFingerDragStartThreshold != value){
+                _profile.ThreeFingerDragStartThreshold = value;
                 OnPropertyChanged(nameof(StartDragThresholdProperty));
 
-                if(value < App.SettingsData.ActiveProfile.ThreeFingerDragStopThreshold){
-                    App.SettingsData.ActiveProfile.ThreeFingerDragStopThreshold = value;
+                if(value < _profile.ThreeFingerDragStopThreshold){
+                    _profile.ThreeFingerDragStopThreshold = value;
                     OnPropertyChanged(nameof(StopDragThresholdProperty));
                 }
-                App.SettingsData.SaveActiveProfile();
             }
         }
     }
     public int StopDragThresholdProperty {
-        get{ return App.SettingsData.ActiveProfile.ThreeFingerDragStopThreshold; }
+        get{ return _profile.ThreeFingerDragStopThreshold; }
         set{
-            if(App.SettingsData.ActiveProfile.ThreeFingerDragStopThreshold != value){
-                App.SettingsData.ActiveProfile.ThreeFingerDragStopThreshold = value;
+            if(_profile.ThreeFingerDragStopThreshold != value){
+                _profile.ThreeFingerDragStopThreshold = value;
                 OnPropertyChanged(nameof(StopDragThresholdProperty));
 
-                if(value > App.SettingsData.ActiveProfile.ThreeFingerDragStartThreshold){
-                    App.SettingsData.ActiveProfile.ThreeFingerDragStartThreshold = value;
+                if(value > _profile.ThreeFingerDragStartThreshold){
+                    _profile.ThreeFingerDragStartThreshold = value;
                     OnPropertyChanged(nameof(StartDragThresholdProperty));
                 }
-                App.SettingsData.SaveActiveProfile();
             }
         }
     }
     public int MaxFingerMoveDistanceProperty {
-        get{ return App.SettingsData.ActiveProfile.ThreeFingerDragMaxFingerMoveDistance; }
+        get{ return _profile.ThreeFingerDragMaxFingerMoveDistance; }
         set{
-            if(App.SettingsData.ActiveProfile.ThreeFingerDragMaxFingerMoveDistance != value){
-                App.SettingsData.ActiveProfile.ThreeFingerDragMaxFingerMoveDistance = value;
-                App.SettingsData.SaveActiveProfile();
+            if(_profile.ThreeFingerDragMaxFingerMoveDistance != value){
+                _profile.ThreeFingerDragMaxFingerMoveDistance = value;
                 OnPropertyChanged(nameof(MaxFingerMoveDistanceProperty));
             }
         }

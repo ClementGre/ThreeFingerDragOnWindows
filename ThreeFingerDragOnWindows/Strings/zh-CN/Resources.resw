@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -315,5 +315,119 @@
   </data>
   <data name="Other_OpenGitHubIssue.Content" xml:space="preserve">
     <value>提交 GitHub Issue</value>
+  </data>
+  <data name="Profile_Use.Content" xml:space="preserve">
+    <value>设为默认</value>
+  </data>
+  <data name="Profile_UseTooltip" xml:space="preserve">
+    <value>立即应用此配置文件，并在其他配置文件的程序不在前台时使用它</value>
+  </data>
+  <data name="Profile_Rename.Content" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+  <data name="Profile_Duplicate.Content" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="Profile_Delete.Content" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Profile_StatusDefaultActive" xml:space="preserve">
+    <value>默认配置文件，当前已应用</value>
+  </data>
+  <data name="Profile_StatusDefault" xml:space="preserve">
+    <value>默认配置文件</value>
+  </data>
+  <data name="Profile_StatusActive" xml:space="preserve">
+    <value>当前已应用</value>
+  </data>
+  <data name="Profile_CreateTitle" xml:space="preserve">
+    <value>新建配置文件</value>
+  </data>
+  <data name="Profile_Create" xml:space="preserve">
+    <value>创建</value>
+  </data>
+  <data name="Profile_NewName" xml:space="preserve">
+    <value>新配置文件</value>
+  </data>
+  <data name="Profile_DuplicateTitle" xml:space="preserve">
+    <value>复制配置文件</value>
+  </data>
+  <data name="Profile_DuplicateAction" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="Profile_CopyName" xml:space="preserve">
+    <value>{0} 副本</value>
+  </data>
+  <data name="Profile_RenameTitle" xml:space="preserve">
+    <value>重命名配置文件</value>
+  </data>
+  <data name="Profile_RenameAction" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+  <data name="Profile_DeleteTitle" xml:space="preserve">
+    <value>删除配置文件</value>
+  </data>
+  <data name="Profile_DeleteContent" xml:space="preserve">
+    <value>要删除配置文件“{0}”吗？此操作无法撤消。</value>
+  </data>
+  <data name="Profile_DeleteAction" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Profile_NameTaken" xml:space="preserve">
+    <value>已有其他配置文件使用此名称。</value>
+  </data>
+  <data name="Profile_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Profile_Switching.Header" xml:space="preserve">
+    <value>自动切换到此配置文件</value>
+  </data>
+  <data name="Profile_Switching.Description" xml:space="preserve">
+    <value>当下列程序之一位于前台时应用此配置文件。离开后恢复默认配置文件。如果多个配置文件包含同一程序，默认配置文件优先，其次是列表中的第一个。</value>
+  </data>
+  <data name="Profile_Programs.Header" xml:space="preserve">
+    <value>关联的程序</value>
+  </data>
+  <data name="Profile_AddProgram.Content" xml:space="preserve">
+    <value>添加程序...</value>
+  </data>
+  <data name="Profile_AddRunning.Content" xml:space="preserve">
+    <value>添加正在运行的程序...</value>
+  </data>
+  <data name="Profile_RunningTitle" xml:space="preserve">
+    <value>选择正在运行的程序</value>
+  </data>
+  <data name="Profile_Add" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="Other_ProfileSwitching.Header" xml:space="preserve">
+    <value>自动切换配置文件</value>
+  </data>
+  <data name="Other_ProfileSwitching.Description" xml:space="preserve">
+    <value>应用如何检测您切换到了其他程序。</value>
+  </data>
+  <data name="Other_DetectionInterval.Header" xml:space="preserve">
+    <value>检查间隔 (毫秒)</value>
+  </data>
+  <data name="Other_DetectionHook.Content" xml:space="preserve">
+    <value>Windows 挂钩（即时）</value>
+  </data>
+  <data name="Other_DetectionTimer.Content" xml:space="preserve">
+    <value>定时检查（备用）</value>
+  </data>
+  <data name="Nav_Profiles.Content" xml:space="preserve">
+    <value>配置文件</value>
+  </data>
+  <data name="Profile_New.Content" xml:space="preserve">
+    <value>新建配置文件</value>
+  </data>
+  <data name="Profile_ConfigName" xml:space="preserve">
+    <value>{0} 配置</value>
+  </data>
+  <data name="Profile_ConflictWins" xml:space="preserve">
+    <value>{0} 中也包含此程序。此配置文件优先。</value>
+  </data>
+  <data name="Profile_ConflictLoses" xml:space="preserve">
+    <value>{0} 中也包含此程序。{1} 优先。</value>
   </data>
 </root>

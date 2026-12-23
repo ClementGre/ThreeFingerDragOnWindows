@@ -13,14 +13,14 @@ namespace ThreeFingerDragOnWindows;
 
 public partial class App {
 
-public readonly DispatcherQueue DispatcherQueue;
+    public readonly DispatcherQueue DispatcherQueue;
 
-public static App Instance;
-public static SettingsData SettingsData;
-public static SettingsWindow SettingsWindow;
-public static SmartProfileSwitcher SmartProfileSwitcher;
+    public static App Instance;
+    public static SettingsData SettingsData;
+    public static SettingsWindow SettingsWindow;
+    public static SmartProfileSwitcher SmartProfileSwitcher;
 
-public HandlerWindow HandlerWindow;
+    public HandlerWindow HandlerWindow;
 
     public App(){
         Instance = this;
@@ -73,11 +73,9 @@ public HandlerWindow HandlerWindow;
         } else{
             HandlerWindow = new HandlerWindow(this);
         }
-        
-        // Start Smart Profile Switcher
+
         SmartProfileSwitcher = new SmartProfileSwitcher();
         SmartProfileSwitcher.Start();
-        Logger.Log("App initialization complete");
     }
 
 
@@ -110,6 +108,7 @@ public HandlerWindow HandlerWindow;
     }
 
     public void Quit(){
+        SmartProfileSwitcher?.Stop();
         HandlerWindow?.Close();
         SettingsWindow?.Close();
     }
