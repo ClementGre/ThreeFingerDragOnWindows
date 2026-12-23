@@ -1,4 +1,4 @@
-<Window
+﻿<Window
     x:Class="ThreeFingerDragOnWindows.settings.SettingsWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -98,7 +98,6 @@
                         IsBackButtonVisible="Collapsed"
                         IsBackEnabled="False"
                         SelectionChanged="NavigationView_SelectionChanged"
-                        Header="Header"
                         AlwaysShowHeader="True"
                         PaneDisplayMode="Left"
                         ExpandedModeThresholdWidth="400"
@@ -127,17 +126,17 @@
                         <FontIcon Glyph="&#xE7EE;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Three Finger Drag" Tag="ThreeFingerDrag" x:Name="ThreeFingerDrag">
+                <NavigationViewItem x:Uid="Nav_ThreeFingerDrag" Tag="ThreeFingerDrag" x:Name="ThreeFingerDrag">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE759;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Touchpad" Tag="Touchpad" x:Name="Touchpad">
+                <NavigationViewItem x:Uid="Nav_Touchpad" Tag="Touchpad" x:Name="Touchpad">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xEFA5;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Other Settings" Tag="Other Settings" x:Name="OtherSettings">
+                <NavigationViewItem x:Uid="Nav_OtherSettings" Tag="Other Settings" x:Name="OtherSettings">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE713;" />
                     </NavigationViewItem.Icon>
@@ -146,13 +145,13 @@
 
             <NavigationView.PaneFooter>
                 <StackPanel x:Name="FooterStackPanel" Orientation="Vertical" Visibility="Visible">
-                    <NavigationViewItem Content="Close Settings" Tag="CloseSettings" x:Name="CloseApp"
+                    <NavigationViewItem x:Uid="Nav_CloseSettings" Tag="CloseSettings" x:Name="CloseApp"
                                         Tapped="CloseButton_Click">
                         <NavigationViewItem.Icon>
                             <FontIcon Glyph="&#xE711;" />
                         </NavigationViewItem.Icon>
                     </NavigationViewItem>
-                    <NavigationViewItem Content="Quit App" Tag="QuitApp" x:Name="QuitApp" Tapped="QuitButton_Click">
+                    <NavigationViewItem x:Uid="Nav_QuitApp" Tag="QuitApp" x:Name="QuitApp" Tapped="QuitButton_Click">
                         <NavigationViewItem.Icon>
                             <FontIcon Glyph="&#xE7E8;" />
                         </NavigationViewItem.Icon>

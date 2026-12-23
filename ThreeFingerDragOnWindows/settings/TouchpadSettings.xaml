@@ -20,9 +20,9 @@
                               Height="20"
                               Margin="18,18"
                               IsActive="True" />
-                <TextBlock VerticalAlignment="Center"
-                           Style="{ThemeResource BodyTextBlockStyle}"
-                           Text="Initializing touchpad service..." />
+                <TextBlock x:Uid="Touchpad_Initializing"
+                           VerticalAlignment="Center"
+                           Style="{ThemeResource BodyTextBlockStyle}" />
             </StackPanel>
 
             <InfoBar Title=""
@@ -31,7 +31,7 @@
                      IsOpen="True"
                      Severity="Informational" />
 
-            <InfoBar Title="Touch the touchpad to view inputs."
+            <InfoBar x:Uid="Touchpad_ContactsDebugPrompt"
                      x:Name="ContactsDebug"
                      IsClosable="False"
                      IsOpen="True"

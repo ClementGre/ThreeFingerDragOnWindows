@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Common & Dialogs -->
+  <data name="Common_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Dialog_StartupFixTitle" xml:space="preserve">
+    <value>Correction du problème de tâche de démarrage</value>
+  </data>
+  <data name="Dialog_StartupFixContent" xml:space="preserve">
+    <value>La version 2.0.3 a corrigé un bug dans la tâche de démarrage avec privilèges administrateur. Veuillez désactiver puis réactiver l'option « Lancer au démarrage » dans l'onglet Autres paramètres pour appliquer le correctif.</value>
+  </data>
+  <data name="Dialog_LogsSavedTitle" xml:space="preserve">
+    <value>Journaux enregistrés</value>
+  </data>
+  <data name="Dialog_LogsSavedContent" xml:space="preserve">
+    <value>Les journaux ont été enregistrés dans le dossier Téléchargements.</value>
+  </data>
+
+  <!-- Taskbar / System Tray -->
+  <data name="Taskbar_Menu_OpenSettingsWindow.Label" xml:space="preserve">
+    <value>Ouvrir les paramètres</value>
+  </data>
+  <data name="Taskbar_Menu_QuitApp.Label" xml:space="preserve">
+    <value>Quitter l'application</value>
+  </data>
+  <data name="Taskbar_Tooltip" xml:space="preserve">
+    <value>Cliquez pour ouvrir la fenêtre des paramètres de ThreeFingerDragOnWindows.</value>
+  </data>
+
+  <!-- Navigation -->
+  <data name="Nav_Touchpad.Content" xml:space="preserve">
+    <value>Pavé tactile</value>
+  </data>
+  <data name="Nav_ThreeFingerDrag.Content" xml:space="preserve">
+    <value>Glisser à trois doigts</value>
+  </data>
+  <data name="Nav_OtherSettings.Content" xml:space="preserve">
+    <value>Autres paramètres</value>
+  </data>
+  <data name="Nav_CloseSettings.Content" xml:space="preserve">
+    <value>Fermer les paramètres</value>
+  </data>
+  <data name="Nav_QuitApp.Content" xml:space="preserve">
+    <value>Quitter l'application</value>
+  </data>
+
+  <!-- Touchpad Settings -->
+  <data name="Touchpad_Initializing.Text" xml:space="preserve">
+    <value>Initialisation du service du pavé tactile...</value>
+  </data>
+  <data name="Touchpad_ContactsDebugPrompt.Title" xml:space="preserve">
+    <value>Touchez le pavé tactile pour afficher les entrées.</value>
+  </data>
+  <data name="Touchpad_InputsHeader" xml:space="preserve">
+    <value>Entrées :&#x0A;{0}</value>
+  </data>
+  <data name="Touchpad_ContactsDebugFormat" xml:space="preserve">
+    <value>Périphérique du pavé tactile : {0}&#x0A;{1}&#x0A;Intervalle d'événement : {2} ms</value>
+  </data>
+  <data name="Touchpad_StatusRegistered" xml:space="preserve">
+    <value>Le pavé tactile a été détecté et enregistré !&#x0A;{0}</value>
+  </data>
+  <data name="Touchpad_StatusReceiverFailed" xml:space="preserve">
+    <value>Le pavé tactile a été détecté, mais le récepteur d'entrées n'a pas pu être installé !</value>
+  </data>
+  <data name="Touchpad_StatusNotDetected" xml:space="preserve">
+    <value>Aucun pavé tactile détecté. Assurez-vous de disposer d'un pavé tactile de précision Windows compatible.</value>
+  </data>
+
+  <!-- Three Finger Drag Settings -->
+  <data name="ThreeFingerDrag_WindowWarning.Title" xml:space="preserve">
+    <value>Le glisser à trois doigts peut ne pas fonctionner correctement dans cette fenêtre de paramètres, essayez-le sur d'autres fenêtres !</value>
+  </data>
+  <data name="ThreeFingerDrag_Enable.Header" xml:space="preserve">
+    <value>Activer le glisser à trois doigts</value>
+  </data>
+  <data name="ThreeFingerDrag_Enable.Description" xml:space="preserve">
+    <value>Permet de sélectionner du texte, déplacer des fenêtres et d'autres objets avec trois doigts sur le pavé tactile (simulation du clic principal).</value>
+  </data>
+  <data name="ThreeFingerDrag_DisableWindowsGestures.Header" xml:space="preserve">
+    <value>Assurez-vous de désactiver les gestes à trois doigts de Windows</value>
+  </data>
+  <data name="ThreeFingerDrag_DisableWindowsGestures.Description" xml:space="preserve">
+    <value>Vous pouvez le faire dans les paramètres Windows (Bluetooth et appareils &gt; Pavé tactile). Vous pouvez également désactiver l'option « Appuyer deux fois et faire glisser pour sélectionner plusieurs éléments ».</value>
+  </data>
+  <data name="ThreeFingerDrag_GoToSettings.Content" xml:space="preserve">
+    <value>Ouvrir les paramètres</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseButton.Header" xml:space="preserve">
+    <value>Bouton de souris maintenu pendant le glissement</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseButton.Description" xml:space="preserve">
+    <value>Les boutons principal et secondaire suivent le réglage du bouton principal de la souris dans Windows.</value>
+  </data>
+  <data name="ThreeFingerDrag_ButtonNone.Content" xml:space="preserve">
+    <value>Aucun</value>
+  </data>
+  <data name="ThreeFingerDrag_ButtonPrimary.Content" xml:space="preserve">
+    <value>Principal</value>
+  </data>
+  <data name="ThreeFingerDrag_ButtonSecondary.Content" xml:space="preserve">
+    <value>Secondaire</value>
+  </data>
+  <data name="ThreeFingerDrag_ButtonMiddle.Content" xml:space="preserve">
+    <value>Milieu</value>
+  </data>
+  <data name="ThreeFingerDrag_ReleaseAndRestart.Header" xml:space="preserve">
+    <value>Permettre de lever les doigts et reprendre le glissement sans relâcher le clic</value>
+  </data>
+  <data name="ThreeFingerDrag_ReleaseAndRestart.Description" xml:space="preserve">
+    <value>Après avoir levé les trois doigts, l'utilisation d'un ou deux doigts relâche instantanément le clic. En revanche, si vous attendez, le clic n'est relâché qu'après un court délai. Cela vous permet de repositionner vos doigts sur le pavé tactile sans interrompre le glissement.</value>
+  </data>
+  <data name="ThreeFingerDrag_ReleaseDelay.Header" xml:space="preserve">
+    <value>Délai avant le relâchement du clic (ms)</value>
+  </data>
+  <data name="ThreeFingerDrag_ReleaseDelay.Description" xml:space="preserve">
+    <value>Recommandé : 500 ms.</value>
+  </data>
+  <data name="ThreeFingerDrag_CursorMoveHeader" xml:space="preserve">
+    <value>Activer le déplacement du curseur à trois doigts ({0})</value>
+  </data>
+  <data name="ThreeFingerDrag_CursorMove.Description" xml:space="preserve">
+    <value>Par défaut, le mouvement à trois doigts sur le pavé tactile ne déplace pas le pointeur. ThreeFingerDragOnWindows gère le mouvement du curseur de façon autonome, ce qui peut entraîner de légères différences par rapport au contrôle à un doigt. Vous pouvez personnaliser ce comportement ici ou le désactiver si vous utilisez une autre méthode pour déplacer le curseur à trois doigts.</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseSpeed.Header" xml:space="preserve">
+    <value>Vitesse du curseur</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseSpeed.Description" xml:space="preserve">
+    <value>Par défaut : 30</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseAcceleration.Header" xml:space="preserve">
+    <value>Accélération du curseur</value>
+  </data>
+  <data name="ThreeFingerDrag_MouseAcceleration.Description" xml:space="preserve">
+    <value>Par défaut : 10, 0 pour désactiver.</value>
+  </data>
+  <data name="ThreeFingerDrag_StartThreshold.Header" xml:space="preserve">
+    <value>Seuil de déplacement pour démarrer le glissement</value>
+  </data>
+  <data name="ThreeFingerDrag_StartThreshold.Description" xml:space="preserve">
+    <value>Le glissement ne démarre que si le curseur s'est déplacé d'au moins cette distance lors d'un mouvement à trois doigts. Cela permet de distinguer les gestes à trois doigts de ceux à quatre doigts. Recommandé : 100 px.</value>
+  </data>
+  <data name="ThreeFingerDrag_StopThreshold.Header" xml:space="preserve">
+    <value>Seuil de déplacement pour arrêter le glissement</value>
+  </data>
+  <data name="ThreeFingerDrag_StopThreshold.Description" xml:space="preserve">
+    <value>Le glissement s'arrête si le curseur s'est déplacé d'au moins cette distance lors d'un mouvement à un doigt. Recommandé : 10 px. Ce seuil ne peut pas être supérieur au seuil de démarrage.</value>
+  </data>
+  <data name="ThreeFingerDrag_Troubleshooting.Header" xml:space="preserve">
+    <value>Dépannage</value>
+  </data>
+  <data name="ThreeFingerDrag_MaxFingerMoveDistance.Header" xml:space="preserve">
+    <value>Limiter la distance maximale autorisée par mouvement de doigt</value>
+  </data>
+  <data name="ThreeFingerDrag_MaxFingerMoveDistance.Description" xml:space="preserve">
+    <value>Si les doigts se déplacent de plus de cette distance en une seule fois, l'événement est ignoré. Utile pour éviter les sauts du curseur dus à des rapports instables du pavé tactile. Définissez sur 0 pour désactiver. Par défaut : 0.</value>
+  </data>
+  <data name="ThreeFingerDrag_CursorAveraging.Header" xml:space="preserve">
+    <value>Lissage du mouvement du curseur</value>
+  </data>
+  <data name="ThreeFingerDrag_CursorAveraging.Description" xml:space="preserve">
+    <value>Déplace le curseur selon la moyenne des N dernières entrées. Augmentez cette valeur pour lisser le mouvement. Ne modifiez ce réglage qu'en cas de problème, car il augmente la latence. Par défaut : 1.</value>
+  </data>
+
+  <!-- Other Settings -->
+  <data name="Other_RunAtStartup.Header" xml:space="preserve">
+    <value>Lancer au démarrage</value>
+  </data>
+  <data name="Other_RunAtStartup.Description" xml:space="preserve">
+    <value>ThreeFingerDragOnWindows se lancera automatiquement au démarrage de Windows.</value>
+  </data>
+  <data name="Other_ElevatedStartupInfo.Title" xml:space="preserve">
+    <value>L'application est configurée pour s'exécuter avec des privilèges administrateur. La tâche de démarrage du Gestionnaire des tâches est donc désactivée et une autre tâche est enregistrée dans le Planificateur de tâches pour lancer l'application sans invite UAC.</value>
+  </data>
+  <data name="Other_StartupElevatedOn" xml:space="preserve">
+    <value>L'application est configurée pour se lancer au démarrage sans invite UAC.</value>
+  </data>
+  <data name="Other_StartupElevatedOnNotAdmin" xml:space="preserve">
+    <value>L'application est configurée pour se lancer au démarrage sans invite UAC. La désactivation nécessite de redémarrer l'application avec des privilèges administrateur.</value>
+  </data>
+  <data name="Other_StartupElevatedOff" xml:space="preserve">
+    <value>L'application n'est actuellement pas configurée pour se lancer au démarrage. Vous pouvez l'activer ici sans invite UAC.</value>
+  </data>
+  <data name="Other_StartupElevatedOffNotAdmin" xml:space="preserve">
+    <value>L'application n'est actuellement pas configurée pour se lancer au démarrage. Vous pouvez l'activer ici sans invite UAC, mais cela nécessite de redémarrer l'application avec des privilèges administrateur.</value>
+  </data>
+  <data name="Other_StartupEnabled" xml:space="preserve">
+    <value>L'application est actuellement configurée pour se lancer au démarrage.</value>
+  </data>
+  <data name="Other_StartupDisabled" xml:space="preserve">
+    <value>L'application n'est actuellement pas configurée pour se lancer au démarrage.</value>
+  </data>
+  <data name="Other_StartupDisabledByUser" xml:space="preserve">
+    <value>L'application ne peut pas se lancer au démarrage car la tâche de démarrage a été désactivée dans le Gestionnaire des tâches. Vous pouvez la réactiver là-bas puis recharger cette page.</value>
+  </data>
+  <data name="Other_StartupEnabledByPolicy" xml:space="preserve">
+    <value>La tâche de démarrage de l'application est activée par une stratégie de groupe. Vous pouvez toujours configurer une tâche de démarrage élevée pour exécuter l'application en tant qu'administrateur.</value>
+  </data>
+  <data name="Other_StartupDisabledByPolicy" xml:space="preserve">
+    <value>La tâche de démarrage de l'application est désactivée par une stratégie de groupe. Vous pouvez toujours configurer une tâche de démarrage élevée pour exécuter l'application en tant qu'administrateur.</value>
+  </data>
+  <data name="Other_RunAsAdmin.Header" xml:space="preserve">
+    <value>Exécuter en tant qu'administrateur</value>
+  </data>
+  <data name="Other_RunAsAdmin.Description" xml:space="preserve">
+    <value>Si l'application ne s'exécute pas en tant qu'administrateur, le glissement ne fonctionnera pas lorsqu'une fenêtre disposant de privilèges administrateur est active.</value>
+  </data>
+  <data name="Other_ElevatedStatusAdmin" xml:space="preserve">
+    <value>L'application dispose actuellement de privilèges élevés (exécutée en tant qu'administrateur).</value>
+  </data>
+  <data name="Other_ElevatedStatusNotAdmin" xml:space="preserve">
+    <value>L'application ne dispose pas actuellement de privilèges élevés (non exécutée en tant qu'administrateur).</value>
+  </data>
+  <data name="Other_ShowTrayIcon.Header" xml:space="preserve">
+    <value>Afficher l'icône dans la zone de notification</value>
+  </data>
+  <data name="Other_ShowTrayIcon.Description" xml:space="preserve">
+    <value>Afficher l'icône de l'application dans la zone de notification de la barre des tâches. Si elle est masquée, relancez l'application pour rouvrir les paramètres.</value>
+  </data>
+  <data name="Other_Language.Header" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="Other_Language.Description" xml:space="preserve">
+    <value>Choisissez la langue d'affichage de l'application. Par défaut, suit la langue de Windows.</value>
+  </data>
+  <data name="Other_LanguageSystem.Content" xml:space="preserve">
+    <value>Suivre la langue de Windows</value>
+  </data>
+  <data name="Other_LanguageRestartInfo.Title" xml:space="preserve">
+    <value>Redémarrez l'application pour appliquer le changement de langue.</value>
+  </data>
+  <data name="Other_RecordLogs.Header" xml:space="preserve">
+    <value>Enregistrer les journaux</value>
+  </data>
+  <data name="Other_RecordLogs.Description" xml:space="preserve">
+    <value>Pour enregistrer les journaux, activez cette option, reproduisez le problème, désactivez-la, enregistrez le fichier et joignez-le à un ticket GitHub. Le fichier contient uniquement les 10000 dernières lignes.</value>
+  </data>
+  <data name="Other_SaveLogsButton.Content" xml:space="preserve">
+    <value>Enregistrer le journal</value>
+  </data>
+  <data name="Other_AboutGroup.Header" xml:space="preserve">
+    <value>À propos</value>
+  </data>
+  <data name="Other_AboutCopyright.Description" xml:space="preserve">
+    <value>© 2023-2025. Tous droits réservés.</value>
+  </data>
+  <data name="Other_Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Other_GitHubRepo.Content" xml:space="preserve">
+    <value>Dépôt GitHub</value>
+  </data>
+  <data name="Other_DonatePaypal.Content" xml:space="preserve">
+    <value>Faire un don via PayPal</value>
+  </data>
+  <data name="Other_OpenGitHubIssue.Content" xml:space="preserve">
+    <value>Ouvrir un ticket GitHub</value>
+  </data>
+</root>

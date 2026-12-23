@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -41,11 +41,11 @@ public bool ThreeFingerDrag { get; set; } = true;
 
 public enum ThreeFingerDragButtonType {
     NONE,
-    LEFT,
-    RIGHT,
+    PRIMARY,
+    SECONDARY,
     MIDDLE,
 }
-public ThreeFingerDragButtonType ThreeFingerDragButton { get; set; } = ThreeFingerDragButtonType.LEFT;
+public ThreeFingerDragButtonType ThreeFingerDragButton { get; set; } = ThreeFingerDragButtonType.PRIMARY;
 
     public bool ThreeFingerDragAllowReleaseAndRestart { get; set; } = true;
     public int ThreeFingerDragReleaseDelay { get; set; } = 500;

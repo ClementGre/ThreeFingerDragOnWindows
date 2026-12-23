@@ -16,7 +16,7 @@ namespace ThreeFingerDragOnWindows.settings;
 
 public class SettingsData
 {
-    private const int CURRENT_SETTINGS_VERSION = 5;
+    private const int CURRENT_SETTINGS_VERSION = 6;
 
     // Other
     public static bool DidVersionChanged { get; set; } = false;
@@ -193,11 +193,14 @@ public class SettingsData
         DISABLE_ELEVATED_RUN_WITH_STARTUP,
         ENABLE_ELEVATED_STARTUP,
         DISABLE_ELEVATED_STARTUP,
+        OPEN_OTHER_SETTINGS,
     }
 
     public StartupActionType StartupAction { get; set; } = StartupActionType.NONE;
 
     public bool RunElevated { get; set; } = false;
+
+    public bool ShowSystemTrayIcon { get; set; } = true;
 
     public bool RecordLogs { get; set; } = false;
 
@@ -206,6 +209,9 @@ public class SettingsData
         WindowsHook,
         IntervalBased
     }
+
+    public string Language { get; set; } = string.Empty;
+
 
     public ProfileSwitchingDetectionMode DetectionMode { get; set; } = ProfileSwitchingDetectionMode.WindowsHook;
     public int DetectionInterval { get; set; } = 2000;
@@ -231,13 +237,15 @@ public class SettingsData
         }
 
         up.Profiles ??= new List<ProfileInfo>();
+        var loadedSettingsVersion = up.SettingsVersion;
+        up.Language ??= string.Empty;
 
-        if (up.SettingsVersion < 1)
+        if (loadedSettingsVersion < 1)
         {
             Logger.Log("Updating settings to version 1");
             up.save();
         }
-        if (up.SettingsVersion < 2)
+        if (loadedSettingsVersion < 2)
         {
             Logger.Log("Updating settings to version 2");
             if (up.RunElevated && StartupManager.IsElevatedStartupOn())
@@ -261,9 +269,9 @@ public class SettingsData
                         {
                             XamlRoot = App.SettingsWindow.Content.XamlRoot,
                             Style = Application.Current.Resources["DefaultContentDialogStyle"] as Style,
-                            Title = "Fixing startup task issue",
-                            Content = "The v2.0.3 fixed a bug in the app startup task with elevated privileges. Please disable and re-enable the \"Run at startup\" option in the Other Settings tab to fix this bug.",
-                            CloseButtonText = "Ok"
+                            Title = Localization.Get("Dialog_StartupFixTitle"),
+                            Content = Localization.Get("Dialog_StartupFixContent"),
+                            CloseButtonText = Localization.Get("Common_Ok")
                         };
                         dialog.ShowAsyncDraggable();
                     });
@@ -271,12 +279,12 @@ public class SettingsData
             }
         }
 
-        if (up.SettingsVersion < 5)
+        if (loadedSettingsVersion < 6)
         {
-            Logger.Log("Updating settings to version 5 - migrating to profiles");
+            Logger.Log("Updating settings to version 6");
         }
 
-        if (up.SettingsVersion != CURRENT_SETTINGS_VERSION)
+        if (loadedSettingsVersion != CURRENT_SETTINGS_VERSION)
         {
             DidVersionChanged = true;
             up.save();
