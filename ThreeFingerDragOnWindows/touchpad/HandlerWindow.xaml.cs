@@ -74,7 +74,7 @@ public sealed partial class HandlerWindow : Window {
     private long _lastContactCtms = Ctms();
 
     public void OnTouchpadContact(IntPtr currentDevice, List<TouchpadContact> contacts){
-        if(App.SettingsData.ThreeFingerDrag){
+        if(App.SettingsData.ActiveProfile.ThreeFingerDrag){
             _threeFingersDrag.OnTouchpadContact(currentDevice, _oldContacts, contacts.ToArray(), Ctms() - _lastContactCtms);
         }
 

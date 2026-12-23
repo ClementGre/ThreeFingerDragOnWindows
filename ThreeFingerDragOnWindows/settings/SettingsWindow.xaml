@@ -1,4 +1,4 @@
-<Window
+﻿<Window
     x:Class="ThreeFingerDragOnWindows.settings.SettingsWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -67,9 +67,9 @@
                         <FontIcon Glyph="&#xEFA5;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem x:Uid="Nav_ThreeFingerDrag" Tag="ThreeFingerDrag" x:Name="ThreeFingerDrag">
+                <NavigationViewItem x:Uid="Nav_Profiles" Tag="Profiles" x:Name="Profiles">
                     <NavigationViewItem.Icon>
-                        <FontIcon Glyph="&#xE759;" />
+                        <FontIcon Glyph="&#xE7EE;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
                 <NavigationViewItem x:Uid="Nav_OtherSettings" Tag="Other Settings" x:Name="OtherSettings">
@@ -77,6 +77,9 @@
                         <FontIcon Glyph="&#xE713;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
+                <!-- Followed by one item per profile, added in code -->
+                <NavigationViewItemHeader x:Uid="Nav_ThreeFingerDrag" x:Name="ThreeFingerDragHeader"
+                                          Loaded="SectionHeader_Loaded" />
             </NavigationView.MenuItems>
 
             <NavigationView.PaneFooter>

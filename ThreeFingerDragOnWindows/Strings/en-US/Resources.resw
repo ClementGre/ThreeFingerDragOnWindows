@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -315,5 +315,119 @@
   </data>
   <data name="Other_OpenGitHubIssue.Content" xml:space="preserve">
     <value>Open GitHub issue</value>
+  </data>
+  <data name="Profile_Use.Content" xml:space="preserve">
+    <value>Use as default</value>
+  </data>
+  <data name="Profile_UseTooltip" xml:space="preserve">
+    <value>Apply this profile now, and whenever no program of another profile is in the foreground</value>
+  </data>
+  <data name="Profile_Rename.Content" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Profile_Duplicate.Content" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="Profile_Delete.Content" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Profile_StatusDefaultActive" xml:space="preserve">
+    <value>Default profile, currently applied</value>
+  </data>
+  <data name="Profile_StatusDefault" xml:space="preserve">
+    <value>Default profile</value>
+  </data>
+  <data name="Profile_StatusActive" xml:space="preserve">
+    <value>Currently applied</value>
+  </data>
+  <data name="Profile_CreateTitle" xml:space="preserve">
+    <value>Create a new profile</value>
+  </data>
+  <data name="Profile_Create" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="Profile_NewName" xml:space="preserve">
+    <value>New profile</value>
+  </data>
+  <data name="Profile_DuplicateTitle" xml:space="preserve">
+    <value>Duplicate profile</value>
+  </data>
+  <data name="Profile_DuplicateAction" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="Profile_CopyName" xml:space="preserve">
+    <value>{0} copy</value>
+  </data>
+  <data name="Profile_RenameTitle" xml:space="preserve">
+    <value>Rename profile</value>
+  </data>
+  <data name="Profile_RenameAction" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Profile_DeleteTitle" xml:space="preserve">
+    <value>Delete profile</value>
+  </data>
+  <data name="Profile_DeleteContent" xml:space="preserve">
+    <value>Delete the profile "{0}"? This cannot be undone.</value>
+  </data>
+  <data name="Profile_DeleteAction" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Profile_NameTaken" xml:space="preserve">
+    <value>Another profile already has this name.</value>
+  </data>
+  <data name="Profile_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Profile_Switching.Header" xml:space="preserve">
+    <value>Switch to this profile automatically</value>
+  </data>
+  <data name="Profile_Switching.Description" xml:space="preserve">
+    <value>Apply this profile while one of the programs below is in the foreground. Leaving them brings back the default profile. If several profiles list a program, the default profile wins, then the first one in the list.</value>
+  </data>
+  <data name="Profile_Programs.Header" xml:space="preserve">
+    <value>Associated programs</value>
+  </data>
+  <data name="Profile_AddProgram.Content" xml:space="preserve">
+    <value>Add program...</value>
+  </data>
+  <data name="Profile_AddRunning.Content" xml:space="preserve">
+    <value>Add running program...</value>
+  </data>
+  <data name="Profile_RunningTitle" xml:space="preserve">
+    <value>Select a running program</value>
+  </data>
+  <data name="Profile_Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Other_ProfileSwitching.Header" xml:space="preserve">
+    <value>Automatic profile switching</value>
+  </data>
+  <data name="Other_ProfileSwitching.Description" xml:space="preserve">
+    <value>How the app detects that you switched to another program.</value>
+  </data>
+  <data name="Other_DetectionInterval.Header" xml:space="preserve">
+    <value>Check every (ms)</value>
+  </data>
+  <data name="Other_DetectionHook.Content" xml:space="preserve">
+    <value>Windows hook (instant)</value>
+  </data>
+  <data name="Other_DetectionTimer.Content" xml:space="preserve">
+    <value>Interval (fallback)</value>
+  </data>
+  <data name="Nav_Profiles.Content" xml:space="preserve">
+    <value>Profiles</value>
+  </data>
+  <data name="Profile_New.Content" xml:space="preserve">
+    <value>New profile</value>
+  </data>
+  <data name="Profile_ConfigName" xml:space="preserve">
+    <value>{0} Config</value>
+  </data>
+  <data name="Profile_ConflictWins" xml:space="preserve">
+    <value>Also in {0}. This profile takes priority.</value>
+  </data>
+  <data name="Profile_ConflictLoses" xml:space="preserve">
+    <value>Also in {0}. {1} takes priority.</value>
   </data>
 </root>

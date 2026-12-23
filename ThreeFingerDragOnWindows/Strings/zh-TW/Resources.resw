@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -315,5 +315,119 @@
   </data>
   <data name="Other_OpenGitHubIssue.Content" xml:space="preserve">
     <value>提交 GitHub Issue</value>
+  </data>
+  <data name="Profile_Use.Content" xml:space="preserve">
+    <value>設為預設</value>
+  </data>
+  <data name="Profile_UseTooltip" xml:space="preserve">
+    <value>立即套用此設定檔，並在其他設定檔的程式不在前景時使用它</value>
+  </data>
+  <data name="Profile_Rename.Content" xml:space="preserve">
+    <value>重新命名</value>
+  </data>
+  <data name="Profile_Duplicate.Content" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="Profile_Delete.Content" xml:space="preserve">
+    <value>刪除</value>
+  </data>
+  <data name="Profile_StatusDefaultActive" xml:space="preserve">
+    <value>預設設定檔，目前已套用</value>
+  </data>
+  <data name="Profile_StatusDefault" xml:space="preserve">
+    <value>預設設定檔</value>
+  </data>
+  <data name="Profile_StatusActive" xml:space="preserve">
+    <value>目前已套用</value>
+  </data>
+  <data name="Profile_CreateTitle" xml:space="preserve">
+    <value>建立新設定檔</value>
+  </data>
+  <data name="Profile_Create" xml:space="preserve">
+    <value>建立</value>
+  </data>
+  <data name="Profile_NewName" xml:space="preserve">
+    <value>新設定檔</value>
+  </data>
+  <data name="Profile_DuplicateTitle" xml:space="preserve">
+    <value>複製設定檔</value>
+  </data>
+  <data name="Profile_DuplicateAction" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="Profile_CopyName" xml:space="preserve">
+    <value>{0} 複本</value>
+  </data>
+  <data name="Profile_RenameTitle" xml:space="preserve">
+    <value>重新命名設定檔</value>
+  </data>
+  <data name="Profile_RenameAction" xml:space="preserve">
+    <value>重新命名</value>
+  </data>
+  <data name="Profile_DeleteTitle" xml:space="preserve">
+    <value>刪除設定檔</value>
+  </data>
+  <data name="Profile_DeleteContent" xml:space="preserve">
+    <value>要刪除設定檔「{0}」嗎？此動作無法復原。</value>
+  </data>
+  <data name="Profile_DeleteAction" xml:space="preserve">
+    <value>刪除</value>
+  </data>
+  <data name="Profile_NameTaken" xml:space="preserve">
+    <value>已有其他設定檔使用此名稱。</value>
+  </data>
+  <data name="Profile_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Profile_Switching.Header" xml:space="preserve">
+    <value>自動切換到此設定檔</value>
+  </data>
+  <data name="Profile_Switching.Description" xml:space="preserve">
+    <value>當下列程式之一位於前景時套用此設定檔。離開後恢復預設設定檔。如果多個設定檔包含同一程式，預設設定檔優先，其次是清單中的第一個。</value>
+  </data>
+  <data name="Profile_Programs.Header" xml:space="preserve">
+    <value>關聯的程式</value>
+  </data>
+  <data name="Profile_AddProgram.Content" xml:space="preserve">
+    <value>新增程式...</value>
+  </data>
+  <data name="Profile_AddRunning.Content" xml:space="preserve">
+    <value>新增執行中的程式...</value>
+  </data>
+  <data name="Profile_RunningTitle" xml:space="preserve">
+    <value>選擇執行中的程式</value>
+  </data>
+  <data name="Profile_Add" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="Other_ProfileSwitching.Header" xml:space="preserve">
+    <value>自動切換設定檔</value>
+  </data>
+  <data name="Other_ProfileSwitching.Description" xml:space="preserve">
+    <value>應用程式如何偵測您切換到其他程式。</value>
+  </data>
+  <data name="Other_DetectionInterval.Header" xml:space="preserve">
+    <value>檢查間隔 (毫秒)</value>
+  </data>
+  <data name="Other_DetectionHook.Content" xml:space="preserve">
+    <value>Windows 掛鉤（即時）</value>
+  </data>
+  <data name="Other_DetectionTimer.Content" xml:space="preserve">
+    <value>定時檢查（備用）</value>
+  </data>
+  <data name="Nav_Profiles.Content" xml:space="preserve">
+    <value>設定檔</value>
+  </data>
+  <data name="Profile_New.Content" xml:space="preserve">
+    <value>新增設定檔</value>
+  </data>
+  <data name="Profile_ConfigName" xml:space="preserve">
+    <value>{0} 設定</value>
+  </data>
+  <data name="Profile_ConflictWins" xml:space="preserve">
+    <value>{0} 中也包含此程式。此設定檔優先。</value>
+  </data>
+  <data name="Profile_ConflictLoses" xml:space="preserve">
+    <value>{0} 中也包含此程式。{1} 優先。</value>
   </data>
 </root>

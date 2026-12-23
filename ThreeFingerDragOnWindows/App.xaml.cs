@@ -18,6 +18,7 @@ public partial class App {
     public static App Instance;
     public static SettingsData SettingsData;
     public static SettingsWindow SettingsWindow;
+    public static SmartProfileSwitcher SmartProfileSwitcher;
 
     public HandlerWindow HandlerWindow;
 
@@ -72,6 +73,9 @@ public partial class App {
         } else{
             HandlerWindow = new HandlerWindow(this);
         }
+
+        SmartProfileSwitcher = new SmartProfileSwitcher();
+        SmartProfileSwitcher.Start();
     }
 
 
@@ -104,6 +108,7 @@ public partial class App {
     }
 
     public void Quit(){
+        SmartProfileSwitcher?.Stop();
         HandlerWindow?.Close();
         SettingsWindow?.Close();
     }

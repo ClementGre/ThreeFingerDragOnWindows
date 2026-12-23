@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -315,5 +315,119 @@
   </data>
   <data name="Other_OpenGitHubIssue.Content" xml:space="preserve">
     <value>GitHub Issue を作成</value>
+  </data>
+  <data name="Profile_Use.Content" xml:space="preserve">
+    <value>既定にする</value>
+  </data>
+  <data name="Profile_UseTooltip" xml:space="preserve">
+    <value>このプロファイルを今すぐ適用し、他のプロファイルのプログラムが前面にないときも使用します</value>
+  </data>
+  <data name="Profile_Rename.Content" xml:space="preserve">
+    <value>名前を変更</value>
+  </data>
+  <data name="Profile_Duplicate.Content" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="Profile_Delete.Content" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Profile_StatusDefaultActive" xml:space="preserve">
+    <value>既定のプロファイル（適用中）</value>
+  </data>
+  <data name="Profile_StatusDefault" xml:space="preserve">
+    <value>既定のプロファイル</value>
+  </data>
+  <data name="Profile_StatusActive" xml:space="preserve">
+    <value>適用中</value>
+  </data>
+  <data name="Profile_CreateTitle" xml:space="preserve">
+    <value>新しいプロファイルを作成</value>
+  </data>
+  <data name="Profile_Create" xml:space="preserve">
+    <value>作成</value>
+  </data>
+  <data name="Profile_NewName" xml:space="preserve">
+    <value>新しいプロファイル</value>
+  </data>
+  <data name="Profile_DuplicateTitle" xml:space="preserve">
+    <value>プロファイルを複製</value>
+  </data>
+  <data name="Profile_DuplicateAction" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="Profile_CopyName" xml:space="preserve">
+    <value>{0} のコピー</value>
+  </data>
+  <data name="Profile_RenameTitle" xml:space="preserve">
+    <value>プロファイル名を変更</value>
+  </data>
+  <data name="Profile_RenameAction" xml:space="preserve">
+    <value>変更</value>
+  </data>
+  <data name="Profile_DeleteTitle" xml:space="preserve">
+    <value>プロファイルを削除</value>
+  </data>
+  <data name="Profile_DeleteContent" xml:space="preserve">
+    <value>プロファイル「{0}」を削除しますか？この操作は元に戻せません。</value>
+  </data>
+  <data name="Profile_DeleteAction" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Profile_NameTaken" xml:space="preserve">
+    <value>この名前は別のプロファイルで使われています。</value>
+  </data>
+  <data name="Profile_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Profile_Switching.Header" xml:space="preserve">
+    <value>このプロファイルに自動で切り替える</value>
+  </data>
+  <data name="Profile_Switching.Description" xml:space="preserve">
+    <value>下のプログラムが前面にある間、このプロファイルを適用します。離れると既定のプロファイルに戻ります。複数のプロファイルが同じプログラムを含む場合は、既定のプロファイル、次に一覧の最初のプロファイルが優先されます。</value>
+  </data>
+  <data name="Profile_Programs.Header" xml:space="preserve">
+    <value>関連付けるプログラム</value>
+  </data>
+  <data name="Profile_AddProgram.Content" xml:space="preserve">
+    <value>プログラムを追加...</value>
+  </data>
+  <data name="Profile_AddRunning.Content" xml:space="preserve">
+    <value>実行中のプログラムを追加...</value>
+  </data>
+  <data name="Profile_RunningTitle" xml:space="preserve">
+    <value>実行中のプログラムを選択</value>
+  </data>
+  <data name="Profile_Add" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="Other_ProfileSwitching.Header" xml:space="preserve">
+    <value>プロファイルの自動切り替え</value>
+  </data>
+  <data name="Other_ProfileSwitching.Description" xml:space="preserve">
+    <value>別のプログラムへの切り替えを検出する方法。</value>
+  </data>
+  <data name="Other_DetectionInterval.Header" xml:space="preserve">
+    <value>確認間隔 (ms)</value>
+  </data>
+  <data name="Other_DetectionHook.Content" xml:space="preserve">
+    <value>Windows フック（即時）</value>
+  </data>
+  <data name="Other_DetectionTimer.Content" xml:space="preserve">
+    <value>一定間隔（代替）</value>
+  </data>
+  <data name="Nav_Profiles.Content" xml:space="preserve">
+    <value>プロファイル</value>
+  </data>
+  <data name="Profile_New.Content" xml:space="preserve">
+    <value>新しいプロファイル</value>
+  </data>
+  <data name="Profile_ConfigName" xml:space="preserve">
+    <value>{0} の設定</value>
+  </data>
+  <data name="Profile_ConflictWins" xml:space="preserve">
+    <value>{0} にも含まれています。このプロファイルが優先されます。</value>
+  </data>
+  <data name="Profile_ConflictLoses" xml:space="preserve">
+    <value>{0} にも含まれています。{1} が優先されます。</value>
   </data>
 </root>

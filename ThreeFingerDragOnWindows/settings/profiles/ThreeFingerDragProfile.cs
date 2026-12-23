@@ -1,0 +1,91 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json;
+
+namespace ThreeFingerDragOnWindows.settings.profiles;
+
+/// <summary>
+/// A set of three finger drag settings. Property names match the ones preferences.json used before
+/// profiles existed, so that old settings can be read directly into a profile.
+/// </summary>
+public class ThreeFingerDragProfile{
+    public string Id { get; set; } = Guid.NewGuid().ToString("N");
+    public string Name { get; set; } = "Default";
+
+    // Smart profile switching
+    public bool SmartSwitchingEnabled { get; set; } = false;
+    public List<string> AssociatedPrograms { get; set; } = new();
+
+    // Three finger drag settings
+    public bool ThreeFingerDrag { get; set; } = true;
+
+    public enum ThreeFingerDragButtonType{
+        NONE,
+        PRIMARY,
+        SECONDARY,
+        MIDDLE,
+    }
+
+    public ThreeFingerDragButtonType ThreeFingerDragButton { get; set; } = ThreeFingerDragButtonType.PRIMARY;
+    public bool ThreeFingerDragAllowReleaseAndRestart { get; set; } = true;
+    public int ThreeFingerDragReleaseDelay { get; set; } = 500;
+
+    public class ThreeFingerDragConfig{
+        public bool ThreeFingerDragCursorMove { get; set; } = true;
+        public float ThreeFingerDragCursorSpeed { get; set; } = 30;
+        public float ThreeFingerDragCursorAcceleration { get; set; } = 10;
+    }
+
+    // Cursor movement settings, per touchpad device id
+    public Dictionary<string, ThreeFingerDragConfig> ThreeFingerDeviceDragCursorConfigs { get; set; } = new();
+
+    public int ThreeFingerDragCursorAveraging { get; set; } = 1;
+    public int ThreeFingerDragMaxFingerMoveDistance { get; set; } = 0;
+    public int ThreeFingerDragStartThreshold { get; set; } = 100;
+    public int ThreeFingerDragStopThreshold { get; set; } = 10;
+
+    public ThreeFingerDragConfig GetCursorConfig(string deviceId){
+        return deviceId != null && ThreeFingerDeviceDragCursorConfigs.TryGetValue(deviceId, out var config)
+            ? config
+            : new ThreeFingerDragConfig();
+    }
+
+    public bool IsAssociatedWith(string programPath){
+        return SmartSwitchingEnabled && programPath != null
+            && AssociatedPrograms.Any(p => string.Equals(p, programPath, StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>Copies every setting. Program associations are copied too.</summary>
+    public ThreeFingerDragProfile Duplicate(string name){
+        var copy = JsonSerializer.Deserialize<ThreeFingerDragProfile>(JsonSerializer.Serialize(this))!;
+        copy.Id = Guid.NewGuid().ToString("N");
+        copy.Name = name;
+        return copy;
+    }
+
+    /// <summary>Whether a preferences.json was written before profiles existed.</summary>
+    public static bool IsLegacySettings(string json){
+        using var document = JsonDocument.Parse(json);
+        return document.RootElement.ValueKind == JsonValueKind.Object
+            && document.RootElement.TryGetProperty(nameof(ThreeFingerDrag), out _);
+    }
+
+    /// <summary>Reads the settings of a preferences.json written before profiles existed.</summary>
+    public static ThreeFingerDragProfile FromLegacySettings(string json){
+        var profile = JsonSerializer.Deserialize<ThreeFingerDragProfile>(json) ?? new ThreeFingerDragProfile();
+        profile.ThreeFingerDeviceDragCursorConfigs ??= new();
+        profile.AssociatedPrograms ??= new();
+        return profile;
+    }
+
+    /// <summary>
+    /// The profile to use while the given program is in the foreground. When several profiles list it,
+    /// the default profile wins, then the first one. When none does, the default profile is used.
+    /// </summary>
+    public static ThreeFingerDragProfile Resolve(IReadOnlyList<ThreeFingerDragProfile> profiles,
+        ThreeFingerDragProfile defaultProfile, string programPath){
+        if(defaultProfile.IsAssociatedWith(programPath)) return defaultProfile;
+        return profiles.FirstOrDefault(p => p.IsAssociatedWith(programPath)) ?? defaultProfile;
+    }
+}

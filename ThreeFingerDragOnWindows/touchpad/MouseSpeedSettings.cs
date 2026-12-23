@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using ThreeFingerDragOnWindows.settings;
+using ThreeFingerDragOnWindows.settings.profiles;
 using ThreeFingerDragOnWindows.utils;
 
 namespace ThreeFingerDragOnWindows.touchpad;
@@ -12,22 +12,30 @@ public class MouseSpeedSettings : INotifyPropertyChanged
     private bool _cursorMoveProperty;
     private float _cursorSpeedProperty;
     private float _cursorAccelerationProperty;
+    private readonly ThreeFingerDragProfile _profile;
     public TouchpadDeviceInfo TouchpadDevice { get; set; }
     public string Header { get; }
     
-    public MouseSpeedSettings(SettingsData.ThreeFingerDragConfig dragConfig, TouchpadDeviceInfo device)
+    public MouseSpeedSettings(ThreeFingerDragProfile profile, TouchpadDeviceInfo device)
     {
+        _profile = profile;
         TouchpadDevice = device;
         Header = Localization.Format("ThreeFingerDrag_CursorMoveHeader", TouchpadDevice);
 
-        CursorMoveProperty = dragConfig.ThreeFingerDragCursorMove;
-        CursorSpeedProperty = dragConfig.ThreeFingerDragCursorSpeed;
-        CursorAccelerationProperty = dragConfig.ThreeFingerDragCursorAcceleration;
+        var config = profile.GetCursorConfig(device.deviceId);
+        _cursorMoveProperty = config.ThreeFingerDragCursorMove;
+        _cursorSpeedProperty = config.ThreeFingerDragCursorSpeed;
+        _cursorAccelerationProperty = config.ThreeFingerDragCursorAcceleration;
     }
-    
+
     private void UpdateDragConfig()
     {
-        App.SettingsData.ThreeFingerDeviceDragCursorConfigs[TouchpadDevice.deviceId] = new SettingsData.ThreeFingerDragConfig(_cursorMoveProperty, _cursorSpeedProperty, _cursorAccelerationProperty);
+        _profile.ThreeFingerDeviceDragCursorConfigs[TouchpadDevice.deviceId] = new ThreeFingerDragProfile.ThreeFingerDragConfig
+        {
+            ThreeFingerDragCursorMove = _cursorMoveProperty,
+            ThreeFingerDragCursorSpeed = _cursorSpeedProperty,
+            ThreeFingerDragCursorAcceleration = _cursorAccelerationProperty
+        };
     }
 
     public bool CursorMoveProperty

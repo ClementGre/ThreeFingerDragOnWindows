@@ -75,6 +75,26 @@
                      IsOpen="True"
                      Severity="Informational" />
 
+            <wuc:SettingsCard x:Uid="Other_ProfileSwitching"
+                              HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xE945;}">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <NumberBox x:Name="DetectionInterval"
+                               x:Uid="Other_DetectionInterval"
+                               Minimum="500"
+                               Maximum="10000"
+                               SmallChange="100"
+                               SpinButtonPlacementMode="Compact"
+                               ValueChanged="DetectionInterval_ValueChanged" />
+                    <ComboBox x:Name="DetectionMode"
+                              VerticalAlignment="Bottom"
+                              MinWidth="240"
+                              SelectionChanged="DetectionMode_SelectionChanged">
+                        <ComboBoxItem x:Uid="Other_DetectionHook" />
+                        <ComboBoxItem x:Uid="Other_DetectionTimer" />
+                    </ComboBox>
+                </StackPanel>
+            </wuc:SettingsCard>
+
             <wuc:SettingsCard x:Uid="Other_RecordLogs"
                               HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xE8E5;}">
 

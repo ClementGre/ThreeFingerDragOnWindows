@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="ThreeFingerDragOnWindows.settings.ProfilesSettings"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollView HorizontalAlignment="Stretch" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20,0,20,20" Spacing="5">
+            <StackPanel x:Name="Cards" Spacing="5" />
+            <Button x:Uid="Profile_New" Margin="0,8,0,0" Click="NewProfile_Click" />
+        </StackPanel>
+    </ScrollView>
+</Page>

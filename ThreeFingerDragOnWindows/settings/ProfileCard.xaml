@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="ThreeFingerDragOnWindows.settings.ProfileCard"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:wuc="using:WinUICommunity">
+
+            <wuc:SettingsExpander
+                x:Name="Expander"
+                HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xE7EE;}">
+                <Button x:Name="UseButton" x:Uid="Profile_Use" Click="UseProfile_Click" />
+                <wuc:SettingsExpander.Items>
+                    <wuc:SettingsCard x:Uid="Profile_Switching">
+                        <ToggleSwitch x:Name="AutoSwitch" IsOn="{x:Bind SmartSwitchingProperty, Mode=TwoWay}" />
+                    </wuc:SettingsCard>
+                    <wuc:SettingsCard x:Uid="Profile_Programs" IsEnabled="{Binding ElementName=AutoSwitch, Path=IsOn}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button x:Uid="Profile_AddProgram" Click="AddProgram_Click" />
+                            <Button x:Uid="Profile_AddRunning" Click="AddRunningProgram_Click" />
+                        </StackPanel>
+                    </wuc:SettingsCard>
+                    <wuc:SettingsCard ContentAlignment="Vertical" HorizontalContentAlignment="Stretch"
+                                      IsEnabled="{Binding ElementName=AutoSwitch, Path=IsOn}">
+                        <ListView ItemsSource="{x:Bind Programs}" SelectionMode="None" MaxHeight="300">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Path}"
+                                                       ToolTipService.ToolTip="{Binding Path}"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <StackPanel Orientation="Horizontal" Spacing="6"
+                                                        Visibility="{Binding WarningVisibility}">
+                                                <FontIcon Glyph="&#xE7BA;" FontSize="12"
+                                                          Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                                                <TextBlock Text="{Binding Warning}"
+                                                           Style="{StaticResource CaptionTextBlockStyle}"
+                                                           Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                        <Button Grid.Column="1"
+                                                Tag="{Binding Path}"
+                                                Click="RemoveProgram_Click">
+                                            <FontIcon Glyph="&#xE74D;" FontSize="14" />
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </wuc:SettingsCard>
+                    <wuc:SettingsCard ContentAlignment="Left">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button x:Uid="Profile_Rename" Click="RenameProfile_Click" />
+                            <Button x:Uid="Profile_Duplicate" Click="DuplicateProfile_Click" />
+                            <Button x:Name="DeleteButton" x:Uid="Profile_Delete" Click="DeleteProfile_Click" />
+                        </StackPanel>
+                    </wuc:SettingsCard>
+                </wuc:SettingsExpander.Items>
+            </wuc:SettingsExpander>
+</UserControl>

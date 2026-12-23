@@ -1,78 +1,105 @@
 ﻿using System;
-
 using System.Collections.Generic;
-
-using System.Diagnostics;
-
 using System.IO;
-
+using System.Linq;
 using System.Text.Json;
-
-using System.Threading.Tasks;
-
+using System.Text.Json.Serialization;
 using Windows.Storage;
-
 using Microsoft.UI.Xaml;
-
 using Microsoft.UI.Xaml.Controls;
-
+using ThreeFingerDragOnWindows.settings.profiles;
 using ThreeFingerDragOnWindows.utils;
-
 using WinUICommunity;
 
 namespace ThreeFingerDragOnWindows.settings;
 
-public class SettingsData{
-    private static int CURRENT_SETTINGS_VERSION = 6;
+public class SettingsData
+{
+    private const int CURRENT_SETTINGS_VERSION = 7;
 
     // Other
     public static bool DidVersionChanged { get; set; } = false;
     public int SettingsVersion { get; set; } = 0;
 
-    // Three finger drag Settings
-    public bool ThreeFingerDrag { get; set; } = true;
+    // Profiles. All reads and writes go through these instances, on the UI thread.
+    public List<ThreeFingerDragProfile> Profiles { get; set; } = new();
 
-    public enum ThreeFingerDragButtonType {
-        NONE = 0,
-        PRIMARY = 1,
-        SECONDARY = 2,
-        MIDDLE = 3,
-    }
-    public ThreeFingerDragButtonType ThreeFingerDragButton { get; set; } = ThreeFingerDragButtonType.PRIMARY;
+    /// <summary>The profile used when no program of another profile is in the foreground.</summary>
+    public string DefaultProfileId { get; set; }
 
-    public bool ThreeFingerDragAllowReleaseAndRestart { get; set; } = true;
-    public int ThreeFingerDragReleaseDelay { get; set; } = 500;
+    [JsonIgnore]
+    public ThreeFingerDragProfile DefaultProfile =>
+        Profiles.FirstOrDefault(p => p.Id == DefaultProfileId) ?? Profiles[0];
 
-    
-    public class ThreeFingerDragConfig
+    /// <summary>The profile currently applied to the touchpad. Not saved.</summary>
+    [JsonIgnore]
+    public ThreeFingerDragProfile ActiveProfile { get; private set; }
+
+    public event Action ActiveProfileChanged;
+
+    /// <summary>A profile was added, renamed or removed.</summary>
+    public event Action ProfilesChanged;
+
+    /// <summary>The programs of a profile, or whether it switches automatically, were changed.</summary>
+    public event Action AssociationsChanged;
+
+    public void SaveAssociations()
     {
-        public ThreeFingerDragConfig()
-        {
-            
-        }
-        public ThreeFingerDragConfig(bool cursorMoveProperty, float cursorSpeedProperty, float cursorAccelerationProperty)
-        {
-            ThreeFingerDragCursorMove = cursorMoveProperty;
-            ThreeFingerDragCursorSpeed = cursorSpeedProperty;
-            ThreeFingerDragCursorAcceleration = cursorAccelerationProperty;
-        }
-
-        public bool ThreeFingerDragCursorMove { get; set; } = true;
-        public float ThreeFingerDragCursorSpeed { get; set; } = 30;
-        public float ThreeFingerDragCursorAcceleration { get; set; } = 10;
+        save();
+        AssociationsChanged?.Invoke();
     }
 
-    public Dictionary<string, ThreeFingerDragConfig> ThreeFingerDeviceDragCursorConfigs { get; set; }
-    
-    public int ThreeFingerDragCursorAveraging { get; set; } = 1;
-    public int ThreeFingerDragMaxFingerMoveDistance{ get; set; } = 0;
+    public void Activate(ThreeFingerDragProfile profile)
+    {
+        if (ActiveProfile == profile) return;
+        ActiveProfile = profile;
+        Logger.Log($"Active profile: {profile.Name}");
+        ActiveProfileChanged?.Invoke();
+    }
 
-    public int ThreeFingerDragStartThreshold { get; set; } = 100;
-    public int ThreeFingerDragStopThreshold { get; set; } = 10;
-   
-    // Other settings
+    public void SetDefaultProfile(ThreeFingerDragProfile profile)
+    {
+        DefaultProfileId = profile.Id;
+        save();
+        ActiveProfile = profile;
+        ActiveProfileChanged?.Invoke(); // Also notifies when only the default profile changed
+    }
 
-    public enum StartupActionType{
+    public void AddProfile(ThreeFingerDragProfile profile)
+    {
+        Profiles.Add(profile);
+        save();
+        ProfilesChanged?.Invoke();
+    }
+
+    public void RenameProfile(ThreeFingerDragProfile profile, string name)
+    {
+        profile.Name = name;
+        save();
+        ProfilesChanged?.Invoke();
+    }
+
+    /// <summary>Removes a profile. The last one cannot be removed.</summary>
+    public void RemoveProfile(ThreeFingerDragProfile profile)
+    {
+        if (Profiles.Count <= 1 || !Profiles.Remove(profile)) return;
+        if (DefaultProfileId == profile.Id) DefaultProfileId = Profiles[0].Id;
+        save();
+        if (ActiveProfile == profile) Activate(DefaultProfile);
+        ProfilesChanged?.Invoke();
+    }
+
+    private void InitializeProfiles()
+    {
+        Profiles ??= new List<ThreeFingerDragProfile>();
+        Profiles.RemoveAll(p => p == null);
+        if (Profiles.Count == 0) Profiles.Add(new ThreeFingerDragProfile());
+        DefaultProfileId = DefaultProfile.Id;
+        ActiveProfile = DefaultProfile;
+    }
+
+    public enum StartupActionType
+    {
         NONE,
         ENABLE_ELEVATED_RUN_WITH_STARTUP,
         DISABLE_ELEVATED_RUN_WITH_STARTUP,
@@ -89,21 +116,37 @@ public class SettingsData{
 
     public bool RecordLogs { get; set; } = false;
 
+    public enum ProfileSwitchingDetectionMode
+    {
+        WindowsHook,
+        IntervalBased
+    }
+
     public string Language { get; set; } = string.Empty;
 
 
-    public static SettingsData load(){
+    public ProfileSwitchingDetectionMode DetectionMode { get; set; } = ProfileSwitchingDetectionMode.WindowsHook;
+    public int DetectionInterval { get; set; } = 2000;
+
+    public static SettingsData load()
+    {
         Logger.Log("Loading settings...");
 
         var filePath = getPath(true);
         SettingsData up;
+        string jsonString = null;
 
-        try{
-            var jsonString =  File.ReadAllText(filePath);
-            up = JsonSerializer.Deserialize<SettingsData>(jsonString);
+        try
+        {
+            jsonString = File.ReadAllText(filePath);
+            up = JsonSerializer.Deserialize<SettingsData>(jsonString) ?? new SettingsData();
             Logger.Log($"Settings loaded, version = {up.SettingsVersion}");
-        } catch(Exception e){
-            Console.WriteLine(e);
+        }
+        catch (Exception e)
+        {
+            Logger.Log($"Could not read the settings, using the default ones: {e.Message}");
+            Backup(filePath);
+            jsonString = null;
             up = new SettingsData();
             up.save();
         }
@@ -111,31 +154,50 @@ public class SettingsData{
         var loadedSettingsVersion = up.SettingsVersion;
         up.Language ??= string.Empty;
 
-        if (up.ThreeFingerDeviceDragCursorConfigs == null)
+        // Must run before any save(), which drops the fields that are not part of SettingsData anymore.
+        if (jsonString != null && ThreeFingerDragProfile.IsLegacySettings(jsonString))
         {
-            up.ThreeFingerDeviceDragCursorConfigs = new Dictionary<string, ThreeFingerDragConfig>(2);
-            up.save();
+            Logger.Log("Updating settings to version 7: moving the three finger drag settings to a profile");
+            Backup(filePath);
+            var profile = ThreeFingerDragProfile.FromLegacySettings(jsonString);
+            // Before version 6, the button setting referred to a physical button.
+            if (loadedSettingsVersion < 6)
+            {
+                profile.ThreeFingerDragButton = MouseOperations.ConvertPhysicalButtonToLogical(
+                    profile.ThreeFingerDragButton, MouseOperations.AreMouseButtonsSwapped());
+            }
+            up.Profiles = new List<ThreeFingerDragProfile> { profile };
         }
 
-        if(loadedSettingsVersion < 1){
+        up.InitializeProfiles();
+
+        if (loadedSettingsVersion < 1)
+        {
             Logger.Log("Updating settings to version 1");
             up.save();
         }
-        if(loadedSettingsVersion < 2){
+        if (loadedSettingsVersion < 2)
+        {
             Logger.Log("Updating settings to version 2");
-            if(up.RunElevated && StartupManager.IsElevatedStartupOn()){
-
-                if(Utils.IsAppRunningAsAdministrator()){
+            if (up.RunElevated && StartupManager.IsElevatedStartupOn())
+            {
+                if (Utils.IsAppRunningAsAdministrator())
+                {
                     StartupManager.DisableElevatedStartup();
                     StartupManager.EnableElevatedStartup();
-                } else{
-                    Utils.runOnMainThreadAfter(2000, () => {
-                        if(App.SettingsWindow?.Content?.XamlRoot == null){
+                }
+                else
+                {
+                    Utils.runOnMainThreadAfter(2000, () =>
+                    {
+                        if (App.SettingsWindow?.Content?.XamlRoot == null)
+                        {
                             Logger.Log("SettingsWindow not ready, skipping v2.0.3 upgrade dialog");
                             return;
                         }
 
-                        ContentDialog dialog = new ContentDialog{
+                        ContentDialog dialog = new ContentDialog
+                        {
                             XamlRoot = App.SettingsWindow.Content.XamlRoot,
                             Style = Application.Current.Resources["DefaultContentDialogStyle"] as Style,
                             Title = Localization.Get("Dialog_StartupFixTitle"),
@@ -146,16 +208,10 @@ public class SettingsData{
                     });
                 }
             }
-
         }
 
-        if(loadedSettingsVersion < 6){
-            Logger.Log("Updating settings to version 6");
-            up.ThreeFingerDragButton = MouseOperations.ConvertPhysicalButtonToLogical(
-                up.ThreeFingerDragButton, MouseOperations.AreMouseButtonsSwapped());
-        }
-
-        if(loadedSettingsVersion != CURRENT_SETTINGS_VERSION){
+        if (loadedSettingsVersion != CURRENT_SETTINGS_VERSION)
+        {
             DidVersionChanged = true;
             up.save();
         }
@@ -163,33 +219,41 @@ public class SettingsData{
         return up;
     }
 
-    public void save(){
-
+    public void save()
+    {
         SettingsVersion = CURRENT_SETTINGS_VERSION;
 
         var options = new JsonSerializerOptions { WriteIndented = true };
-
         var jsonString = JsonSerializer.Serialize(this, options);
 
         var filePath = getPath(false);
-
-        File.WriteAllText(filePath, jsonString);
-
+        // Write to a temporary file first, so that an interrupted write can't leave a truncated file.
+        var temporaryPath = filePath + ".tmp";
+        File.WriteAllText(temporaryPath, jsonString);
+        File.Move(temporaryPath, filePath, true);
     }
 
-    private static string getPath(bool createIfEmpty){
+    private static void Backup(string filePath)
+    {
+        try
+        {
+            File.Copy(filePath, filePath + ".bak", true);
+        }
+        catch (Exception e)
+        {
+            Logger.Log($"Could not back up the settings: {e.Message}");
+        }
+    }
 
+    private static string getPath(bool createIfEmpty)
+    {
         var dirPath = ApplicationData.Current.LocalFolder.Path;
-
         var filePath = Path.Combine(dirPath, "preferences.json");
-
-        
 
         Logger.Log("filepath: " + filePath);
 
-
-
-        if(!Directory.Exists(dirPath) || !File.Exists(filePath)){
+        if (!Directory.Exists(dirPath) || !File.Exists(filePath))
+        {
 
             Logger.Log("First run: creating settings file");
 
@@ -197,11 +261,9 @@ public class SettingsData{
 
             DidVersionChanged = true;
 
-            if(createIfEmpty) new SettingsData().save();  // Wait for the async save to complete
+            if (createIfEmpty) new SettingsData().save();  // Wait for the async save to complete
 
         }
-
-
 
         return filePath;
 

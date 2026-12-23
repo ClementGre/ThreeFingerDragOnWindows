@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Runtime.InteropServices;
-using ThreeFingerDragOnWindows.settings;
+using ThreeFingerDragOnWindows.settings.profiles;
 
 namespace ThreeFingerDragOnWindows.utils;
 
@@ -33,13 +33,13 @@ public class MouseOperations {
         return GetSystemMetrics(SM_SWAPBUTTON) != 0;
     }
 
-    internal static SettingsData.ThreeFingerDragButtonType ConvertPhysicalButtonToLogical(
-        SettingsData.ThreeFingerDragButtonType buttonType, bool areButtonsSwapped){
+    internal static ThreeFingerDragProfile.ThreeFingerDragButtonType ConvertPhysicalButtonToLogical(
+        ThreeFingerDragProfile.ThreeFingerDragButtonType buttonType, bool areButtonsSwapped){
         if(!areButtonsSwapped) return buttonType;
 
         return buttonType switch{
-            SettingsData.ThreeFingerDragButtonType.PRIMARY => SettingsData.ThreeFingerDragButtonType.SECONDARY,
-            SettingsData.ThreeFingerDragButtonType.SECONDARY => SettingsData.ThreeFingerDragButtonType.PRIMARY,
+            ThreeFingerDragProfile.ThreeFingerDragButtonType.PRIMARY => ThreeFingerDragProfile.ThreeFingerDragButtonType.SECONDARY,
+            ThreeFingerDragProfile.ThreeFingerDragButtonType.SECONDARY => ThreeFingerDragProfile.ThreeFingerDragButtonType.PRIMARY,
             _ => buttonType,
         };
     }
@@ -97,7 +97,7 @@ public class MouseOperations {
 
     public static void ThreeFingersDragMouseDown(){
         (int? mouseDownEventFlag, int? mouseUpEventFlag) = GetThreeFingersDragMouseEventFlags(
-            App.SettingsData.ThreeFingerDragButton, AreMouseButtonsSwapped());
+            App.SettingsData.ActiveProfile.ThreeFingerDragButton, AreMouseButtonsSwapped());
         _threeFingersDragMouseUpEventFlag = mouseUpEventFlag;
 
         if(mouseDownEventFlag.HasValue) MouseClick(mouseDownEventFlag.Value);
@@ -111,17 +111,17 @@ public class MouseOperations {
     }
 
     internal static (int? mouseDownEventFlag, int? mouseUpEventFlag) GetThreeFingersDragMouseEventFlags(
-        SettingsData.ThreeFingerDragButtonType buttonType, bool areButtonsSwapped){
+        ThreeFingerDragProfile.ThreeFingerDragButtonType buttonType, bool areButtonsSwapped){
         switch(buttonType){
-            case SettingsData.ThreeFingerDragButtonType.PRIMARY:
+            case ThreeFingerDragProfile.ThreeFingerDragButtonType.PRIMARY:
                 return areButtonsSwapped
                     ? (MOUSEEVENTF_RIGHTDOWN, MOUSEEVENTF_RIGHTUP)
                     : (MOUSEEVENTF_LEFTDOWN, MOUSEEVENTF_LEFTUP);
-            case SettingsData.ThreeFingerDragButtonType.SECONDARY:
+            case ThreeFingerDragProfile.ThreeFingerDragButtonType.SECONDARY:
                 return areButtonsSwapped
                     ? (MOUSEEVENTF_LEFTDOWN, MOUSEEVENTF_LEFTUP)
                     : (MOUSEEVENTF_RIGHTDOWN, MOUSEEVENTF_RIGHTUP);
-            case SettingsData.ThreeFingerDragButtonType.MIDDLE:
+            case ThreeFingerDragProfile.ThreeFingerDragButtonType.MIDDLE:
                 return (MOUSEEVENTF_MIDDLEDOWN, MOUSEEVENTF_MIDDLEUP);
             default:
                 return (null, null);
