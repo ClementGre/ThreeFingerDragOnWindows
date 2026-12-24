@@ -161,11 +161,23 @@
   <data name="ThreeFingerDrag_ReleaseDelay.Description" xml:space="preserve">
     <value>推荐值：500 ms。</value>
   </data>
+  <data name="ThreeFingerDrag_OneFinger.Header" xml:space="preserve">
+    <value>允许用单指继续拖移</value>
+  </data>
+  <data name="ThreeFingerDrag_OneFinger.Description" xml:space="preserve">
+    <value>拖移时，只留一根手指并抬起其他手指，即可用该手指继续拖移。抬起最后一根手指时拖移结束。你也可以放回其他手指，继续用三指拖移。</value>
+  </data>
+  <data name="ThreeFingerDrag_OneFingerMinSpeed.Header" xml:space="preserve">
+    <value>继续拖移的最低速度（px/s）</value>
+  </data>
+  <data name="ThreeFingerDrag_OneFingerMinSpeed.Description" xml:space="preserve">
+    <value>仅当抬起其他手指时光标的移动速度不低于此值，才会用单指继续拖移。设为 0 则始终继续。推荐值：100 px/s。</value>
+  </data>
   <data name="ThreeFingerDrag_CursorMoveHeader" xml:space="preserve">
     <value>启用三指光标移动（{0}）</value>
   </data>
   <data name="ThreeFingerDrag_CursorMove.Description" xml:space="preserve">
-    <value>默认情况下，在触摸板上三指移动不会控制鼠标指针。ThreeFingerDragOnWindows 会独立处理光标移动，手感可能与单指控制略有差异。你可以在此处自定义行为，或者如果你通过其他方式实现了三指移动光标，可将其关闭。</value>
+    <value>默认情况下，在触摸板上三指移动不会控制鼠标指针。ThreeFingerDragOnWindows 会独立处理光标移动，手感可能与单指控制略有差异。你可以在此处自定义行为，或者如果你通过其他方式实现了三指移动光标，可将其关闭。如果你总是用单指继续拖移，也可以将其保持关闭：此时由 Windows 自行移动光标，可能会解决光标跳动或移动不规则等问题。</value>
   </data>
   <data name="ThreeFingerDrag_MouseSpeed.Header" xml:space="preserve">
     <value>光标速度</value>

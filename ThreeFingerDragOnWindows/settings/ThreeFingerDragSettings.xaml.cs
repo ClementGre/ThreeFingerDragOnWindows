@@ -62,6 +62,21 @@ public sealed partial class ThreeFingerDragSettings : INotifyPropertyChanged{
         get{ return _profile.ThreeFingerDragReleaseDelay; }
         set{ _profile.ThreeFingerDragReleaseDelay = value; }
     }
+
+    public bool AllowOneFingerProperty {
+        get{ return _profile.ThreeFingerDragAllowOneFinger; }
+        set{ _profile.ThreeFingerDragAllowOneFinger = value; }
+    }
+
+    public int OneFingerMinSpeedProperty {
+        get{ return _profile.ThreeFingerDragOneFingerMinSpeed; }
+        set{
+            if(_profile.ThreeFingerDragOneFingerMinSpeed != value){
+                _profile.ThreeFingerDragOneFingerMinSpeed = value;
+                OnPropertyChanged(nameof(OneFingerMinSpeedProperty));
+            }
+        }
+    }
     
     public ObservableCollection<MouseSpeedSettings> MouseSpeedSettingItems =>
         new(TouchpadHelper.GetAllDeivceInfos().Select(device => new MouseSpeedSettings(_profile, device)));

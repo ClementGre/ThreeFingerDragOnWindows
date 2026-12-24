@@ -13,8 +13,10 @@ public class ThreeFingerDrag{
 
     private readonly DistanceManager _distanceManager = new();
     private readonly FingerCounter _fingerCounter = new();
+    private readonly RecentMovement _recentMovement = new();
     private readonly Timer _dragEndTimer = new();
     private bool _isDragging;
+    private bool _isOneFingerDrag; // Whether the drag is continued with the last finger left on the touchpad
 
     public ThreeFingerDrag(){
         _dragEndTimer.AutoReset = false;
@@ -28,10 +30,27 @@ public class ThreeFingerDrag{
     public void OnTouchpadContact(IntPtr currentDevice, TouchpadContact[] oldContacts, TouchpadContact[] contacts, long elapsed){
         bool hasFingersReleased = elapsed > RELEASE_FINGERS_THRESHOLD_MS;
         Logger.Debug($"Contacts: {string.Join(", ", oldContacts)} -> {string.Join(", ", contacts)} after {elapsed} ms");
-        bool areContactsIdsCommons = FingerCounter.AreContactsIdsCommons(oldContacts, contacts);
 
         (_, Point longestDistDelta, float longestDist2D) =
             _distanceManager.GetLongestDist2D(oldContacts, contacts, hasFingersReleased);
+        int maxMoveDistance = App.SettingsData.ActiveProfile.ThreeFingerDragMaxFingerMoveDistance;
+        bool isMoveTooLarge = maxMoveDistance != 0 && longestDist2D > maxMoveDistance;
+
+        if(hasFingersReleased) _recentMovement.Clear();
+        else _recentMovement.Add(isMoveTooLarge ? Point.Empty : longestDistDelta, (int)elapsed);
+
+        bool wasOneFingerDrag = _isOneFingerDrag;
+        _isOneFingerDrag = IsDragContinuedWithOneFinger(currentDevice, oldContacts, contacts, hasFingersReleased);
+        if(_isOneFingerDrag){
+            // Windows moves the cursor by itself when there is only one finger.
+            RestartDragEndTimer();
+            return;
+        }
+
+        // The finger counter is paused while dragging with one finger: from its point of view, the contacts change
+        // when that ends. The drag then goes on if the other fingers are back on the touchpad.
+        bool areContactsIdsCommons = !wasOneFingerDrag && FingerCounter.AreContactsIdsCommons(oldContacts, contacts);
+
         (int fingersCount, int shortDelayMovingFingersCount, int longDelayMovingFingersCount,
                 int originalFingersCount) =
             _fingerCounter.CountMovingFingers(currentDevice, contacts, areContactsIdsCommons, longestDist2D, hasFingersReleased);
@@ -54,7 +73,7 @@ public class ThreeFingerDrag{
         } else if(fingersCount >= 2 && originalFingersCount == 3 && areContactsIdsCommons && _isDragging){
             // Dragging - use profile settings
             if(DistanceManager.GetCursorConfig(currentDevice).ThreeFingerDragCursorMove){
-                if(App.SettingsData.ActiveProfile.ThreeFingerDragMaxFingerMoveDistance != 0 && longestDist2D > App.SettingsData.ActiveProfile.ThreeFingerDragMaxFingerMoveDistance){
+                if(isMoveTooLarge){
                     Logger.Debug("Move discarded, too large: (" + longestDistDelta.x + ", " + longestDistDelta.y + ")");
                 } else if(!longestDistDelta.IsNull()){
                     Point delta = DistanceManager.ApplySpeedAndAcc(currentDevice, longestDistDelta, (int)elapsed);
@@ -75,12 +94,37 @@ public class ThreeFingerDrag{
                         MouseOperations.ShiftCursorPosition(delta.x, delta.y);
                     }
                 }
-
-                _dragEndTimer.Stop();
-                _dragEndTimer.Interval = GetReleaseDelay();
-                _dragEndTimer.Start();
             }
+
+            RestartDragEndTimer();
         }
+    }
+
+    /// <summary>
+    /// Whether the drag goes on with the last finger left on the touchpad, until it is lifted. As on macOS, this
+    /// depends on how fast the fingers were moving when the others were lifted.
+    /// </summary>
+    private bool IsDragContinuedWithOneFinger(IntPtr currentDevice, TouchpadContact[] oldContacts, TouchpadContact[] contacts, bool hasFingersReleased){
+        var profile = App.SettingsData.ActiveProfile;
+        if(!_isDragging || !profile.ThreeFingerDragAllowOneFinger) return false;
+
+        // The touchpad can give the same id to a new finger: the id alone doesn't tell that the finger was not lifted.
+        if(hasFingersReleased || contacts.Length != 1 || oldContacts.All(c => c.ContactId != contacts[0].ContactId)) return false;
+
+        if(_isOneFingerDrag) return true;
+        if(oldContacts.Length == 1 || _fingerCounter.OriginalFingersCount != 3) return false;
+
+        (Point delta, int duration) = _recentMovement.GetTotal();
+        float speed = DistanceManager.GetCursorSpeed(currentDevice, delta, duration);
+        bool isFastEnough = speed >= profile.ThreeFingerDragOneFingerMinSpeed;
+        Logger.Info($"One finger left at {speed:0} px/s: " + (isFastEnough ? "the drag continues" : "too slow to continue the drag"));
+        return isFastEnough;
+    }
+
+    private void RestartDragEndTimer(){
+        _dragEndTimer.Stop();
+        _dragEndTimer.Interval = GetReleaseDelay();
+        _dragEndTimer.Start();
     }
 
     private void OnTimerElapsed(object source, ElapsedEventArgs e){

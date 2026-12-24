@@ -33,6 +33,10 @@ public class ThreeFingerDragProfile{
     public bool ThreeFingerDragAllowReleaseAndRestart { get; set; } = true;
     public int ThreeFingerDragReleaseDelay { get; set; } = 500;
 
+    // Continuing the drag with one finger, if the cursor was moving at this speed (px/s) when the others were lifted
+    public bool ThreeFingerDragAllowOneFinger { get; set; } = false;
+    public int ThreeFingerDragOneFingerMinSpeed { get; set; } = 100;
+
     public class ThreeFingerDragConfig{
         public bool ThreeFingerDragCursorMove { get; set; } = true;
         public float ThreeFingerDragCursorSpeed { get; set; } = 30;

@@ -160,6 +160,36 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
+            <wuc:SettingsExpander
+                x:Uid="ThreeFingerDrag_OneFinger"
+                IsEnabled="{Binding ElementName=Enabled, Path=IsOn}"
+                HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xE7C9;}"
+                IsExpanded="True">
+                <ToggleSwitch x:Name="AllowOneFinger"
+                              IsOn="{x:Bind AllowOneFingerProperty, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <wuc:SettingsExpander.Items>
+                    <wuc:SettingsCard x:Uid="ThreeFingerDrag_OneFingerMinSpeed"
+                                      IsEnabled="{Binding ElementName=AllowOneFinger, Path=IsOn}">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="10">
+                            <Slider MinWidth="150"
+                                    StepFrequency="10"
+                                    Maximum="1000"
+                                    Minimum="0"
+                                    Value="{x:Bind OneFingerMinSpeedProperty, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <NumberBox MinWidth="80"
+                                       Value="{x:Bind OneFingerMinSpeedProperty, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                       Minimum="0"
+                                       Maximum="1000"
+                                       SmallChange="10"
+                                       LargeChange="50"
+                                       SpinButtonPlacementMode="Compact" />
+                        </StackPanel>
+                    </wuc:SettingsCard>
+                </wuc:SettingsExpander.Items>
+
+            </wuc:SettingsExpander>
+
             <wuc:SettingsCard
                 x:Uid="ThreeFingerDrag_StartThreshold"
                 HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xE768;}">

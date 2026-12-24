@@ -161,11 +161,23 @@
   <data name="ThreeFingerDrag_ReleaseDelay.Description" xml:space="preserve">
     <value>推奨: 500 ms</value>
   </data>
+  <data name="ThreeFingerDrag_OneFinger.Header" xml:space="preserve">
+    <value>1 本の指でドラッグを続けられるようにする</value>
+  </data>
+  <data name="ThreeFingerDrag_OneFinger.Description" xml:space="preserve">
+    <value>ドラッグ中に 1 本を残して他の指を離すと、残った指でドラッグを続けられます。最後の指を離すとドラッグが終了します。他の指を戻して 3 本指で続けることもできます。</value>
+  </data>
+  <data name="ThreeFingerDrag_OneFingerMinSpeed.Header" xml:space="preserve">
+    <value>ドラッグを続けるための最低速度（px/s）</value>
+  </data>
+  <data name="ThreeFingerDrag_OneFingerMinSpeed.Description" xml:space="preserve">
+    <value>他の指を離したときにカーソルがこの速度以上で動いていた場合にのみ、1 本の指でドラッグを続けます。0 に設定すると常に続けます。推奨: 100 px/s。</value>
+  </data>
   <data name="ThreeFingerDrag_CursorMoveHeader" xml:space="preserve">
     <value>3 本指でのカーソル移動を有効にする（{0}）</value>
   </data>
   <data name="ThreeFingerDrag_CursorMove.Description" xml:space="preserve">
-    <value>既定では、タッチパッド上の 3 本指の動きはマウス ポインターに影響しません。ThreeFingerDragOnWindows が独自にカーソル移動を処理するため、1 本指操作と感触が異なる場合があります。ここで動作をカスタマイズしたり、別の方法で 3 本指移動を行う場合は無効にできます。</value>
+    <value>既定では、タッチパッド上の 3 本指の動きはマウス ポインターに影響しません。ThreeFingerDragOnWindows が独自にカーソル移動を処理するため、1 本指操作と感触が異なる場合があります。ここで動作をカスタマイズしたり、別の方法で 3 本指移動を行う場合は無効にできます。また、常に 1 本の指でドラッグを続ける場合は、無効のままでもかまいません。その場合は Windows 自体がカーソルを動かすため、カーソルの飛びや不規則な動きなどの問題が解消されることがあります。</value>
   </data>
   <data name="ThreeFingerDrag_MouseSpeed.Header" xml:space="preserve">
     <value>カーソル速度</value>

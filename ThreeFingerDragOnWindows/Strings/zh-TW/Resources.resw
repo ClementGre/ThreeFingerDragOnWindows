@@ -161,11 +161,23 @@
   <data name="ThreeFingerDrag_ReleaseDelay.Description" xml:space="preserve">
     <value>建議值：500 ms。</value>
   </data>
+  <data name="ThreeFingerDrag_OneFinger.Header" xml:space="preserve">
+    <value>允許用單指繼續拖曳</value>
+  </data>
+  <data name="ThreeFingerDrag_OneFinger.Description" xml:space="preserve">
+    <value>拖曳時，只留一根手指並放開其他手指，即可用該手指繼續拖曳。放開最後一根手指時拖曳結束。你也可以放回其他手指，繼續用三指拖曳。</value>
+  </data>
+  <data name="ThreeFingerDrag_OneFingerMinSpeed.Header" xml:space="preserve">
+    <value>繼續拖曳的最低速度（px/s）</value>
+  </data>
+  <data name="ThreeFingerDrag_OneFingerMinSpeed.Description" xml:space="preserve">
+    <value>僅當放開其他手指時游標的移動速度不低於此值，才會用單指繼續拖曳。設為 0 則一律繼續。建議值：100 px/s。</value>
+  </data>
   <data name="ThreeFingerDrag_CursorMoveHeader" xml:space="preserve">
     <value>啟用三指游標移動（{0}）</value>
   </data>
   <data name="ThreeFingerDrag_CursorMove.Description" xml:space="preserve">
-    <value>預設情況下，在觸控板上三指移動不會影響滑鼠指標。ThreeFingerDragOnWindows 會獨立處理游標移動，手感可能與單指操作略有差異。你可以在此自訂行為，或如果你透過其他方式移動三指游標，可將其停用。</value>
+    <value>預設情況下，在觸控板上三指移動不會影響滑鼠指標。ThreeFingerDragOnWindows 會獨立處理游標移動，手感可能與單指操作略有差異。你可以在此自訂行為，或如果你透過其他方式移動三指游標，可將其停用。如果你總是用單指繼續拖曳，也可以將其保持停用：此時由 Windows 自行移動游標，可能會解決游標跳動或移動不規則等問題。</value>
   </data>
   <data name="ThreeFingerDrag_MouseSpeed.Header" xml:space="preserve">
     <value>游標速度</value>

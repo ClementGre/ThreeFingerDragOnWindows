@@ -161,11 +161,23 @@
   <data name="ThreeFingerDrag_ReleaseDelay.Description" xml:space="preserve">
     <value>Recommended: 500 ms.</value>
   </data>
+  <data name="ThreeFingerDrag_OneFinger.Header" xml:space="preserve">
+    <value>Allow continuing the drag with one finger</value>
+  </data>
+  <data name="ThreeFingerDrag_OneFinger.Description" xml:space="preserve">
+    <value>While dragging, lift all fingers but one to continue the drag with it. The drag ends when you lift the last finger. You can also put the other fingers back to continue with three fingers.</value>
+  </data>
+  <data name="ThreeFingerDrag_OneFingerMinSpeed.Header" xml:space="preserve">
+    <value>Minimum speed to continue the drag (px/s)</value>
+  </data>
+  <data name="ThreeFingerDrag_OneFingerMinSpeed.Description" xml:space="preserve">
+    <value>The drag continues with one finger only if the cursor was moving at least this fast when you lifted the other fingers. Set to 0 to always continue. Recommended: 100 px/s.</value>
+  </data>
   <data name="ThreeFingerDrag_CursorMoveHeader" xml:space="preserve">
     <value>Enable three finger mouse move ({0})</value>
   </data>
   <data name="ThreeFingerDrag_CursorMove.Description" xml:space="preserve">
-    <value>By default, three-finger movement on the touchpad doesn't affect the mouse pointer. ThreeFingerDragOnWindows autonomously handles cursor movement. This might result in some variations compared to single-finger control. You can customize this behavior here or disable it if you found another way to move the cursor with three fingers.</value>
+    <value>By default, three-finger movement on the touchpad doesn't affect the mouse pointer. ThreeFingerDragOnWindows autonomously handles cursor movement. This might result in some variations compared to single-finger control. You can customize this behavior here or disable it if you found another way to move the cursor with three fingers. You can also keep it off if you always continue the drag with one finger: Windows then moves the cursor itself, which may fix issues such as a jumping cursor or irregular movement.</value>
   </data>
   <data name="ThreeFingerDrag_MouseSpeed.Header" xml:space="preserve">
     <value>Mouse Speed</value>

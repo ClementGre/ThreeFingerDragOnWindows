@@ -41,6 +41,7 @@ public static class LogExport{
         header.AppendLine($"Active profile: {profile.Name} ({settings.Profiles.Count} in total)");
         header.AppendLine($"  Three finger drag: {profile.ThreeFingerDrag}, button: {profile.ThreeFingerDragButton}");
         header.AppendLine($"  Release and restart: {profile.ThreeFingerDragAllowReleaseAndRestart}, delay: {profile.ThreeFingerDragReleaseDelay} ms");
+        header.AppendLine($"  Continue with one finger: {profile.ThreeFingerDragAllowOneFinger}, minimum speed: {profile.ThreeFingerDragOneFingerMinSpeed} px/s");
         header.AppendLine($"  Start threshold: {profile.ThreeFingerDragStartThreshold}, stop threshold: {profile.ThreeFingerDragStopThreshold}");
         header.AppendLine($"  Max finger move: {profile.ThreeFingerDragMaxFingerMoveDistance}, averaging: {profile.ThreeFingerDragCursorAveraging}");
         foreach(var device in devices){

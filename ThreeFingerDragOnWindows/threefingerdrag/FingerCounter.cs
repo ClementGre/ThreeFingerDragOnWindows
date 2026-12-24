@@ -8,6 +8,7 @@ namespace ThreeFingerDragOnWindows.threefingerdrag;
 public class FingerCounter {
 
     private int _originalFingersCount; // Number of original fingers on the touchpad after the short delay. This is updated only when contacts list length is <= 1.
+    public int OriginalFingersCount => _originalFingersCount;
 
     private int _shortDelayFingersCount;
     private float _shortDelayFingersMove;

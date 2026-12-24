@@ -161,11 +161,23 @@
   <data name="ThreeFingerDrag_ReleaseDelay.Description" xml:space="preserve">
     <value>Recommandé : 500 ms.</value>
   </data>
+  <data name="ThreeFingerDrag_OneFinger.Header" xml:space="preserve">
+    <value>Permettre de continuer le glissement avec un seul doigt</value>
+  </data>
+  <data name="ThreeFingerDrag_OneFinger.Description" xml:space="preserve">
+    <value>Pendant un glissement, levez tous les doigts sauf un pour continuer avec celui-ci. Le glissement s'arrête lorsque vous levez le dernier doigt. Vous pouvez aussi reposer les autres doigts pour continuer à trois doigts.</value>
+  </data>
+  <data name="ThreeFingerDrag_OneFingerMinSpeed.Header" xml:space="preserve">
+    <value>Vitesse minimale pour continuer le glissement (px/s)</value>
+  </data>
+  <data name="ThreeFingerDrag_OneFingerMinSpeed.Description" xml:space="preserve">
+    <value>Le glissement ne continue avec un seul doigt que si le curseur se déplaçait au moins à cette vitesse lorsque vous avez levé les autres doigts. Réglez sur 0 pour toujours continuer. Recommandé : 100 px/s.</value>
+  </data>
   <data name="ThreeFingerDrag_CursorMoveHeader" xml:space="preserve">
     <value>Activer le déplacement du curseur à trois doigts ({0})</value>
   </data>
   <data name="ThreeFingerDrag_CursorMove.Description" xml:space="preserve">
-    <value>Par défaut, le mouvement à trois doigts sur le pavé tactile ne déplace pas le pointeur. ThreeFingerDragOnWindows gère le mouvement du curseur de façon autonome, ce qui peut entraîner de légères différences par rapport au contrôle à un doigt. Vous pouvez personnaliser ce comportement ici ou le désactiver si vous utilisez une autre méthode pour déplacer le curseur à trois doigts.</value>
+    <value>Par défaut, le mouvement à trois doigts sur le pavé tactile ne déplace pas le pointeur. ThreeFingerDragOnWindows gère le mouvement du curseur de façon autonome, ce qui peut entraîner de légères différences par rapport au contrôle à un doigt. Vous pouvez personnaliser ce comportement ici ou le désactiver si vous utilisez une autre méthode pour déplacer le curseur à trois doigts. Vous pouvez aussi le laisser désactivé si vous continuez toujours le glissement avec un seul doigt : Windows déplace alors lui-même le curseur, ce qui peut corriger des problèmes comme un curseur qui saute ou des mouvements irréguliers.</value>
   </data>
   <data name="ThreeFingerDrag_MouseSpeed.Header" xml:space="preserve">
     <value>Vitesse du curseur</value>

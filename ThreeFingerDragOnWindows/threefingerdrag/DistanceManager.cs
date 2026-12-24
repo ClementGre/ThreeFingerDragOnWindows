@@ -111,6 +111,11 @@ public class DistanceManager {
         return delta;
     }
 
+    /// <summary>The speed of the cursor in px/s, for fingers that moved by delta in the given time (in ms).</summary>
+    public static float GetCursorSpeed(IntPtr currentDevice, Point delta, int elapsed){
+        return elapsed <= 0 ? 0 : ApplySpeedAndAcc(currentDevice, delta, elapsed).Length() * 1000 / elapsed;
+    }
+
     public static ThreeFingerDragProfile.ThreeFingerDragConfig GetCursorConfig(IntPtr currentDevice){
         return App.SettingsData.ActiveProfile.GetCursorConfig(TouchpadHelper.GetDeivceInfo(currentDevice));
     }
