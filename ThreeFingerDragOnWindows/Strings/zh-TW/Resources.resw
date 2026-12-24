@@ -69,12 +69,6 @@
   <data name="Dialog_StartupFixContent" xml:space="preserve">
     <value>v2.0.3 修復了系統管理員權限下開機啟動工作的問題。請在「其他設定」分頁中關閉並重新啟用「開機自動執行」以套用修復。</value>
   </data>
-  <data name="Dialog_LogsSavedTitle" xml:space="preserve">
-    <value>日誌已儲存</value>
-  </data>
-  <data name="Dialog_LogsSavedContent" xml:space="preserve">
-    <value>日誌檔案已儲存至「下載」資料夾。</value>
-  </data>
 
   <!-- Taskbar / System Tray -->
   <data name="Taskbar_Menu_OpenSettingsWindow.Label" xml:space="preserve">
@@ -98,24 +92,15 @@
     <value>其他設定</value>
   </data>
   <data name="Nav_CloseSettings.Content" xml:space="preserve">
-    <value>關閉設定</value>
+    <value>儲存並關閉設定</value>
   </data>
   <data name="Nav_QuitApp.Content" xml:space="preserve">
-    <value>結束應用程式</value>
+    <value>儲存並結束應用程式</value>
   </data>
 
   <!-- Touchpad Settings -->
   <data name="Touchpad_Initializing.Text" xml:space="preserve">
     <value>正在初始化觸控板服務...</value>
-  </data>
-  <data name="Touchpad_ContactsDebugPrompt.Title" xml:space="preserve">
-    <value>輕觸觸控板以檢視輸入資訊。</value>
-  </data>
-  <data name="Touchpad_InputsHeader" xml:space="preserve">
-    <value>輸入資訊：&#x0A;{0}</value>
-  </data>
-  <data name="Touchpad_ContactsDebugFormat" xml:space="preserve">
-    <value>觸控板裝置：{0}&#x0A;{1}&#x0A;事件間隔：{2} ms</value>
   </data>
   <data name="Touchpad_StatusRegistered" xml:space="preserve">
     <value>已偵測到觸控板並成功註冊！&#x0A;{0}</value>
@@ -289,15 +274,6 @@
   <data name="Other_LanguageRestartInfo.Title" xml:space="preserve">
     <value>重新啟動應用程式以套用語言變更。</value>
   </data>
-  <data name="Other_RecordLogs.Header" xml:space="preserve">
-    <value>記錄日誌</value>
-  </data>
-  <data name="Other_RecordLogs.Description" xml:space="preserve">
-    <value>如需記錄日誌，請先開啟此開關，重現遇到的問題後關閉開關，儲存日誌檔案並附於 GitHub Issue 中。日誌檔案僅保留最近 10000 行記錄。</value>
-  </data>
-  <data name="Other_SaveLogsButton.Content" xml:space="preserve">
-    <value>儲存日誌檔案</value>
-  </data>
   <data name="Other_AboutGroup.Header" xml:space="preserve">
     <value>關於</value>
   </data>
@@ -429,5 +405,65 @@
   </data>
   <data name="Profile_ConflictLoses" xml:space="preserve">
     <value>{0} 中也包含此程式。{1} 優先。</value>
+  </data>
+  <data name="Nav_Logs.Content" xml:space="preserve">
+    <value>記錄</value>
+  </data>
+  <data name="Touchpad_ViewPrompt.Text" xml:space="preserve">
+    <value>觸碰觸控板即可查看手指位置。</value>
+  </data>
+  <data name="Touchpad_DeviceFormat" xml:space="preserve">
+    <value>裝置：{0}</value>
+  </data>
+  <data name="Touchpad_RangeFormat" xml:space="preserve">
+    <value>X：{0} 至 {1}，Y：{2} 至 {3}</value>
+  </data>
+  <data name="Touchpad_SizeFormat" xml:space="preserve">
+    <value>{0:0} × {1:0} 公釐</value>
+  </data>
+  <data name="Touchpad_EventInterval" xml:space="preserve">
+    <value>輸入間隔：{0} 毫秒</value>
+  </data>
+  <data name="Logs_RecordDebugTitle.Text" xml:space="preserve">
+    <value>詳細輸入記錄</value>
+  </data>
+  <data name="Logs_RecordDebugDescription.Text" xml:space="preserve">
+    <value>同時記錄每一次觸控板輸入。如需回報問題，請啟用此項，重現問題，然後匯出記錄並將檔案附加到 GitHub issue。</value>
+  </data>
+  <data name="Logs_LevelDebug.Content" xml:space="preserve">
+    <value>全部（含輸入）</value>
+  </data>
+  <data name="Logs_LevelInfo.Content" xml:space="preserve">
+    <value>資訊及以上</value>
+  </data>
+  <data name="Logs_LevelWarning.Content" xml:space="preserve">
+    <value>警告和錯誤</value>
+  </data>
+  <data name="Logs_LevelError.Content" xml:space="preserve">
+    <value>僅錯誤</value>
+  </data>
+  <data name="Logs_Search.PlaceholderText" xml:space="preserve">
+    <value>搜尋</value>
+  </data>
+  <data name="Logs_Follow.Content" xml:space="preserve">
+    <value>自動捲動</value>
+  </data>
+  <data name="Logs_Copy.Content" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="Logs_Clear.Content" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="Logs_Export.Content" xml:space="preserve">
+    <value>匯出</value>
+  </data>
+  <data name="Logs_ShowInFolder.Content" xml:space="preserve">
+    <value>在資料夾中顯示</value>
+  </data>
+  <data name="Logs_Exported" xml:space="preserve">
+    <value>記錄已匯出至 {0}</value>
+  </data>
+  <data name="Logs_ExportFailed" xml:space="preserve">
+    <value>無法匯出記錄：{0}</value>
   </data>
 </root>

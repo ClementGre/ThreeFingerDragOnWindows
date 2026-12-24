@@ -144,7 +144,7 @@ public class SettingsData
         }
         catch (Exception e)
         {
-            Logger.Log($"Could not read the settings, using the default ones: {e.Message}");
+            Logger.Error($"Could not read the settings, using the default ones: {e.Message}");
             Backup(filePath);
             jsonString = null;
             up = new SettingsData();
@@ -192,7 +192,7 @@ public class SettingsData
                     {
                         if (App.SettingsWindow?.Content?.XamlRoot == null)
                         {
-                            Logger.Log("SettingsWindow not ready, skipping v2.0.3 upgrade dialog");
+                            Logger.Warning("SettingsWindow not ready, skipping v2.0.3 upgrade dialog");
                             return;
                         }
 
@@ -241,7 +241,7 @@ public class SettingsData
         }
         catch (Exception e)
         {
-            Logger.Log($"Could not back up the settings: {e.Message}");
+            Logger.Error($"Could not back up the settings: {e.Message}");
         }
     }
 

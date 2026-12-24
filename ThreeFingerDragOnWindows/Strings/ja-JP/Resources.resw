@@ -69,12 +69,6 @@
   <data name="Dialog_StartupFixContent" xml:space="preserve">
     <value>v2.0.3 で管理者権限でのスタートアップ タスクに関する不具合を修正しました。この修正を適用するには、「その他の設定」タブで「スタートアップ時に実行」を一度オフにしてから再度オンにしてください。</value>
   </data>
-  <data name="Dialog_LogsSavedTitle" xml:space="preserve">
-    <value>ログを保存しました</value>
-  </data>
-  <data name="Dialog_LogsSavedContent" xml:space="preserve">
-    <value>ログ ファイルは「ダウンロード」フォルダーに保存されました。</value>
-  </data>
 
   <!-- Taskbar / System Tray -->
   <data name="Taskbar_Menu_OpenSettingsWindow.Label" xml:space="preserve">
@@ -98,24 +92,15 @@
     <value>その他の設定</value>
   </data>
   <data name="Nav_CloseSettings.Content" xml:space="preserve">
-    <value>設定を閉じる</value>
+    <value>保存して設定を閉じる</value>
   </data>
   <data name="Nav_QuitApp.Content" xml:space="preserve">
-    <value>アプリを終了</value>
+    <value>保存してアプリを終了</value>
   </data>
 
   <!-- Touchpad Settings -->
   <data name="Touchpad_Initializing.Text" xml:space="preserve">
     <value>タッチパッド サービスを初期化しています...</value>
-  </data>
-  <data name="Touchpad_ContactsDebugPrompt.Title" xml:space="preserve">
-    <value>タッチパッドに触れると入力情報が表示されます。</value>
-  </data>
-  <data name="Touchpad_InputsHeader" xml:space="preserve">
-    <value>入力情報:&#x0A;{0}</value>
-  </data>
-  <data name="Touchpad_ContactsDebugFormat" xml:space="preserve">
-    <value>タッチパッド デバイス: {0}&#x0A;{1}&#x0A;イベント間隔: {2} ms</value>
   </data>
   <data name="Touchpad_StatusRegistered" xml:space="preserve">
     <value>タッチパッドが検出され、登録されました！&#x0A;{0}</value>
@@ -289,15 +274,6 @@
   <data name="Other_LanguageRestartInfo.Title" xml:space="preserve">
     <value>言語の変更を適用するにはアプリを再起動してください。</value>
   </data>
-  <data name="Other_RecordLogs.Header" xml:space="preserve">
-    <value>ログを記録</value>
-  </data>
-  <data name="Other_RecordLogs.Description" xml:space="preserve">
-    <value>ログを記録するには、この設定を有効にして問題を再現した後、無効にしてファイルを保存し、GitHub の Issue に添付してください。ログ ファイルには直近 10000 行のみが含まれます。</value>
-  </data>
-  <data name="Other_SaveLogsButton.Content" xml:space="preserve">
-    <value>ログ ファイルを保存</value>
-  </data>
   <data name="Other_AboutGroup.Header" xml:space="preserve">
     <value>このアプリについて</value>
   </data>
@@ -429,5 +405,65 @@
   </data>
   <data name="Profile_ConflictLoses" xml:space="preserve">
     <value>{0} にも含まれています。{1} が優先されます。</value>
+  </data>
+  <data name="Nav_Logs.Content" xml:space="preserve">
+    <value>ログ</value>
+  </data>
+  <data name="Touchpad_ViewPrompt.Text" xml:space="preserve">
+    <value>タッチパッドに触れると指の位置が表示されます。</value>
+  </data>
+  <data name="Touchpad_DeviceFormat" xml:space="preserve">
+    <value>デバイス: {0}</value>
+  </data>
+  <data name="Touchpad_RangeFormat" xml:space="preserve">
+    <value>X: {0} ～ {1}、Y: {2} ～ {3}</value>
+  </data>
+  <data name="Touchpad_SizeFormat" xml:space="preserve">
+    <value>{0:0} × {1:0} mm</value>
+  </data>
+  <data name="Touchpad_EventInterval" xml:space="preserve">
+    <value>入力間隔: {0} ms</value>
+  </data>
+  <data name="Logs_RecordDebugTitle.Text" xml:space="preserve">
+    <value>詳細な入力ログ</value>
+  </data>
+  <data name="Logs_RecordDebugDescription.Text" xml:space="preserve">
+    <value>タッチパッドのすべての入力も記録します。問題を報告するには、これを有効にして問題を再現し、ログをエクスポートして GitHub の issue に添付してください。</value>
+  </data>
+  <data name="Logs_LevelDebug.Content" xml:space="preserve">
+    <value>すべて（入力を含む）</value>
+  </data>
+  <data name="Logs_LevelInfo.Content" xml:space="preserve">
+    <value>情報以上</value>
+  </data>
+  <data name="Logs_LevelWarning.Content" xml:space="preserve">
+    <value>警告とエラー</value>
+  </data>
+  <data name="Logs_LevelError.Content" xml:space="preserve">
+    <value>エラーのみ</value>
+  </data>
+  <data name="Logs_Search.PlaceholderText" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="Logs_Follow.Content" xml:space="preserve">
+    <value>自動スクロール</value>
+  </data>
+  <data name="Logs_Copy.Content" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Logs_Clear.Content" xml:space="preserve">
+    <value>消去</value>
+  </data>
+  <data name="Logs_Export.Content" xml:space="preserve">
+    <value>エクスポート</value>
+  </data>
+  <data name="Logs_ShowInFolder.Content" xml:space="preserve">
+    <value>フォルダーで表示</value>
+  </data>
+  <data name="Logs_Exported" xml:space="preserve">
+    <value>ログを {0} にエクスポートしました</value>
+  </data>
+  <data name="Logs_ExportFailed" xml:space="preserve">
+    <value>ログをエクスポートできませんでした: {0}</value>
   </data>
 </root>

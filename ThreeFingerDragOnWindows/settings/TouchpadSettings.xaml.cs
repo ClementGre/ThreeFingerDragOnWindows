@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Linq;
+using ThreeFingerDragEngine.utils;
+using ThreeFingerDragOnWindows.touchpad;
 using ThreeFingerDragOnWindows.utils;
 
 namespace ThreeFingerDragOnWindows.settings;
@@ -17,8 +19,24 @@ public sealed partial class TouchpadSettings {
         }
     }
 
-    public void UpdateContactsText(string text){
-        ContactsDebug.Title = Localization.Format("Touchpad_InputsHeader", text);
+    public void ShowContacts(TouchpadDeviceInfo device, TouchpadContact[] contacts, long eventInterval){
+        ShowDevice(device);
+        TouchpadView.ShowContacts(contacts);
+        ContactsDetails.Text = Localization.Format("Touchpad_EventInterval", eventInterval) + "    " +
+                               string.Join("   ", contacts.Select(c => c.ToString()));
+    }
+
+    private void ShowDevice(TouchpadDeviceInfo device){
+        if(device == null) return;
+        TouchpadView.SetDevice(device);
+
+        var details = Localization.Format("Touchpad_DeviceFormat", device);
+        if(device.X is { } x && device.Y is { } y){
+            details += "\n" + Localization.Format("Touchpad_RangeFormat", x.Min, x.Max, y.Min, y.Max);
+            if(x.LengthMm > 0 && y.LengthMm > 0)
+                details += " · " + Localization.Format("Touchpad_SizeFormat", x.LengthMm, y.LengthMm);
+        }
+        DeviceDetails.Text = details;
     }
 
     public void OnTouchpadInitialized(){
@@ -34,6 +52,7 @@ public sealed partial class TouchpadSettings {
                 TouchpadStatus.Title = Localization.Format("Touchpad_StatusRegistered", deviceInfosString);
                 TouchpadStatus.Severity = Microsoft.UI.Xaml.Controls.InfoBarSeverity.Success;
                 ContactsDebug.Visibility = Microsoft.UI.Xaml.Visibility.Visible;
+                ShowDevice(TouchpadHelper.GetAllDeivceInfos().FirstOrDefault());
             } else{
                 TouchpadStatus.Title = Localization.Get("Touchpad_StatusReceiverFailed");
                 TouchpadStatus.Severity = Microsoft.UI.Xaml.Controls.InfoBarSeverity.Warning;

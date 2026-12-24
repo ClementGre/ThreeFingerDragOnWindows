@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Runtime.InteropServices;
 using Microsoft.UI.Dispatching;
 using ThreeFingerDragOnWindows.settings.profiles;
@@ -40,7 +40,7 @@ public class SmartProfileSwitcher{
         if(App.SettingsData.DetectionMode == SettingsData.ProfileSwitchingDetectionMode.WindowsHook){
             _hookHandle = SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND,
                 IntPtr.Zero, _hookDelegate, 0, 0, WINEVENT_OUTOFCONTEXT);
-            if(_hookHandle == IntPtr.Zero) Logger.Log("[SmartSwitcher] Could not set the Windows hook, using the interval mode");
+            if(_hookHandle == IntPtr.Zero) Logger.Warning("Could not set the Windows hook, using the interval mode");
         }
 
         if(_hookHandle == IntPtr.Zero){
@@ -75,7 +75,7 @@ public class SmartProfileSwitcher{
             settings.Activate(ThreeFingerDragProfile.Resolve(settings.Profiles, settings.DefaultProfile,
                 ProcessUtils.GetWindowProgramPath(window)));
         } catch(Exception e){
-            Logger.Log($"[SmartSwitcher] Error: {e.Message}");
+            Logger.Error($"{e.Message}");
         }
     }
 }

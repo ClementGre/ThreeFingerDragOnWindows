@@ -95,16 +95,6 @@
                 </StackPanel>
             </wuc:SettingsCard>
 
-            <wuc:SettingsCard x:Uid="Other_RecordLogs"
-                              HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xE8E5;}">
-
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="10">
-                    <ToggleSwitch x:Name="RecordLogs" IsOn="{x:Bind RecordLogsProperty, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                    <Button x:Uid="Other_SaveLogsButton" x:Name="SaveLogsButton" Click="SaveLogsButton_Click" />
-                </StackPanel>
-
-            </wuc:SettingsCard>
-
 
             <wuc:SettingsGroup x:Uid="Other_AboutGroup">
                 <wuc:SettingsGroup.Items>

@@ -60,6 +60,10 @@ public sealed partial class SettingsWindow {
         } else if(e.SelectedItem.Equals(OtherSettings)){
             sender.Header = OtherSettings.Content;
             ContentFrame.Navigate(typeof(OtherSettings));
+
+        } else if(e.SelectedItem.Equals(Logs)){
+            sender.Header = Logs.Content;
+            ContentFrame.Navigate(typeof(LogsSettings));
         }
     }
 
@@ -148,11 +152,7 @@ public sealed partial class SettingsWindow {
         }
         Page currentPage = ContentFrame.Content as Page;
         if(currentPage is TouchpadSettings touchpadSettings){
-            touchpadSettings.UpdateContactsText(Localization.Format(
-                "Touchpad_ContactsDebugFormat",
-                TouchpadHelper.GetDeivceInfo(currentDevice),
-                string.Join('\n', contacts.Select(c => c.ToString())),
-                _lastEventSpeed));
+            touchpadSettings.ShowContacts(TouchpadHelper.GetDeivceInfo(currentDevice), contacts, _lastEventSpeed);
         }
     }
     public void OnTouchpadInitialized(){

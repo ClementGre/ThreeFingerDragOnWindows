@@ -77,6 +77,11 @@
                         <FontIcon Glyph="&#xE713;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
+                <NavigationViewItem x:Uid="Nav_Logs" Tag="Logs" x:Name="Logs">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE9D9;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
                 <!-- Followed by one item per profile, added in code -->
                 <NavigationViewItemHeader x:Uid="Nav_ThreeFingerDrag" x:Name="ThreeFingerDragHeader"
                                           Loaded="SectionHeader_Loaded" />

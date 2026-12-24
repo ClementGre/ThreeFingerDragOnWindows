@@ -5,16 +5,17 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:wuc="using:WinUICommunity"
+    xmlns:local="using:ThreeFingerDragOnWindows.settings"
     mc:Ignorable="d">
 
 
-    <ScrollView Margin="0"
-                HorizontalAlignment="Stretch"
-                VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="20,0,20,20"
-                    ChildrenTransitions="{StaticResource SettingsCardsAnimations}"
-                    Spacing="5">
+    <Grid Margin="20,0,20,20" RowSpacing="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
 
+        <StackPanel Spacing="5">
             <StackPanel Orientation="Horizontal" x:Name="Loader">
                 <ProgressRing Width="20"
                               Height="20"
@@ -30,15 +31,31 @@
                      IsClosable="False"
                      IsOpen="True"
                      Severity="Informational" />
-
-            <InfoBar x:Uid="Touchpad_ContactsDebugPrompt"
-                     x:Name="ContactsDebug"
-                     IsClosable="False"
-                     IsOpen="True"
-                     Severity="Informational" />
-            
-
         </StackPanel>
-    </ScrollView>
+
+        <Grid x:Name="ContactsDebug" Grid.Row="1" RowSpacing="8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" MinHeight="120" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock x:Uid="Touchpad_ViewPrompt" TextWrapping="Wrap"
+                       Style="{ThemeResource BodyTextBlockStyle}" />
+            <local:TouchpadView x:Name="TouchpadView" Grid.Row="1" />
+            <TextBlock x:Name="DeviceDetails" Grid.Row="2"
+                       IsTextSelectionEnabled="True"
+                       TextWrapping="Wrap"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       Style="{StaticResource CaptionTextBlockStyle}" />
+            <!-- A single line: a changing height would resize the drawing while the fingers move. -->
+            <TextBlock x:Name="ContactsDetails" Grid.Row="3"
+                       MinHeight="16"
+                       TextTrimming="CharacterEllipsis"
+                       FontFamily="Consolas"
+                       Style="{StaticResource CaptionTextBlockStyle}" />
+        </Grid>
+    </Grid>
 
 </Page>

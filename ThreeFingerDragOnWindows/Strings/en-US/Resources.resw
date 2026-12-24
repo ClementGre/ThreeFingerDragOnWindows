@@ -69,12 +69,6 @@
   <data name="Dialog_StartupFixContent" xml:space="preserve">
     <value>The v2.0.3 fixed a bug in the app startup task with elevated privileges. Please disable and re-enable the "Run at startup" option in the Other Settings tab to fix this bug.</value>
   </data>
-  <data name="Dialog_LogsSavedTitle" xml:space="preserve">
-    <value>Logs saved</value>
-  </data>
-  <data name="Dialog_LogsSavedContent" xml:space="preserve">
-    <value>The logs have been saved to the Downloads folder.</value>
-  </data>
 
   <!-- Taskbar / System Tray -->
   <data name="Taskbar_Menu_OpenSettingsWindow.Label" xml:space="preserve">
@@ -98,24 +92,15 @@
     <value>Other Settings</value>
   </data>
   <data name="Nav_CloseSettings.Content" xml:space="preserve">
-    <value>Close Settings</value>
+    <value>Save &amp; Close Settings</value>
   </data>
   <data name="Nav_QuitApp.Content" xml:space="preserve">
-    <value>Quit App</value>
+    <value>Save &amp; Quit App</value>
   </data>
 
   <!-- Touchpad Settings -->
   <data name="Touchpad_Initializing.Text" xml:space="preserve">
     <value>Initializing touchpad service...</value>
-  </data>
-  <data name="Touchpad_ContactsDebugPrompt.Title" xml:space="preserve">
-    <value>Touch the touchpad to view inputs.</value>
-  </data>
-  <data name="Touchpad_InputsHeader" xml:space="preserve">
-    <value>Inputs:&#x0A;{0}</value>
-  </data>
-  <data name="Touchpad_ContactsDebugFormat" xml:space="preserve">
-    <value>Touchpad device: {0}&#x0A;{1}&#x0A;Event speed: {2} ms</value>
   </data>
   <data name="Touchpad_StatusRegistered" xml:space="preserve">
     <value>Touchpad exists and is registered!&#x0A;{0}</value>
@@ -289,15 +274,6 @@
   <data name="Other_LanguageRestartInfo.Title" xml:space="preserve">
     <value>Restart the app to apply the language change.</value>
   </data>
-  <data name="Other_RecordLogs.Header" xml:space="preserve">
-    <value>Record logs</value>
-  </data>
-  <data name="Other_RecordLogs.Description" xml:space="preserve">
-    <value>To record logs, enable logging, reproduce the issue you are having, disable logging, save the file and add it to a GitHub issue. The log file contains only the last 10000 lines of logs.</value>
-  </data>
-  <data name="Other_SaveLogsButton.Content" xml:space="preserve">
-    <value>Save log file</value>
-  </data>
   <data name="Other_AboutGroup.Header" xml:space="preserve">
     <value>About</value>
   </data>
@@ -429,5 +405,65 @@
   </data>
   <data name="Profile_ConflictLoses" xml:space="preserve">
     <value>Also in {0}. {1} takes priority.</value>
+  </data>
+  <data name="Nav_Logs.Content" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="Touchpad_ViewPrompt.Text" xml:space="preserve">
+    <value>Touch the touchpad to see your fingers.</value>
+  </data>
+  <data name="Touchpad_DeviceFormat" xml:space="preserve">
+    <value>Device: {0}</value>
+  </data>
+  <data name="Touchpad_RangeFormat" xml:space="preserve">
+    <value>X: {0} to {1}, Y: {2} to {3}</value>
+  </data>
+  <data name="Touchpad_SizeFormat" xml:space="preserve">
+    <value>{0:0} × {1:0} mm</value>
+  </data>
+  <data name="Touchpad_EventInterval" xml:space="preserve">
+    <value>Input interval: {0} ms</value>
+  </data>
+  <data name="Logs_RecordDebugTitle.Text" xml:space="preserve">
+    <value>Detailed input logs</value>
+  </data>
+  <data name="Logs_RecordDebugDescription.Text" xml:space="preserve">
+    <value>Also records every touchpad input. To report an issue, enable this, reproduce the issue, then export the logs and attach the file to a GitHub issue.</value>
+  </data>
+  <data name="Logs_LevelDebug.Content" xml:space="preserve">
+    <value>All, with inputs</value>
+  </data>
+  <data name="Logs_LevelInfo.Content" xml:space="preserve">
+    <value>Info and above</value>
+  </data>
+  <data name="Logs_LevelWarning.Content" xml:space="preserve">
+    <value>Warnings and errors</value>
+  </data>
+  <data name="Logs_LevelError.Content" xml:space="preserve">
+    <value>Errors only</value>
+  </data>
+  <data name="Logs_Search.PlaceholderText" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Logs_Follow.Content" xml:space="preserve">
+    <value>Auto-scroll</value>
+  </data>
+  <data name="Logs_Copy.Content" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Logs_Clear.Content" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Logs_Export.Content" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Logs_ShowInFolder.Content" xml:space="preserve">
+    <value>Show in folder</value>
+  </data>
+  <data name="Logs_Exported" xml:space="preserve">
+    <value>Logs exported to {0}</value>
+  </data>
+  <data name="Logs_ExportFailed" xml:space="preserve">
+    <value>Could not export the logs: {0}</value>
   </data>
 </root>

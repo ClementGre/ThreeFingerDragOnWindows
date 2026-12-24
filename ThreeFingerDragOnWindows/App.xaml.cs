@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using Windows.ApplicationModel.Core;
@@ -96,7 +96,7 @@ public partial class App {
             return true;
         }
 
-        Logger.Log($"AppInstance.Restart failed: {result}");
+        Logger.Error($"AppInstance.Restart failed: {result}");
         AppInstance.FindOrRegisterForKey("ThreeFingerDragOnWindows-SingleInstance-" + (Utils.IsAppRunningAsAdministrator() ? "Admin" : "User"));
         SettingsData.StartupAction = SettingsData.StartupActionType.NONE;
         SettingsData.save();
@@ -131,7 +131,7 @@ public partial class App {
             // Probably the user canceled the UAC window,
             SettingsData.StartupAction = SettingsData.StartupActionType.NONE;
             SettingsData.save();
-            Logger.Log(ex.ToString());
+            Logger.Error(ex.ToString());
             return false;
         }
         // Close app

@@ -33,7 +33,7 @@ public struct TouchpadContact : IEquatable<TouchpadContact> {
     }
 
     public override string ToString(){
-        return $"ID: {ContactId} x,y: {X},{Y}";
+        return $"#{ContactId} ({X}, {Y})";
     }
 
     public float GetDist2D(TouchpadContact contact){

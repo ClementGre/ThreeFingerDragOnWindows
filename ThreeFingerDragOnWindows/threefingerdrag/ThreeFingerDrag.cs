@@ -27,8 +27,7 @@ public class ThreeFingerDrag{
 
     public void OnTouchpadContact(IntPtr currentDevice, TouchpadContact[] oldContacts, TouchpadContact[] contacts, long elapsed){
         bool hasFingersReleased = elapsed > RELEASE_FINGERS_THRESHOLD_MS;
-        Logger.Log("TFD: " + string.Join(", ", oldContacts.Select(c => c.ToString())) + " | " +
-                   string.Join(", ", contacts.Select(c => c.ToString())) + " | " + elapsed);
+        Logger.Debug($"Contacts: {string.Join(", ", oldContacts)} -> {string.Join(", ", contacts)} after {elapsed} ms");
         bool areContactsIdsCommons = FingerCounter.AreContactsIdsCommons(oldContacts, contacts);
 
         (_, Point longestDistDelta, float longestDist2D) =
@@ -37,42 +36,42 @@ public class ThreeFingerDrag{
                 int originalFingersCount) =
             _fingerCounter.CountMovingFingers(currentDevice, contacts, areContactsIdsCommons, longestDist2D, hasFingersReleased);
 
-        Logger.Log("    fingers: " + fingersCount + ", original: " + originalFingersCount + ", moving: " +
+        Logger.Debug("Fingers: " + fingersCount + ", original: " + originalFingersCount + ", moving: " +
                    shortDelayMovingFingersCount + "/" + longDelayMovingFingersCount + ", dist: " + longestDist2D);
 
         if(fingersCount >= 3 && areContactsIdsCommons && longDelayMovingFingersCount == 3 &&
            originalFingersCount == 3 && !_isDragging){
             // Start dragging
             _isDragging = true;
-            Logger.Log("    START DRAG, click down");
+            Logger.Info("Drag started (click down)");
             MouseOperations.ThreeFingersDragMouseDown();
         } else if(_isDragging &&
                   (shortDelayMovingFingersCount < 2 || (originalFingersCount != 3 && originalFingersCount >= 2))){
             // Stop dragging
             // Condition over originalFingersCount to catch cases where the drag has continued with only two or four fingers
-            Logger.Log("    STOP DRAG, click up");
+            Logger.Info("Drag stopped (click up)");
             StopDrag();
         } else if(fingersCount >= 2 && originalFingersCount == 3 && areContactsIdsCommons && _isDragging){
             // Dragging - use profile settings
             if(DistanceManager.GetCursorConfig(currentDevice).ThreeFingerDragCursorMove){
                 if(App.SettingsData.ActiveProfile.ThreeFingerDragMaxFingerMoveDistance != 0 && longestDist2D > App.SettingsData.ActiveProfile.ThreeFingerDragMaxFingerMoveDistance){
-                    Logger.Log("    DISCARDING MOVE, (x, y) = (" + longestDistDelta.x + ", " + longestDistDelta.y + ")");
+                    Logger.Debug("Move discarded, too large: (" + longestDistDelta.x + ", " + longestDistDelta.y + ")");
                 } else if(!longestDistDelta.IsNull()){
                     Point delta = DistanceManager.ApplySpeedAndAcc(currentDevice, longestDistDelta, (int)elapsed);
-                    Logger.Log("    MOVING (avg), (x, y) = (" + longestDistDelta.x + ", " + longestDistDelta.y + ")");
+                    Logger.Debug("Move to average: (" + longestDistDelta.x + ", " + longestDistDelta.y + ")");
                     if(App.SettingsData.ActiveProfile.ThreeFingerDragCursorAveraging > 1){
                         _averagingX += delta.x;
                         _averagingY += delta.y;
                         _averagingCount++;
                         if(_averagingCount >= App.SettingsData.ActiveProfile.ThreeFingerDragCursorAveraging){
-                            Logger.Log("    MOVING (avg effectively), (x, y) = (" + longestDistDelta.x + ", " + longestDistDelta.y + ")");
+                            Logger.Debug("Averaged move applied: (" + longestDistDelta.x + ", " + longestDistDelta.y + ")");
                             MouseOperations.ShiftCursorPosition(_averagingX, _averagingY);
                             _averagingX = 0;
                             _averagingY = 0;
                             _averagingCount = 0;
                         }
                     } else{
-                        Logger.Log("    MOVING, (x, y) = (" + longestDistDelta.x + ", " + longestDistDelta.y + ")");
+                        Logger.Debug("Move: (" + longestDistDelta.x + ", " + longestDistDelta.y + ")");
                         MouseOperations.ShiftCursorPosition(delta.x, delta.y);
                     }
                 }
@@ -82,13 +81,11 @@ public class ThreeFingerDrag{
                 _dragEndTimer.Start();
             }
         }
-        Logger.Log("");
     }
 
     private void OnTimerElapsed(object source, ElapsedEventArgs e){
         if(_isDragging){
-            Logger.Log("    STOP DRAG FROM TIMER, click up");
-            Logger.Log("");
+            Logger.Info("Drag stopped after the release delay (click up)");
             StopDrag();
         }
     }

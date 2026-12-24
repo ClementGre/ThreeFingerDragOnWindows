@@ -14,7 +14,6 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using ThreeFingerDragOnWindows.utils;
 using WinRT.Interop;
-using KnownFolders = ThreeFingerDragOnWindows.utils.KnownFolders;
 
 namespace ThreeFingerDragOnWindows.settings;
 
@@ -264,11 +263,6 @@ public sealed partial class OtherSettings{
         RunElevatedProperty = value;
     }
     
-    private bool RecordLogsProperty {
-        get => App.SettingsData.RecordLogs;
-        set => App.SettingsData.RecordLogs = value;
-    }
-
     private bool ShowSystemTrayIconProperty {
         get => App.SettingsData.ShowSystemTrayIcon;
         set{
@@ -309,20 +303,5 @@ public sealed partial class OtherSettings{
     private void UpdateLanguageRestartNotice(string selectedLanguage){
         var changed = !string.Equals(selectedLanguage ?? string.Empty, Localization.ActiveLanguage, StringComparison.OrdinalIgnoreCase);
         LanguageRestartInfo.Visibility = changed ? Visibility.Visible : Visibility.Collapsed;
-    }
-
-    private async void SaveLogsButton_Click(object sender, RoutedEventArgs e){
-
-        string path = Path.Combine(KnownFolders.GetPath(KnownFolder.Downloads), "Logs_ThreeFingerDragOnWindows.txt");
-        await Logger.ExportLogsAsync(path);
-        
-        ContentDialog dialog = new ContentDialog{
-            XamlRoot = XamlRoot,
-            Style = Application.Current.Resources["DefaultContentDialogStyle"] as Style,
-            Title = Localization.Get("Dialog_LogsSavedTitle"),
-            Content = Localization.Get("Dialog_LogsSavedContent"),
-            CloseButtonText = Localization.Get("Common_Ok")
-        };
-        await dialog.ShowAsync();
     }
 }

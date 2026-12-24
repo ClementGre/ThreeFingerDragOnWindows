@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -60,8 +60,8 @@ public sealed partial class HandlerWindow : Window {
     public void OnTouchpadInitialized(bool touchpadExists, bool inputReceiverInstalled){
         TouchpadExists = touchpadExists;
         InputReceiverInstalled = inputReceiverInstalled;
-        if(!touchpadExists) Logger.Log("Touchpad is not detected.");
-        else if(!inputReceiverInstalled) Logger.Log("Touchpad is detected but the input receiver couldn't be installed.");
+        if(!touchpadExists) Logger.Warning("Touchpad is not detected.");
+        else if(!inputReceiverInstalled) Logger.Error("Touchpad is detected but the input receiver couldn't be installed.");
         else Logger.Log("Touchpad is detected and registered.");
 
         TouchpadInitialized = true;

@@ -92,7 +92,7 @@ public sealed partial class ProfileCard : UserControl{
             var file = await picker.PickSingleFileAsync();
             if(file != null) AddProgram(file.Path);
         } catch(Exception ex){
-            Logger.Log($"Could not add a program: {ex.Message}");
+            Logger.Error($"Could not add a program: {ex.Message}");
         }
     }
 

@@ -69,12 +69,6 @@
   <data name="Dialog_StartupFixContent" xml:space="preserve">
     <value>La version 2.0.3 a corrigé un bug dans la tâche de démarrage avec privilèges administrateur. Veuillez désactiver puis réactiver l'option « Lancer au démarrage » dans l'onglet Autres paramètres pour appliquer le correctif.</value>
   </data>
-  <data name="Dialog_LogsSavedTitle" xml:space="preserve">
-    <value>Journaux enregistrés</value>
-  </data>
-  <data name="Dialog_LogsSavedContent" xml:space="preserve">
-    <value>Les journaux ont été enregistrés dans le dossier Téléchargements.</value>
-  </data>
 
   <!-- Taskbar / System Tray -->
   <data name="Taskbar_Menu_OpenSettingsWindow.Label" xml:space="preserve">
@@ -98,24 +92,15 @@
     <value>Autres paramètres</value>
   </data>
   <data name="Nav_CloseSettings.Content" xml:space="preserve">
-    <value>Fermer les paramètres</value>
+    <value>Enregistrer et fermer</value>
   </data>
   <data name="Nav_QuitApp.Content" xml:space="preserve">
-    <value>Quitter l'application</value>
+    <value>Enregistrer et quitter</value>
   </data>
 
   <!-- Touchpad Settings -->
   <data name="Touchpad_Initializing.Text" xml:space="preserve">
     <value>Initialisation du service du pavé tactile...</value>
-  </data>
-  <data name="Touchpad_ContactsDebugPrompt.Title" xml:space="preserve">
-    <value>Touchez le pavé tactile pour afficher les entrées.</value>
-  </data>
-  <data name="Touchpad_InputsHeader" xml:space="preserve">
-    <value>Entrées :&#x0A;{0}</value>
-  </data>
-  <data name="Touchpad_ContactsDebugFormat" xml:space="preserve">
-    <value>Périphérique du pavé tactile : {0}&#x0A;{1}&#x0A;Intervalle d'événement : {2} ms</value>
   </data>
   <data name="Touchpad_StatusRegistered" xml:space="preserve">
     <value>Le pavé tactile a été détecté et enregistré !&#x0A;{0}</value>
@@ -289,15 +274,6 @@
   <data name="Other_LanguageRestartInfo.Title" xml:space="preserve">
     <value>Redémarrez l'application pour appliquer le changement de langue.</value>
   </data>
-  <data name="Other_RecordLogs.Header" xml:space="preserve">
-    <value>Enregistrer les journaux</value>
-  </data>
-  <data name="Other_RecordLogs.Description" xml:space="preserve">
-    <value>Pour enregistrer les journaux, activez cette option, reproduisez le problème, désactivez-la, enregistrez le fichier et joignez-le à un ticket GitHub. Le fichier contient uniquement les 10000 dernières lignes.</value>
-  </data>
-  <data name="Other_SaveLogsButton.Content" xml:space="preserve">
-    <value>Enregistrer le journal</value>
-  </data>
   <data name="Other_AboutGroup.Header" xml:space="preserve">
     <value>À propos</value>
   </data>
@@ -429,5 +405,65 @@
   </data>
   <data name="Profile_ConflictLoses" xml:space="preserve">
     <value>Aussi dans {0}. {1} est prioritaire.</value>
+  </data>
+  <data name="Nav_Logs.Content" xml:space="preserve">
+    <value>Journaux</value>
+  </data>
+  <data name="Touchpad_ViewPrompt.Text" xml:space="preserve">
+    <value>Touchez le pavé tactile pour voir vos doigts.</value>
+  </data>
+  <data name="Touchpad_DeviceFormat" xml:space="preserve">
+    <value>Appareil : {0}</value>
+  </data>
+  <data name="Touchpad_RangeFormat" xml:space="preserve">
+    <value>X : {0} à {1}, Y : {2} à {3}</value>
+  </data>
+  <data name="Touchpad_SizeFormat" xml:space="preserve">
+    <value>{0:0} × {1:0} mm</value>
+  </data>
+  <data name="Touchpad_EventInterval" xml:space="preserve">
+    <value>Intervalle entre les entrées : {0} ms</value>
+  </data>
+  <data name="Logs_RecordDebugTitle.Text" xml:space="preserve">
+    <value>Journaux détaillés des entrées</value>
+  </data>
+  <data name="Logs_RecordDebugDescription.Text" xml:space="preserve">
+    <value>Enregistre aussi chaque entrée du pavé tactile. Pour signaler un problème, activez cette option, reproduisez le problème, puis exportez les journaux et joignez le fichier à un ticket GitHub.</value>
+  </data>
+  <data name="Logs_LevelDebug.Content" xml:space="preserve">
+    <value>Tout, entrées comprises</value>
+  </data>
+  <data name="Logs_LevelInfo.Content" xml:space="preserve">
+    <value>Informations et plus</value>
+  </data>
+  <data name="Logs_LevelWarning.Content" xml:space="preserve">
+    <value>Avertissements et erreurs</value>
+  </data>
+  <data name="Logs_LevelError.Content" xml:space="preserve">
+    <value>Erreurs uniquement</value>
+  </data>
+  <data name="Logs_Search.PlaceholderText" xml:space="preserve">
+    <value>Rechercher</value>
+  </data>
+  <data name="Logs_Follow.Content" xml:space="preserve">
+    <value>Défilement auto</value>
+  </data>
+  <data name="Logs_Copy.Content" xml:space="preserve">
+    <value>Copier</value>
+  </data>
+  <data name="Logs_Clear.Content" xml:space="preserve">
+    <value>Effacer</value>
+  </data>
+  <data name="Logs_Export.Content" xml:space="preserve">
+    <value>Exporter</value>
+  </data>
+  <data name="Logs_ShowInFolder.Content" xml:space="preserve">
+    <value>Afficher dans le dossier</value>
+  </data>
+  <data name="Logs_Exported" xml:space="preserve">
+    <value>Journaux exportés vers {0}</value>
+  </data>
+  <data name="Logs_ExportFailed" xml:space="preserve">
+    <value>Impossible d’exporter les journaux : {0}</value>
   </data>
 </root>

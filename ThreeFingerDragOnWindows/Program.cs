@@ -11,8 +11,9 @@ using Utils = ThreeFingerDragOnWindows.utils.Utils;
 namespace ThreeFingerDragOnWindows;
 
 public class Program {
+    // Must not be async: [STAThread] is ignored on an async Main, and the clipboard requires an STA thread.
     [STAThread]
-    static async Task<int> Main(string[] args){
+    static int Main(string[] args){
         WinRT.ComWrappersSupport.InitializeComWrappers();
 
         (AppInstance existingInstance, bool existingInstanceIsAdmin) = FindExistingInstance();
@@ -23,7 +24,8 @@ public class Program {
                 StartApp();
             } else{
                 Logger.Log("Instance found, redirecting activation.");
-                await RedirectActivationAsync(existingInstance);
+                // Waited from another thread, so that the STA thread cannot deadlock on its own continuation.
+                Task.Run(() => RedirectActivationAsync(existingInstance)).Wait();
                 Logger.Log("Activation redirected.");
             }
         } else{
@@ -74,7 +76,7 @@ public class Program {
             Process oldInstance = Process.GetProcessById((int) processId);
             oldInstance.Kill();
         } catch(Exception ex){
-            Logger.Log(ex.ToString());
+            Logger.Error(ex.ToString());
             return false;
         }
 

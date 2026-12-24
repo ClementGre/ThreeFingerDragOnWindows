@@ -52,9 +52,54 @@ internal static class TouchpadHelper {
             Marshal.FreeHGlobal(ptr);
         }
 
+        ReadAxes(touchpadDevice);
+
         return touchpadDevice;
     }
     
+    private static void ReadAxes(TouchpadDeviceInfo touchpadDevice)
+    {
+        uint size = 0;
+        if (GetRawInputDeviceInfo(touchpadDevice.hid, RIDI_PREPARSEDDATA, IntPtr.Zero, ref size) != 0 || size == 0)
+            return;
+
+        var preparsedData = Marshal.AllocHGlobal((int)size);
+        try
+        {
+            if (GetRawInputDeviceInfo(touchpadDevice.hid, RIDI_PREPARSEDDATA, preparsedData, ref size) != size) return;
+            if (HidP_GetCaps(preparsedData, out var caps) != HIDP_STATUS_SUCCESS) return;
+
+            var length = caps.NumberInputValueCaps;
+            var valueCaps = new HIDP_VALUE_CAPS[length];
+            if (HidP_GetValueCaps(HIDP_REPORT_TYPE.HidP_Input, valueCaps, ref length, preparsedData) != HIDP_STATUS_SUCCESS)
+                return;
+
+            // Every contact collection declares the same X and Y axes: the first one is enough.
+            foreach (var cap in valueCaps.Where(c => c.LinkCollection != 0 && c.UsagePage == 0x01))
+            {
+                if (cap.Usage == 0x30) touchpadDevice.X ??= ToAxis(cap);
+                else if (cap.Usage == 0x31) touchpadDevice.Y ??= ToAxis(cap);
+            }
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(preparsedData);
+        }
+    }
+
+    private static TouchpadAxis ToAxis(HIDP_VALUE_CAPS cap)
+    {
+        if (cap.LogicalMax <= cap.LogicalMin) return null;
+
+        // HID units: 0x11 is centimeters, 0x13 is inches. The exponent is a signed 4 bits number.
+        double unitMm = cap.Units switch { 0x11 => 10, 0x13 => 25.4, _ => 0 };
+        var exponent = (int)(cap.UnitsExp & 0xF);
+        if (exponent > 7) exponent -= 16;
+        var lengthMm = Math.Max(0, cap.PhysicalMax - cap.PhysicalMin) * unitMm * Math.Pow(10, exponent);
+
+        return new TouchpadAxis(cap.LogicalMin, cap.LogicalMax, lengthMm);
+    }
+
     public static bool Exists(IntPtr hwnd)
     {
         uint deviceInfoSize = 0;
@@ -91,7 +136,7 @@ internal static class TouchpadHelper {
                 // Only set timestamp for NEW devices
                 deviceLastSeenTime[hwnd] = DateTime.Now;
                 deviceHasSentInput[hwnd] = false; // New devices haven't sent input yet
-                Logger.Log($"[TouchpadHelper] Added device: {hwnd}, deviceId: {newDeviceInfo.deviceId}, VID/PID: {newDeviceInfo.vendorId}/{newDeviceInfo.productId}");
+                Logger.Log($"Added device: {hwnd}, deviceId: {newDeviceInfo.deviceId}, VID/PID: {newDeviceInfo.vendorId}/{newDeviceInfo.productId}, {newDeviceInfo.DescribeSize()}");
             }
             // Note: We don't update timestamp for existing devices during enumeration
             // Timestamps should only be updated when devices actually send input
@@ -212,7 +257,7 @@ internal static class TouchpadHelper {
                 availableDeviceInfos.Remove(device);
                 deviceLastSeenTime.Remove(device);
                 deviceHasSentInput.Remove(device);
-                Logger.Log($"[TouchpadHelper] Removed disconnected device after grace period: {device}, deviceId: {deviceInfo.deviceId}");
+                Logger.Log($"Removed disconnected device after grace period: {device}, deviceId: {deviceInfo.deviceId}");
             }
         }
     }
@@ -261,14 +306,14 @@ internal static class TouchpadHelper {
     /// </summary>
     public static void RefreshDevices()
     {
-        Logger.Log("[TouchpadHelper] Refreshing device list...");
+        Logger.Log("Refreshing device list...");
         
         uint deviceListCount = 0;
         var rawInputDeviceListSize = (uint)Marshal.SizeOf<RAWINPUTDEVICELIST>();
         
         if (GetRawInputDeviceList(null, ref deviceListCount, rawInputDeviceListSize) != 0)
         {
-            Logger.Log("[TouchpadHelper] Failed to get device count");
+            Logger.Error("Failed to get device count");
             return;
         }
 
@@ -276,7 +321,7 @@ internal static class TouchpadHelper {
 
         if (GetRawInputDeviceList(devices, ref deviceListCount, rawInputDeviceListSize) != deviceListCount)
         {
-            Logger.Log("[TouchpadHelper] Failed to enumerate devices");
+            Logger.Error("Failed to enumerate devices");
             return;
         }
 
@@ -308,7 +353,7 @@ internal static class TouchpadHelper {
             availableDeviceInfos.Remove(handle);
             deviceLastSeenTime.Remove(handle);
             deviceHasSentInput.Remove(handle);
-            Logger.Log($"[TouchpadHelper] Removed device not found in enumeration: {handle}, deviceId: {deviceInfo.deviceId}, VID/PID: {deviceInfo.vendorId}/{deviceInfo.productId}");
+            Logger.Log($"Removed device not found in enumeration: {handle}, deviceId: {deviceInfo.deviceId}, VID/PID: {deviceInfo.vendorId}/{deviceInfo.productId}");
         }
         
         // Deduplicate devices with the same hardware ID (extracted from device name)
@@ -335,20 +380,20 @@ internal static class TouchpadHelper {
             var wasNewDevice = newlyAddedHandles.Contains(keepDevice.Key);
             
             string reason = hasSentInput ? "has sent input" : (wasNewDevice ? "newly added" : "most recent");
-            Logger.Log($"[TouchpadHelper] Found {group.Count()} devices with hardware ID: {group.Key}, keeping ({reason}): {keepDevice.Key}");
+            Logger.Log($"Found {group.Count()} devices with hardware ID: {group.Key}, keeping ({reason}): {keepDevice.Key}");
             
             // Remove all except the first one
             foreach (var device in sortedDevices.Skip(1))
             {
                 var deviceHadSentInput = deviceHasSentInput.TryGetValue(device.Key, out var hadSent) && hadSent;
-                Logger.Log($"[TouchpadHelper] Removing duplicate device: {device.Key}, deviceId: {device.Value.deviceId}, VID/PID: {device.Value.vendorId}/{device.Value.productId}, hadSentInput: {deviceHadSentInput}");
+                Logger.Log($"Removing duplicate device: {device.Key}, deviceId: {device.Value.deviceId}, VID/PID: {device.Value.vendorId}/{device.Value.productId}, hadSentInput: {deviceHadSentInput}");
                 availableDeviceInfos.Remove(device.Key);
                 deviceLastSeenTime.Remove(device.Key);
                 deviceHasSentInput.Remove(device.Key);
             }
         }
         
-        Logger.Log($"[TouchpadHelper] Refresh complete. Active devices: {availableDeviceInfos.Count}");
+        Logger.Log($"Refresh complete. Active devices: {availableDeviceInfos.Count}");
     }
 
     public static bool RegisterInput(IntPtr hwndTarget){
@@ -455,12 +500,9 @@ internal static class TouchpadHelper {
 
             // Iterating though each value (scanTime, contactCount, contactId, x, y)
             // Sometimes, iterates also through contacts by looping these values for each contact
-            String toLog = "Parsing RawInput: ";
             foreach(var valueCap in valueCaps.OrderBy(x => x.LinkCollection)){
-                toLog += "| ";
                 // In case this valueCap contains multiple contacts at a time (rawInput.Hid.dwCount), iterates over each contact
                 for(int contactIndex = 0; contactIndex < rawInput.Hid.dwCount; contactIndex++){
-                    toLog += contactIndex + ": ";
                     IntPtr rawHidRawDataPointerAdjusted = IntPtr.Add(rawHidRawDataPointer,
                         (int) (rawInput.Hid.dwSizeHid * contactIndex));
 
@@ -481,16 +523,11 @@ internal static class TouchpadHelper {
                         case 0:
                             switch (valueCap.UsagePage, valueCap.Usage){
                                 case (0x0D, 0x56): // Scan Time
-                                    toLog += $"sT{value} ";
                                     scanTime = value;
                                     break;
 
                                 case (0x0D, 0x54): // Contact Count
-                                    toLog += $"cC{value} ";
                                     contactCount = value;
-                                    break;
-                                default:
-                                    toLog += $"0U{valueCap.UsagePage}/{valueCap.Usage} ";
                                     break;
                             }
 
@@ -503,21 +540,15 @@ internal static class TouchpadHelper {
 
                             switch (valueCap.UsagePage, valueCap.Usage){
                                 case (0x0D, 0x51): // Contact ID
-                                    toLog += $"ID{(int) value} ";
                                     creators[contactIndex].ContactId = (int) value;
                                     break;
 
                                 case (0x01, 0x30): // X
-                                    toLog += "X ";
                                     creators[contactIndex].X = (int) value;
                                     break;
 
                                 case (0x01, 0x31): // Y
-                                    toLog += "Y ";
                                     creators[contactIndex].Y = (int) value;
-                                    break;
-                                default:
-                                    toLog += $"U{valueCap.UsagePage}/{valueCap.Usage} ";
                                     break;
                             }
 
@@ -536,7 +567,7 @@ internal static class TouchpadHelper {
                 }
             }
 
-            Logger.Log(toLog);
+            Logger.Report($"Report: scanTime={scanTime}, contactCount={contactCount}, parsed={contacts.Count}");
 
             // Update the timestamp for this device since it just sent input
             if (availableDeviceInfos.ContainsKey(currentDevice))

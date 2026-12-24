@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Microsoft.Windows.ApplicationModel.Resources;
 // Use Windows.Globalization directly because Microsoft.Windows.Globalization rejects "" when clearing the override (WindowsAppSDK #5335).
 using Windows.Globalization;
@@ -24,7 +24,7 @@ internal static class Localization {
             }
             _resourceContext = context;
         } catch (Exception ex) {
-            Logger.Log($"Failed to create ResourceContext for '{normalized}': {ex}");
+            Logger.Error($"Failed to create ResourceContext for '{normalized}': {ex}");
             _resourceContext = null;
         }
     }
@@ -34,7 +34,7 @@ internal static class Localization {
         try {
             ApplicationLanguages.PrimaryLanguageOverride = normalized;
         } catch (Exception ex) {
-            Logger.Log($"Failed to set PrimaryLanguageOverride to '{normalized}': {ex}");
+            Logger.Error($"Failed to set PrimaryLanguageOverride to '{normalized}': {ex}");
         }
     }
 
@@ -49,7 +49,7 @@ internal static class Localization {
                 return candidate.ValueAsString;
             }
         } catch (Exception ex) {
-            Logger.Log($"Failed to load localized string '{key}': {ex}");
+            Logger.Error($"Failed to load localized string '{key}': {ex}");
         }
 
         return key;
