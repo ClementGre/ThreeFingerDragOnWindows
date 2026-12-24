@@ -22,7 +22,7 @@ public class MouseSpeedSettings : INotifyPropertyChanged
         TouchpadDevice = device;
         Header = Localization.Format("ThreeFingerDrag_CursorMoveHeader", TouchpadDevice);
 
-        var config = profile.GetCursorConfig(device.deviceId);
+        var config = profile.GetCursorConfig(device);
         _cursorMoveProperty = config.ThreeFingerDragCursorMove;
         _cursorSpeedProperty = config.ThreeFingerDragCursorSpeed;
         _cursorAccelerationProperty = config.ThreeFingerDragCursorAcceleration;
@@ -34,7 +34,8 @@ public class MouseSpeedSettings : INotifyPropertyChanged
         {
             ThreeFingerDragCursorMove = _cursorMoveProperty,
             ThreeFingerDragCursorSpeed = _cursorSpeedProperty,
-            ThreeFingerDragCursorAcceleration = _cursorAccelerationProperty
+            ThreeFingerDragCursorAcceleration = _cursorAccelerationProperty,
+            IsSpeedNormalized = true
         };
     }
 

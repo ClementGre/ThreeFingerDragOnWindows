@@ -86,7 +86,7 @@ public class DistanceManager {
 
         // Apply Speed
         var config = GetCursorConfig(currentDevice);
-        delta.Multiply(config.ThreeFingerDragCursorSpeed / 120);
+        delta.Multiply(GetSpeed(currentDevice) / 120);
 
         // Calculate the mouse velocity : sort of a relative speed between 0 and 4, 1 being the average speed.
         var mouseVelocity = Math.Min(delta.Length() / elapsed, 4);
@@ -112,11 +112,17 @@ public class DistanceManager {
     }
 
     public static ThreeFingerDragProfile.ThreeFingerDragConfig GetCursorConfig(IntPtr currentDevice){
-        return App.SettingsData.ActiveProfile.GetCursorConfig(TouchpadHelper.GetDeivceInfo(currentDevice)?.deviceId);
+        return App.SettingsData.ActiveProfile.GetCursorConfig(TouchpadHelper.GetDeivceInfo(currentDevice));
+    }
+
+    /// <summary>The speed setting, adapted to the resolution of the touchpad.</summary>
+    private static float GetSpeed(IntPtr currentDevice){
+        var factor = TouchpadHelper.GetDeivceInfo(currentDevice)?.SpeedFactor ?? 1;
+        return GetCursorConfig(currentDevice).ThreeFingerDragCursorSpeed * factor;
     }
 
     public static float ApplySpeed(IntPtr currentDevice, float distance){
-        distance *= GetCursorConfig(currentDevice).ThreeFingerDragCursorSpeed / 60;
+        distance *= GetSpeed(currentDevice) / 60;
         return distance;
     }
 

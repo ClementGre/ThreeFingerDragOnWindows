@@ -119,7 +119,7 @@
                                         <!-- Slider -->
                                         <Slider MinWidth="200"
                                                 StepFrequency="1"
-                                                Maximum="200"
+                                                Maximum="400"
                                                 Minimum="1"
                                                 Value="{x:Bind CursorSpeedProperty, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 

@@ -44,7 +44,7 @@ public static class LogExport{
         header.AppendLine($"  Start threshold: {profile.ThreeFingerDragStartThreshold}, stop threshold: {profile.ThreeFingerDragStopThreshold}");
         header.AppendLine($"  Max finger move: {profile.ThreeFingerDragMaxFingerMoveDistance}, averaging: {profile.ThreeFingerDragCursorAveraging}");
         foreach(var device in devices){
-            var cursor = profile.GetCursorConfig(device.deviceId);
+            var cursor = profile.GetCursorConfig(device);
             header.AppendLine($"  Cursor for {device.deviceId}: move {cursor.ThreeFingerDragCursorMove}, " +
                               $"speed {cursor.ThreeFingerDragCursorSpeed}, acceleration {cursor.ThreeFingerDragCursorAcceleration}");
         }

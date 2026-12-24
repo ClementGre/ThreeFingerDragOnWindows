@@ -20,6 +20,17 @@ public class TouchpadDeviceInfo
 
     public TouchpadAxis Y { get; set; }
 
+    // Resolution for which the cursor speed setting is used as is.
+    private const double ReferenceUnitsPerMm = 36;
+
+    /// <summary>
+    /// Multiplies the cursor speed, so that the same finger movement gives the same cursor movement on
+    /// every touchpad. 1 when the touchpad does not report its physical size.
+    /// </summary>
+    public float SpeedFactor => X is { LengthMm: > 0 }
+        ? (float) (ReferenceUnitsPerMm * X.LengthMm / (X.Max - X.Min))
+        : 1;
+
     /// <summary>The physical size and the coordinate ranges, for the logs.</summary>
     public string DescribeSize()
     {
@@ -28,7 +39,8 @@ public class TouchpadDeviceInfo
         var size = X.LengthMm > 0 && Y.LengthMm > 0
             ? string.Create(CultureInfo.InvariantCulture, $"{X.LengthMm:0.0} x {Y.LengthMm:0.0} mm")
             : "physical size not reported";
-        return $"size: {size}, X: {X.Min} to {X.Max}, Y: {Y.Min} to {Y.Max}";
+        return string.Create(CultureInfo.InvariantCulture,
+            $"size: {size}, X: {X.Min} to {X.Max}, Y: {Y.Min} to {Y.Max}, speed factor: {SpeedFactor:0.00}");
     }
 
     public override string ToString()

@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
+using ThreeFingerDragOnWindows.touchpad;
+using ThreeFingerDragOnWindows.utils;
 
 namespace ThreeFingerDragOnWindows.settings.profiles;
 
@@ -35,6 +37,12 @@ public class ThreeFingerDragProfile{
         public bool ThreeFingerDragCursorMove { get; set; } = true;
         public float ThreeFingerDragCursorSpeed { get; set; } = 30;
         public float ThreeFingerDragCursorAcceleration { get; set; } = 10;
+
+        /// <summary>
+        /// Whether the speed is independent of the touchpad resolution. False for the settings saved
+        /// before it was, which are converted when their touchpad is detected.
+        /// </summary>
+        public bool IsSpeedNormalized { get; set; }
     }
 
     // Cursor movement settings, per touchpad device id
@@ -45,10 +53,20 @@ public class ThreeFingerDragProfile{
     public int ThreeFingerDragStartThreshold { get; set; } = 100;
     public int ThreeFingerDragStopThreshold { get; set; } = 10;
 
-    public ThreeFingerDragConfig GetCursorConfig(string deviceId){
-        return deviceId != null && ThreeFingerDeviceDragCursorConfigs.TryGetValue(deviceId, out var config)
-            ? config
-            : new ThreeFingerDragConfig();
+    public ThreeFingerDragConfig GetCursorConfig(TouchpadDeviceInfo device){
+        if(device?.deviceId == null || !ThreeFingerDeviceDragCursorConfigs.TryGetValue(device.deviceId, out var config))
+            return new ThreeFingerDragConfig{ IsSpeedNormalized = true };
+
+        // The resolution is needed to convert: wait for it to be known.
+        if(!config.IsSpeedNormalized && device.X != null){
+            // Dividing by the factor keeps the cursor moving at the same speed as before.
+            var speed = MathF.Max(1, MathF.Round(config.ThreeFingerDragCursorSpeed / device.SpeedFactor));
+            Logger.Info($"Profile {Name}: cursor speed converted from {config.ThreeFingerDragCursorSpeed} to {speed}");
+            config.ThreeFingerDragCursorSpeed = speed;
+            config.IsSpeedNormalized = true;
+        }
+
+        return config;
     }
 
     public bool IsAssociatedWith(string programPath){
