@@ -96,6 +96,22 @@
             </wuc:SettingsCard>
 
 
+            <wuc:SettingsCard x:Uid="Other_Transfer"
+                              HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xE8AB;}">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Button x:Uid="Other_Import" Click="Import_Click" />
+                    <Button x:Uid="Other_Export" Click="Export_Click" />
+                </StackPanel>
+            </wuc:SettingsCard>
+
+            <wuc:SettingsCard x:Uid="Other_Reset"
+                              HeaderIcon="{wuc:FontIcon FontFamily={StaticResource SymbolThemeFontFamily}, Glyph=&#xE777;}">
+                <Button x:Uid="Other_ResetButton" Click="Reset_Click" />
+            </wuc:SettingsCard>
+
+            <InfoBar x:Name="TransferStatus" IsOpen="False" />
+
+
             <wuc:SettingsGroup x:Uid="Other_AboutGroup">
                 <wuc:SettingsGroup.Items>
                     <wuc:SettingsExpander x:Uid="Other_AboutCopyright"

@@ -15,7 +15,7 @@ namespace ThreeFingerDragOnWindows.settings;
 
 public class SettingsData
 {
-    private const int CURRENT_SETTINGS_VERSION = 7;
+    public const int CURRENT_SETTINGS_VERSION = 7;
 
     // Other
     public static bool DidVersionChanged { get; set; } = false;
@@ -157,16 +157,8 @@ public class SettingsData
         // Must run before any save(), which drops the fields that are not part of SettingsData anymore.
         if (jsonString != null && ThreeFingerDragProfile.IsLegacySettings(jsonString))
         {
-            Logger.Log("Updating settings to version 7: moving the three finger drag settings to a profile");
             Backup(filePath);
-            var profile = ThreeFingerDragProfile.FromLegacySettings(jsonString);
-            // Before version 6, the button setting referred to a physical button.
-            if (loadedSettingsVersion < 6)
-            {
-                profile.ThreeFingerDragButton = MouseOperations.ConvertPhysicalButtonToLogical(
-                    profile.ThreeFingerDragButton, MouseOperations.AreMouseButtonsSwapped());
-            }
-            up.Profiles = new List<ThreeFingerDragProfile> { profile };
+            up.MoveLegacySettingsToProfile(jsonString);
         }
 
         up.InitializeProfiles();
@@ -219,12 +211,59 @@ public class SettingsData
         return up;
     }
 
-    public void save()
+    private void MoveLegacySettingsToProfile(string jsonString)
+    {
+        Logger.Log("Updating settings to version 7: moving the three finger drag settings to a profile");
+        var profile = ThreeFingerDragProfile.FromLegacySettings(jsonString);
+        // Before version 6, the button setting referred to a physical button.
+        if (SettingsVersion < 6)
+        {
+            profile.ThreeFingerDragButton = MouseOperations.ConvertPhysicalButtonToLogical(
+                profile.ThreeFingerDragButton, MouseOperations.AreMouseButtonsSwapped());
+        }
+        Profiles = new List<ThreeFingerDragProfile> { profile };
+    }
+
+    /// <summary>Reads settings of any version, without applying nor saving them.</summary>
+    public static SettingsData FromJson(string jsonString)
+    {
+        var settings = JsonSerializer.Deserialize<SettingsData>(jsonString) ?? new SettingsData();
+        settings.Language ??= string.Empty;
+        if (ThreeFingerDragProfile.IsLegacySettings(jsonString)) settings.MoveLegacySettingsToProfile(jsonString);
+        settings.InitializeProfiles();
+        return settings;
+    }
+
+    public string ToJson()
     {
         SettingsVersion = CURRENT_SETTINGS_VERSION;
+        return JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true });
+    }
 
-        var options = new JsonSerializerOptions { WriteIndented = true };
-        var jsonString = JsonSerializer.Serialize(this, options);
+    /// <summary>
+    /// Takes over the values of other settings and saves them. Pass new settings to go back to the default values.
+    /// RunElevated is kept: it goes with the startup task registered in Windows, which is not part of the settings.
+    /// </summary>
+    public void ReplaceWith(SettingsData other)
+    {
+        Profiles = other.Profiles;
+        DefaultProfileId = other.DefaultProfileId;
+        InitializeProfiles();
+
+        ShowSystemTrayIcon = other.ShowSystemTrayIcon;
+        RecordLogs = other.RecordLogs;
+        Language = other.Language;
+        DetectionMode = other.DetectionMode;
+        DetectionInterval = other.DetectionInterval;
+        save();
+
+        ProfilesChanged?.Invoke();
+        ActiveProfileChanged?.Invoke();
+    }
+
+    public void save()
+    {
+        var jsonString = ToJson();
 
         var filePath = getPath(false);
         // Write to a temporary file first, so that an interrupted write can't leave a truncated file.

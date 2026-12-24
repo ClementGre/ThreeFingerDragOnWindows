@@ -478,4 +478,64 @@
   <data name="Logs_ExportFailed" xml:space="preserve">
     <value>ログをエクスポートできませんでした: {0}</value>
   </data>
+  <data name="Other_Transfer.Header" xml:space="preserve">
+    <value>設定のエクスポートとインポート</value>
+  </data>
+  <data name="Other_Transfer.Description" xml:space="preserve">
+    <value>すべての設定とプロファイルをファイルに保存、またはファイルから読み込みます。スタートアップと管理者のオプションはインポートされません。</value>
+  </data>
+  <data name="Other_Import.Content" xml:space="preserve">
+    <value>インポート</value>
+  </data>
+  <data name="Other_Export.Content" xml:space="preserve">
+    <value>エクスポート</value>
+  </data>
+  <data name="Other_Exported" xml:space="preserve">
+    <value>設定を {0} にエクスポートしました</value>
+  </data>
+  <data name="Other_ExportFailed" xml:space="preserve">
+    <value>設定をエクスポートできませんでした: {0}</value>
+  </data>
+  <data name="Other_ImportTitle" xml:space="preserve">
+    <value>設定をインポート</value>
+  </data>
+  <data name="Other_ImportContent" xml:space="preserve">
+    <value>現在の設定とプロファイルはすべて置き換えられます。この操作は元に戻せません。言語が変わる場合、アプリは再起動します。</value>
+  </data>
+  <data name="Other_ImportAction" xml:space="preserve">
+    <value>インポート</value>
+  </data>
+  <data name="Other_Imported" xml:space="preserve">
+    <value>設定をインポートしました。</value>
+  </data>
+  <data name="Other_ImportInvalid" xml:space="preserve">
+    <value>このファイルは有効な設定ファイルではないか、新しいバージョンのアプリでエクスポートされたものです。</value>
+  </data>
+  <data name="Other_ImportFailed" xml:space="preserve">
+    <value>設定をインポートできませんでした: {0}</value>
+  </data>
+  <data name="Other_Reset.Header" xml:space="preserve">
+    <value>設定をリセット</value>
+  </data>
+  <data name="Other_Reset.Description" xml:space="preserve">
+    <value>既定の設定に戻します。スタートアップと管理者のオプションは保持されます。</value>
+  </data>
+  <data name="Other_ResetButton.Content" xml:space="preserve">
+    <value>リセット</value>
+  </data>
+  <data name="Other_ResetTitle" xml:space="preserve">
+    <value>設定をリセット</value>
+  </data>
+  <data name="Other_ResetContent" xml:space="preserve">
+    <value>すべての設定が既定値に戻り、プロファイルは削除されます。この操作は元に戻せません。言語が変わる場合、アプリは再起動します。</value>
+  </data>
+  <data name="Other_ResetAction" xml:space="preserve">
+    <value>リセット</value>
+  </data>
+  <data name="Other_ResetDone" xml:space="preserve">
+    <value>設定を既定値にリセットしました。</value>
+  </data>
+  <data name="Other_ResetFailed" xml:space="preserve">
+    <value>設定をリセットできませんでした: {0}</value>
+  </data>
 </root>

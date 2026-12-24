@@ -478,4 +478,64 @@
   <data name="Logs_ExportFailed" xml:space="preserve">
     <value>Could not export the logs: {0}</value>
   </data>
+  <data name="Other_Transfer.Header" xml:space="preserve">
+    <value>Export and import settings</value>
+  </data>
+  <data name="Other_Transfer.Description" xml:space="preserve">
+    <value>Save all your settings and profiles to a file, or load them from one. The startup and administrator options are not imported.</value>
+  </data>
+  <data name="Other_Import.Content" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Other_Export.Content" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Other_Exported" xml:space="preserve">
+    <value>Settings exported to {0}</value>
+  </data>
+  <data name="Other_ExportFailed" xml:space="preserve">
+    <value>Could not export the settings: {0}</value>
+  </data>
+  <data name="Other_ImportTitle" xml:space="preserve">
+    <value>Import settings</value>
+  </data>
+  <data name="Other_ImportContent" xml:space="preserve">
+    <value>All your current settings and profiles will be replaced. This cannot be undone. The app restarts if the language changes.</value>
+  </data>
+  <data name="Other_ImportAction" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Other_Imported" xml:space="preserve">
+    <value>Settings imported.</value>
+  </data>
+  <data name="Other_ImportInvalid" xml:space="preserve">
+    <value>This file is not a valid settings file, or it was exported by a newer version of the app.</value>
+  </data>
+  <data name="Other_ImportFailed" xml:space="preserve">
+    <value>Could not import the settings: {0}</value>
+  </data>
+  <data name="Other_Reset.Header" xml:space="preserve">
+    <value>Reset settings</value>
+  </data>
+  <data name="Other_Reset.Description" xml:space="preserve">
+    <value>Go back to the default settings. The startup and administrator options are kept.</value>
+  </data>
+  <data name="Other_ResetButton.Content" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Other_ResetTitle" xml:space="preserve">
+    <value>Reset settings</value>
+  </data>
+  <data name="Other_ResetContent" xml:space="preserve">
+    <value>All your settings will go back to their default values, and your profiles will be deleted. This cannot be undone. The app restarts if the language changes.</value>
+  </data>
+  <data name="Other_ResetAction" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Other_ResetDone" xml:space="preserve">
+    <value>Settings reset to their default values.</value>
+  </data>
+  <data name="Other_ResetFailed" xml:space="preserve">
+    <value>Could not reset the settings: {0}</value>
+  </data>
 </root>

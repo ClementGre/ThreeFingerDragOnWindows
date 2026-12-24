@@ -14,6 +14,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using ThreeFingerDragOnWindows.utils;
 using WinRT.Interop;
+using WinUICommunity;
 
 namespace ThreeFingerDragOnWindows.settings;
 
@@ -303,5 +304,100 @@ public sealed partial class OtherSettings{
     private void UpdateLanguageRestartNotice(string selectedLanguage){
         var changed = !string.Equals(selectedLanguage ?? string.Empty, Localization.ActiveLanguage, StringComparison.OrdinalIgnoreCase);
         LanguageRestartInfo.Visibility = changed ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+
+    ////////// Export, import & reset //////////
+
+    private async void Export_Click(object sender, RoutedEventArgs e){
+        try{
+            // These pickers also work when the app runs as administrator.
+            var picker = new Microsoft.Windows.Storage.Pickers.FileSavePicker(App.SettingsWindow.AppWindow.Id){
+                SuggestedFileName = $"ThreeFingerDragOnWindows_{DateTime.Now:yyyy-MM-dd}",
+                DefaultFileExtension = ".json"
+            };
+            picker.FileTypeChoices.Add("JSON", new List<string>{ ".json" });
+            var file = await picker.PickSaveFileAsync();
+            if(file == null) return;
+
+            SettingsTransfer.Export(App.SettingsData, file.Path);
+            Logger.Log("Settings exported");
+            ShowTransferStatus(InfoBarSeverity.Success, Localization.Format("Other_Exported", file.Path));
+        } catch(Exception ex){
+            Logger.Error($"Could not export the settings: {ex.Message}");
+            ShowTransferStatus(InfoBarSeverity.Error, Localization.Format("Other_ExportFailed", ex.Message));
+        }
+    }
+
+    private async void Import_Click(object sender, RoutedEventArgs e){
+        try{
+            var picker = new Microsoft.Windows.Storage.Pickers.FileOpenPicker(App.SettingsWindow.AppWindow.Id);
+            picker.FileTypeFilter.Add(".json");
+            var file = await picker.PickSingleFileAsync();
+            if(file == null) return;
+
+            // Read before asking, so that an invalid file is reported right away.
+            var imported = SettingsTransfer.Read(file.Path);
+            if(!await Confirm("Other_ImportTitle", "Other_ImportContent", "Other_ImportAction")) return;
+
+            ReplaceSettings(imported);
+            Logger.Log("Settings imported");
+            ShowTransferStatus(InfoBarSeverity.Success, Localization.Get("Other_Imported"));
+        } catch(InvalidDataException ex){
+            Logger.Error($"Could not import the settings: {ex.Message}");
+            ShowTransferStatus(InfoBarSeverity.Error, Localization.Get("Other_ImportInvalid"));
+        } catch(Exception ex){
+            Logger.Error($"Could not import the settings: {ex.Message}");
+            ShowTransferStatus(InfoBarSeverity.Error, Localization.Format("Other_ImportFailed", ex.Message));
+        }
+    }
+
+    private async void Reset_Click(object sender, RoutedEventArgs e){
+        try{
+            if(!await Confirm("Other_ResetTitle", "Other_ResetContent", "Other_ResetAction")) return;
+
+            ReplaceSettings(new SettingsData());
+            Logger.Log("Settings reset");
+            ShowTransferStatus(InfoBarSeverity.Success, Localization.Get("Other_ResetDone"));
+        } catch(Exception ex){
+            Logger.Error($"Could not reset the settings: {ex.Message}");
+            ShowTransferStatus(InfoBarSeverity.Error, Localization.Format("Other_ResetFailed", ex.Message));
+        }
+    }
+
+    private async System.Threading.Tasks.Task<bool> Confirm(string titleKey, string contentKey, string actionKey){
+        var dialog = new ContentDialog{
+            XamlRoot = XamlRoot,
+            Title = Localization.Get(titleKey),
+            Content = Localization.Get(contentKey),
+            PrimaryButtonText = Localization.Get(actionKey),
+            CloseButtonText = Localization.Get("Profile_Cancel"),
+            DefaultButton = ContentDialogButton.Close
+        };
+        return await dialog.ShowAsyncDraggable() == ContentDialogResult.Primary;
+    }
+
+    /// <summary>Applies the settings everywhere. The app restarts if the language changed.</summary>
+    private void ReplaceSettings(SettingsData settings){
+        var previousLanguage = App.SettingsData.Language ?? string.Empty;
+        App.SettingsData.ReplaceWith(settings);
+        App.SmartProfileSwitcher?.Restart();
+        App.Instance.HandlerWindow?.SetTaskbarIconVisible(App.SettingsData.ShowSystemTrayIcon);
+
+        // The handlers of these controls ignore the values that are already in the settings.
+        ShowSystemTrayIcon.IsOn = App.SettingsData.ShowSystemTrayIcon;
+        DetectionInterval.Value = App.SettingsData.DetectionInterval;
+        DetectionMode.SelectedIndex = (int) App.SettingsData.DetectionMode;
+        InitializeLanguageSelector();
+
+        if(string.Equals(previousLanguage, App.SettingsData.Language, StringComparison.OrdinalIgnoreCase)) return;
+        Localization.SetStartupLanguage(App.SettingsData.Language);
+        App.RestartApp(SettingsData.StartupActionType.OPEN_OTHER_SETTINGS);
+    }
+
+    private void ShowTransferStatus(InfoBarSeverity severity, string message){
+        TransferStatus.Severity = severity;
+        TransferStatus.Message = message;
+        TransferStatus.IsOpen = true;
     }
 }

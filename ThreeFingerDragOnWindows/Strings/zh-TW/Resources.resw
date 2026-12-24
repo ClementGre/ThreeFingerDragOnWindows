@@ -478,4 +478,64 @@
   <data name="Logs_ExportFailed" xml:space="preserve">
     <value>無法匯出記錄：{0}</value>
   </data>
+  <data name="Other_Transfer.Header" xml:space="preserve">
+    <value>匯出和匯入設定</value>
+  </data>
+  <data name="Other_Transfer.Description" xml:space="preserve">
+    <value>將所有設定和設定檔儲存至檔案，或從檔案載入。啟動和系統管理員選項不會匯入。</value>
+  </data>
+  <data name="Other_Import.Content" xml:space="preserve">
+    <value>匯入</value>
+  </data>
+  <data name="Other_Export.Content" xml:space="preserve">
+    <value>匯出</value>
+  </data>
+  <data name="Other_Exported" xml:space="preserve">
+    <value>設定已匯出至 {0}</value>
+  </data>
+  <data name="Other_ExportFailed" xml:space="preserve">
+    <value>無法匯出設定：{0}</value>
+  </data>
+  <data name="Other_ImportTitle" xml:space="preserve">
+    <value>匯入設定</value>
+  </data>
+  <data name="Other_ImportContent" xml:space="preserve">
+    <value>目前的所有設定和設定檔都將被取代。此動作無法復原。如果語言變更，應用程式將重新啟動。</value>
+  </data>
+  <data name="Other_ImportAction" xml:space="preserve">
+    <value>匯入</value>
+  </data>
+  <data name="Other_Imported" xml:space="preserve">
+    <value>設定已匯入。</value>
+  </data>
+  <data name="Other_ImportInvalid" xml:space="preserve">
+    <value>此檔案不是有效的設定檔案，或由較新版本的應用程式匯出。</value>
+  </data>
+  <data name="Other_ImportFailed" xml:space="preserve">
+    <value>無法匯入設定：{0}</value>
+  </data>
+  <data name="Other_Reset.Header" xml:space="preserve">
+    <value>重設設定</value>
+  </data>
+  <data name="Other_Reset.Description" xml:space="preserve">
+    <value>還原預設設定。啟動和系統管理員選項會保留。</value>
+  </data>
+  <data name="Other_ResetButton.Content" xml:space="preserve">
+    <value>重設</value>
+  </data>
+  <data name="Other_ResetTitle" xml:space="preserve">
+    <value>重設設定</value>
+  </data>
+  <data name="Other_ResetContent" xml:space="preserve">
+    <value>所有設定都將還原為預設值，設定檔將被刪除。此動作無法復原。如果語言變更，應用程式將重新啟動。</value>
+  </data>
+  <data name="Other_ResetAction" xml:space="preserve">
+    <value>重設</value>
+  </data>
+  <data name="Other_ResetDone" xml:space="preserve">
+    <value>設定已重設為預設值。</value>
+  </data>
+  <data name="Other_ResetFailed" xml:space="preserve">
+    <value>無法重設設定：{0}</value>
+  </data>
 </root>

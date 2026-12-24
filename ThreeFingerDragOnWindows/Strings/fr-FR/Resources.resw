@@ -478,4 +478,64 @@
   <data name="Logs_ExportFailed" xml:space="preserve">
     <value>Impossible d’exporter les journaux : {0}</value>
   </data>
+  <data name="Other_Transfer.Header" xml:space="preserve">
+    <value>Exporter et importer les paramètres</value>
+  </data>
+  <data name="Other_Transfer.Description" xml:space="preserve">
+    <value>Enregistrez tous vos paramètres et profils dans un fichier, ou chargez-les depuis un fichier. Les options de démarrage et d’administrateur ne sont pas importées.</value>
+  </data>
+  <data name="Other_Import.Content" xml:space="preserve">
+    <value>Importer</value>
+  </data>
+  <data name="Other_Export.Content" xml:space="preserve">
+    <value>Exporter</value>
+  </data>
+  <data name="Other_Exported" xml:space="preserve">
+    <value>Paramètres exportés vers {0}</value>
+  </data>
+  <data name="Other_ExportFailed" xml:space="preserve">
+    <value>Impossible d’exporter les paramètres : {0}</value>
+  </data>
+  <data name="Other_ImportTitle" xml:space="preserve">
+    <value>Importer les paramètres</value>
+  </data>
+  <data name="Other_ImportContent" xml:space="preserve">
+    <value>Tous vos paramètres et profils actuels seront remplacés. Cette action est irréversible. L’application redémarre si la langue change.</value>
+  </data>
+  <data name="Other_ImportAction" xml:space="preserve">
+    <value>Importer</value>
+  </data>
+  <data name="Other_Imported" xml:space="preserve">
+    <value>Paramètres importés.</value>
+  </data>
+  <data name="Other_ImportInvalid" xml:space="preserve">
+    <value>Ce fichier n’est pas un fichier de paramètres valide, ou il a été exporté par une version plus récente de l’application.</value>
+  </data>
+  <data name="Other_ImportFailed" xml:space="preserve">
+    <value>Impossible d’importer les paramètres : {0}</value>
+  </data>
+  <data name="Other_Reset.Header" xml:space="preserve">
+    <value>Réinitialiser les paramètres</value>
+  </data>
+  <data name="Other_Reset.Description" xml:space="preserve">
+    <value>Revenez aux paramètres par défaut. Les options de démarrage et d’administrateur sont conservées.</value>
+  </data>
+  <data name="Other_ResetButton.Content" xml:space="preserve">
+    <value>Réinitialiser</value>
+  </data>
+  <data name="Other_ResetTitle" xml:space="preserve">
+    <value>Réinitialiser les paramètres</value>
+  </data>
+  <data name="Other_ResetContent" xml:space="preserve">
+    <value>Tous vos paramètres reprendront leurs valeurs par défaut et vos profils seront supprimés. Cette action est irréversible. L’application redémarre si la langue change.</value>
+  </data>
+  <data name="Other_ResetAction" xml:space="preserve">
+    <value>Réinitialiser</value>
+  </data>
+  <data name="Other_ResetDone" xml:space="preserve">
+    <value>Paramètres réinitialisés à leurs valeurs par défaut.</value>
+  </data>
+  <data name="Other_ResetFailed" xml:space="preserve">
+    <value>Impossible de réinitialiser les paramètres : {0}</value>
+  </data>
 </root>
