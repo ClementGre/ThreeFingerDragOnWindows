@@ -60,6 +60,12 @@
   </resheader>
 
   <!-- Common & Dialogs -->
+  <data name="AppDisplayName" xml:space="preserve">
+    <value>ThreeFingerDragOnWindows</value>
+  </data>
+  <data name="AppDescription" xml:space="preserve">
+    <value>Enables macOS-style three-finger dragging functionality on Windows Precision touchpads.</value>
+  </data>
   <data name="Common_Ok" xml:space="preserve">
     <value>Ok</value>
   </data>
