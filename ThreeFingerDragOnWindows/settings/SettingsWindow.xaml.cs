@@ -31,6 +31,8 @@ public sealed partial class SettingsWindow {
 
 
         InitializeComponent();
+        Title = Localization.Get("AppDisplayName");
+        TitleBarText.Text = Title;
         AppWindow.Resize(new SizeInt32(1700, 1000));
 
         ExtendsContentIntoTitleBar = true; // enable custom titlebar

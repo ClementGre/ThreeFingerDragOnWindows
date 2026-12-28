@@ -60,6 +60,12 @@
   </resheader>
 
   <!-- Common & Dialogs -->
+  <data name="AppDisplayName" xml:space="preserve">
+    <value>ThreeFingerDragOnWindows</value>
+  </data>
+  <data name="AppDescription" xml:space="preserve">
+    <value>Windows 高精度タッチパッドで macOS のような 3 本指のドラッグを使えるようにします。</value>
+  </data>
   <data name="Common_Ok" xml:space="preserve">
     <value>OK</value>
   </data>

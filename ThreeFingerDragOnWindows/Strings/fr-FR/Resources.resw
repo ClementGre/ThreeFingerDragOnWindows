@@ -60,6 +60,12 @@
   </resheader>
 
   <!-- Common & Dialogs -->
+  <data name="AppDisplayName" xml:space="preserve">
+    <value>ThreeFingerDragOnWindows</value>
+  </data>
+  <data name="AppDescription" xml:space="preserve">
+    <value>Active le glissement à trois doigts de macOS sur les pavés tactiles de précision Windows.</value>
+  </data>
   <data name="Common_Ok" xml:space="preserve">
     <value>OK</value>
   </data>

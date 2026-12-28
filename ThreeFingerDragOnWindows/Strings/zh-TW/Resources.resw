@@ -60,6 +60,12 @@
   </resheader>
 
   <!-- Common & Dialogs -->
+  <data name="AppDisplayName" xml:space="preserve">
+    <value>三指拖曳</value>
+  </data>
+  <data name="AppDescription" xml:space="preserve">
+    <value>在 Windows 精確式觸控板上使用類似 macOS 的三指拖曳功能。</value>
+  </data>
   <data name="Common_Ok" xml:space="preserve">
     <value>確定</value>
   </data>
