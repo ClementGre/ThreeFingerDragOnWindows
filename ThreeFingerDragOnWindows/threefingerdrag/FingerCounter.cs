@@ -17,6 +17,14 @@ public class FingerCounter {
     private float _longDelayFingersMove;
 
     /// <summary>
+    /// To be called when the fingers have been lifted without a drag going on: the next ones have to move to be counted,
+    /// even if the touchpad gives them the same ids.
+    /// </summary>
+    public void Reset(){
+        _originalFingersCount = 0;
+    }
+
+    /// <summary>
     /// Count the number of fingers that are moving.
     /// </summary>
     /// <param name="newContacts">new contacts list</param>

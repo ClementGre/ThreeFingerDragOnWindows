@@ -530,6 +530,9 @@ internal static class TouchpadHelper {
                    preparsedDataPointer) != HIDP_STATUS_SUCCESS)
                 return Fail("the values of the device could not be read");
 
+            // RefreshDevices only keeps one of the touchpads of the same model, which may not be the one that is used.
+            if(!availableDeviceInfos.ContainsKey(currentDevice)) Exists(currentDevice); // Adds it to the known devices
+
             var deviceInfo = GetDeivceInfo(currentDevice);
             for(int i = 0; i < rawInput.Hid.dwCount; i++){
                 reports.Add(ParseReport(valueCaps, deviceInfo, preparsedDataPointer,

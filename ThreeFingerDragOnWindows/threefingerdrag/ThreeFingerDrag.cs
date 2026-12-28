@@ -68,6 +68,8 @@ public class ThreeFingerDrag{
         // when that ends. The drag then goes on if the other fingers are back on the touchpad.
         bool areContactsIdsCommons = !wasOneFingerDrag && FingerCounter.AreContactsIdsCommons(oldContacts, contacts);
 
+        if(hasFingersReleased && !_isDragging) _fingerCounter.Reset();
+
         (int fingersCount, int shortDelayMovingFingersCount, int longDelayMovingFingersCount,
                 int originalFingersCount) =
             _fingerCounter.CountMovingFingers(currentDevice, contacts, areContactsIdsCommons, longestDist2D, hasFingersReleased);
