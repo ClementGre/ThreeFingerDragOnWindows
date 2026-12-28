@@ -22,6 +22,7 @@ public class DistanceManager {
     // There is a delay of RELEASE_FINGERS_THRESHOLD_MS before they can affect the distance.
     private Dictionary<int, long> _quarantineContacts = new();
     private List<int> _trustedContacts = new();
+    private readonly HorizontalJumpFilter _jumpFilter = new();
 
     /// <summary>
     /// Find the longest distance between two TouchpadContact of same ID.
@@ -37,6 +38,7 @@ public class DistanceManager {
         if(hasFingersReleased){
             _quarantineContacts.Clear();
             _trustedContacts.Clear();
+            _jumpFilter.Reset();
             return (0, new Point(0, 0), 0);
         }
 
@@ -48,6 +50,8 @@ public class DistanceManager {
         // as the position of a finger is not stable while it is being put down.
         int minPressure = GetCursorConfig(currentDevice).MinPressure;
         newContacts = newContacts.Where(c => c.IsPressed(minPressure)).ToArray();
+
+        int horizontalScale = _jumpFilter.GetScale(currentDevice, oldContacts, newContacts);
 
         // Quarantine system
 
@@ -85,7 +89,8 @@ public class DistanceManager {
             foreach(var oldContact in oldContacts){
                 if(newContact.ContactId != oldContact.ContactId) continue;
 
-                float dist2D = newContact.GetDist2D(oldContact);
+                var move = new Point((float) (newContact.X - oldContact.X) / horizontalScale, newContact.Y - oldContact.Y);
+                float dist2D = move.Length();
                 if(dist2D > maxStep){
                     Logger.Debug($"Impossible move ignored: {oldContact} -> {newContact}");
                     break;
@@ -93,7 +98,7 @@ public class DistanceManager {
                 if(dist2D > longestDist2D){
                     longestDist2D = dist2D;
                     longestDistId = newContact.ContactId;
-                    longestDistPoint = new Point(newContact.X - oldContact.X, newContact.Y - oldContact.Y);
+                    longestDistPoint = move;
                 }
 
                 break;

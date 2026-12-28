@@ -55,10 +55,6 @@ public struct TouchpadContact : IEquatable<TouchpadContact> {
         if(!IsTouching) text += " not touching";
         return IsPalm ? text + " palm" : text;
     }
-
-    public float GetDist2D(TouchpadContact contact){
-        return (float) Math.Sqrt(Math.Pow(contact.X - X, 2) + Math.Pow(contact.Y - Y, 2));
-    }
 }
 
 // From  emoacht/RawInput.Touchpad
