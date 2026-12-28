@@ -424,6 +424,16 @@ internal static class TouchpadHelper {
         return RegisterRawInputDevices(new[]{ device }, 1, (uint) Marshal.SizeOf<RAWINPUTDEVICE>());
     }
 
+    // Messages already logged by LogOnce.
+    private static readonly HashSet<string> loggedKeys = new();
+
+    /// <summary>Logs a message only the first time its key is used, as touchpads send about 100 reports per second.</summary>
+    private static void LogOnce(LogLevel level, string message, string key){
+        if(!loggedKeys.Add(key)) return;
+        if(level == LogLevel.Warning) Logger.Warning(message);
+        else Logger.Info(message);
+    }
+
     /// <summary>
     /// Reads a WM_INPUT message, in which Windows can group several reports of the touchpad.
     /// </summary>
@@ -436,13 +446,20 @@ internal static class TouchpadHelper {
         var rawInputHeaderSize = (uint) Marshal.SizeOf<RAWINPUTHEADER>();
         
         IntPtr currentDevice = IntPtr.Zero;
+
+        (IntPtr, List<(List<TouchpadContact>, uint, uint)>) Fail(string reason, int? error = null){
+            var details = error == null ? "" : $", error {error}";
+            LogOnce(LogLevel.Warning, $"Touchpad input ignored, {reason} (device {currentDevice}{details})", $"{currentDevice} {reason}");
+            return (currentDevice, reports);
+        }
+
         if(GetRawInputData(
                lParam,
                RID_INPUT,
                IntPtr.Zero,
                ref rawInputSize,
                rawInputHeaderSize) != 0)
-            return (currentDevice, reports);
+            return Fail("the size of the raw input could not be read", Marshal.GetLastWin32Error());
 
         RAWINPUT rawInput;
         byte[] rawHidRawData;
@@ -457,7 +474,7 @@ internal static class TouchpadHelper {
                    rawInputPointer,
                    ref rawInputSize,
                    rawInputHeaderSize) != rawInputSize)
-                return (currentDevice, reports);
+                return Fail("the raw input could not be read", Marshal.GetLastWin32Error());
 
             rawInput = Marshal.PtrToStructure<RAWINPUT>(rawInputPointer);
 
@@ -486,7 +503,7 @@ internal static class TouchpadHelper {
                    RIDI_PREPARSEDDATA,
                    IntPtr.Zero,
                    ref preparsedDataSize) != 0)
-                return (currentDevice, reports);
+                return Fail("the size of the device description could not be read", Marshal.GetLastWin32Error());
             
             
             preparsedDataPointer = Marshal.AllocHGlobal((int) preparsedDataSize);
@@ -496,12 +513,12 @@ internal static class TouchpadHelper {
                    RIDI_PREPARSEDDATA,
                    preparsedDataPointer,
                    ref preparsedDataSize) != preparsedDataSize)
-                return (currentDevice, reports);
+                return Fail("the device description could not be read", Marshal.GetLastWin32Error());
 
             if(HidP_GetCaps(
                    preparsedDataPointer,
                    out var caps) != HIDP_STATUS_SUCCESS)
-                return (currentDevice, reports);
+                return Fail("the capabilities of the device could not be read");
 
             var valueCapsLength = caps.NumberInputValueCaps;
             var valueCaps = new HIDP_VALUE_CAPS[valueCapsLength];
@@ -511,12 +528,18 @@ internal static class TouchpadHelper {
                    valueCaps,
                    ref valueCapsLength,
                    preparsedDataPointer) != HIDP_STATUS_SUCCESS)
-                return (currentDevice, reports);
+                return Fail("the values of the device could not be read");
 
             var deviceInfo = GetDeivceInfo(currentDevice);
             for(int i = 0; i < rawInput.Hid.dwCount; i++){
                 reports.Add(ParseReport(valueCaps, deviceInfo, preparsedDataPointer,
                     IntPtr.Add(rawHidRawDataPointer, (int) rawInput.Hid.dwSizeHid * i), rawInput.Hid.dwSizeHid));
+            }
+
+            LogOnce(LogLevel.Info, $"First input received from touchpad {currentDevice} ({deviceInfo?.deviceId ?? "unknown"}): " +
+                                   $"{rawInput.Hid.dwCount} report(s) of {rawInput.Hid.dwSizeHid} bytes", $"{currentDevice} first");
+            if(reports.Any(r => r.Item1.Count == 0 && r.Item2 != 0)){
+                LogOnce(LogLevel.Warning, $"No finger could be read in a report of touchpad {currentDevice}", $"{currentDevice} no finger");
             }
 
             // Update the timestamp for this device since it just sent input
