@@ -424,7 +424,13 @@ internal static class TouchpadHelper {
         return RegisterRawInputDevices(new[]{ device }, 1, (uint) Marshal.SizeOf<RAWINPUTDEVICE>());
     }
 
-    public static (IntPtr, List<TouchpadContact>, uint) ParseInput(IntPtr lParam){
+    /// <summary>
+    /// Reads a WM_INPUT message, in which Windows can group several reports of the touchpad.
+    /// </summary>
+    /// <returns>The device, and the contacts and contact count of each report, oldest first</returns>
+    public static (IntPtr, List<(List<TouchpadContact> contacts, uint count)>) ParseInput(IntPtr lParam){
+        var reports = new List<(List<TouchpadContact>, uint)>();
+
         // Get RAWINPUT.
         uint rawInputSize = 0;
         var rawInputHeaderSize = (uint) Marshal.SizeOf<RAWINPUTHEADER>();
@@ -436,7 +442,7 @@ internal static class TouchpadHelper {
                IntPtr.Zero,
                ref rawInputSize,
                rawInputHeaderSize) != 0)
-            return (currentDevice, null, 0);
+            return (currentDevice, reports);
 
         RAWINPUT rawInput;
         byte[] rawHidRawData;
@@ -451,7 +457,7 @@ internal static class TouchpadHelper {
                    rawInputPointer,
                    ref rawInputSize,
                    rawInputHeaderSize) != rawInputSize)
-                return (currentDevice, null, 0);
+                return (currentDevice, reports);
 
             rawInput = Marshal.PtrToStructure<RAWINPUT>(rawInputPointer);
 
@@ -480,7 +486,7 @@ internal static class TouchpadHelper {
                    RIDI_PREPARSEDDATA,
                    IntPtr.Zero,
                    ref preparsedDataSize) != 0)
-                return (currentDevice, null, 0);
+                return (currentDevice, reports);
             
             
             preparsedDataPointer = Marshal.AllocHGlobal((int) preparsedDataSize);
@@ -490,12 +496,12 @@ internal static class TouchpadHelper {
                    RIDI_PREPARSEDDATA,
                    preparsedDataPointer,
                    ref preparsedDataSize) != preparsedDataSize)
-                return (currentDevice,null, 0);
+                return (currentDevice, reports);
 
             if(HidP_GetCaps(
                    preparsedDataPointer,
                    out var caps) != HIDP_STATUS_SUCCESS)
-                return (currentDevice,null, 0);
+                return (currentDevice, reports);
 
             var valueCapsLength = caps.NumberInputValueCaps;
             var valueCaps = new HIDP_VALUE_CAPS[valueCapsLength];
@@ -505,111 +511,13 @@ internal static class TouchpadHelper {
                    valueCaps,
                    ref valueCapsLength,
                    preparsedDataPointer) != HIDP_STATUS_SUCCESS)
-                return (currentDevice,null, 0);
+                return (currentDevice, reports);
 
-            uint scanTime = 0;
-            uint contactCount = 99;
-
-            List<TouchpadContactCreator> creators = new();
-            List<TouchpadContact> contacts = new();
-
-            // Iterating though each value (scanTime, contactCount, contactId, x, y)
-            // Sometimes, iterates also through contacts by looping these values for each contact
-            // A contact is only created once its whole collection is read, as the order of the values is not specified.
             var deviceInfo = GetDeivceInfo(currentDevice);
-            foreach(var collection in valueCaps.GroupBy(x => x.LinkCollection).OrderBy(x => x.Key)){
-                foreach(var valueCap in collection)
-                // In case this valueCap contains multiple contacts at a time (rawInput.Hid.dwCount), iterates over each contact
-                for(int contactIndex = 0; contactIndex < rawInput.Hid.dwCount; contactIndex++){
-                    IntPtr rawHidRawDataPointerAdjusted = IntPtr.Add(rawHidRawDataPointer,
-                        (int) (rawInput.Hid.dwSizeHid * contactIndex));
-
-                    if(HidP_GetUsageValue(
-                           HIDP_REPORT_TYPE.HidP_Input,
-                           valueCap.UsagePage,
-                           valueCap.LinkCollection,
-                           valueCap.Usage,
-                           out var value,
-                           preparsedDataPointer,
-                           rawHidRawDataPointerAdjusted,
-                           (uint) rawHidRawData.Length) != HIDP_STATUS_SUCCESS)
-                        continue;
-
-                    // Usage Page and ID in Windows Precision Touchpad input reports
-                    // https://docs.microsoft.com/en-us/windows-hardware/design/component-guidelines/windows-precision-touchpad-required-hid-top-level-collections#windows-precision-touchpad-input-reports
-                    switch(valueCap.LinkCollection){
-                        case 0:
-                            switch (valueCap.UsagePage, valueCap.Usage){
-                                case (0x0D, 0x56): // Scan Time
-                                    scanTime = value;
-                                    break;
-
-                                case (0x0D, 0x54): // Contact Count
-                                    contactCount = value;
-                                    break;
-                            }
-
-                            break;
-
-                        default:
-                            while(creators.Count <= contactIndex){
-                                creators.Add(new TouchpadContactCreator());
-                            }
-
-                            switch (valueCap.UsagePage, valueCap.Usage){
-                                case (0x0D, 0x51): // Contact ID
-                                    creators[contactIndex].ContactId = (int) value;
-                                    break;
-
-                                case (0x01, 0x30): // X
-                                    creators[contactIndex].X = (int) value;
-                                    break;
-
-                                case (0x01, 0x31): // Y
-                                    creators[contactIndex].Y = (int) value;
-                                    break;
-
-                                case (0x0D, 0x48): // Width
-                                    creators[contactIndex].Width = (int) value;
-                                    break;
-
-                                case (0x0D, 0x49): // Height
-                                    creators[contactIndex].Height = (int) value;
-                                    break;
-
-                                case (0x0D, 0x30): // Tip pressure
-                                    creators[contactIndex].Pressure = (int) value;
-                                    break;
-                            }
-
-                            break;
-                    }
-                }
-
-                if(deviceInfo != null && collection.Key != 0){
-                    for(int contactIndex = 0; contactIndex < creators.Count; contactIndex++){
-                        var flags = GetContactFlags(collection.Key, preparsedDataPointer,
-                            IntPtr.Add(rawHidRawDataPointer, (int) (rawInput.Hid.dwSizeHid * contactIndex)),
-                            (uint) rawHidRawData.Length);
-                        if(flags == null) continue;
-                        // A missing flag only has a meaning if the touchpad declares it.
-                        creators[contactIndex].IsPalm = deviceInfo.ReportsPalms && !flags.Contains(USAGE_CONFIDENCE);
-                        creators[contactIndex].IsTouching = !deviceInfo.ReportsTouching || flags.Contains(USAGE_TIP);
-                    }
-                }
-
-                creators.ForEach(creator => {
-                    if((contactCount == 0 || contacts.Count < contactCount) && creator.TryCreate(out var contact)){
-                        contacts.Add(contact);
-                        creator.Clear();
-                    }
-                });
-                if(contactCount != 0 && contacts.Count >= contactCount){
-                    break;
-                }
+            for(int i = 0; i < rawInput.Hid.dwCount; i++){
+                reports.Add(ParseReport(valueCaps, deviceInfo, preparsedDataPointer,
+                    IntPtr.Add(rawHidRawDataPointer, (int) rawInput.Hid.dwSizeHid * i), rawInput.Hid.dwSizeHid));
             }
-
-            Logger.Report($"Report: scanTime={scanTime}, contactCount={contactCount}, parsed={contacts.Count}");
 
             // Update the timestamp for this device since it just sent input
             if (availableDeviceInfos.ContainsKey(currentDevice))
@@ -621,11 +529,102 @@ internal static class TouchpadHelper {
                 }
             }
 
-            return (currentDevice, contacts, contactCount);
+            return (currentDevice, reports);
         } finally{
             Marshal.FreeHGlobal(rawHidRawDataPointer);
             Marshal.FreeHGlobal(preparsedDataPointer);
         }
+    }
+
+    /// <summary>
+    /// Reads the contacts of a single report, and its contact count: 0 when it continues the previous report.
+    /// </summary>
+    private static (List<TouchpadContact>, uint) ParseReport(HIDP_VALUE_CAPS[] valueCaps, TouchpadDeviceInfo deviceInfo,
+        IntPtr preparsedData, IntPtr report, uint reportLength){
+        uint scanTime = 0;
+        uint contactCount = 99;
+        List<TouchpadContact> contacts = new();
+
+        // Iterating through each value (scanTime, contactCount, contactId, x, y), grouped by contact.
+        // A contact is only created once its whole collection is read, as the order of the values is not specified.
+        foreach(var collection in valueCaps.GroupBy(x => x.LinkCollection).OrderBy(x => x.Key)){
+            var creator = new TouchpadContactCreator();
+            foreach(var valueCap in collection){
+                if(HidP_GetUsageValue(
+                       HIDP_REPORT_TYPE.HidP_Input,
+                       valueCap.UsagePage,
+                       valueCap.LinkCollection,
+                       valueCap.Usage,
+                       out var value,
+                       preparsedData,
+                       report,
+                       reportLength) != HIDP_STATUS_SUCCESS)
+                    continue;
+
+                // Usage Page and ID in Windows Precision Touchpad input reports
+                // https://docs.microsoft.com/en-us/windows-hardware/design/component-guidelines/windows-precision-touchpad-required-hid-top-level-collections#windows-precision-touchpad-input-reports
+                switch(valueCap.LinkCollection){
+                    case 0:
+                        switch(valueCap.UsagePage, valueCap.Usage){
+                            case (0x0D, 0x56): // Scan Time
+                                scanTime = value;
+                                break;
+
+                            case (0x0D, 0x54): // Contact Count
+                                contactCount = value;
+                                break;
+                        }
+
+                        break;
+
+                    default:
+                        switch(valueCap.UsagePage, valueCap.Usage){
+                            case (0x0D, 0x51): // Contact ID
+                                creator.ContactId = (int) value;
+                                break;
+
+                            case (0x01, 0x30): // X
+                                creator.X = (int) value;
+                                break;
+
+                            case (0x01, 0x31): // Y
+                                creator.Y = (int) value;
+                                break;
+
+                            case (0x0D, 0x48): // Width
+                                creator.Width = (int) value;
+                                break;
+
+                            case (0x0D, 0x49): // Height
+                                creator.Height = (int) value;
+                                break;
+
+                            case (0x0D, 0x30): // Tip pressure
+                                creator.Pressure = (int) value;
+                                break;
+                        }
+
+                        break;
+                }
+            }
+
+            if(collection.Key != 0 && deviceInfo != null){
+                var flags = GetContactFlags(collection.Key, preparsedData, report, reportLength);
+                if(flags != null){
+                    // A missing flag only has a meaning if the touchpad declares it.
+                    creator.IsPalm = deviceInfo.ReportsPalms && !flags.Contains(USAGE_CONFIDENCE);
+                    creator.IsTouching = !deviceInfo.ReportsTouching || flags.Contains(USAGE_TIP);
+                }
+            }
+
+            if((contactCount == 0 || contacts.Count < contactCount) && creator.TryCreate(out var contact)){
+                contacts.Add(contact);
+            }
+            if(contactCount != 0 && contacts.Count >= contactCount) break;
+        }
+
+        Logger.Report($"Report: scanTime={scanTime}, contactCount={contactCount}, parsed={contacts.Count}");
+        return (contacts, contactCount);
     }
 
     /// <summary>

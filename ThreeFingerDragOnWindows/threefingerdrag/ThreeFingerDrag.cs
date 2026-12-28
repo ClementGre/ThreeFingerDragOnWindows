@@ -69,6 +69,8 @@ public class ThreeFingerDrag{
             _isDragging = true;
             Logger.Info("Drag started (click down)");
             MouseOperations.ThreeFingersDragMouseDown();
+            // The fingers may be lifted before the next contacts
+            RestartDragEndTimer();
         } else if(_isDragging &&
                   (shortDelayMovingFingersCount < 2 || (originalFingersCount != 3 && originalFingersCount >= 2))){
             // Stop dragging

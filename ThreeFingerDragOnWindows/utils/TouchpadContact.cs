@@ -87,15 +87,4 @@ internal class TouchpadContactCreator {
         contact = default;
         return false;
     }
-
-    public void Clear(){
-        ContactId = null;
-        X = null;
-        Y = null;
-        IsPalm = false;
-        IsTouching = true;
-        Width = null;
-        Height = null;
-        Pressure = null;
-    }
 }

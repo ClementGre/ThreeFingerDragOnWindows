@@ -33,8 +33,8 @@ public class ContactsManager{
     private IntPtr WindowProcess(IntPtr hwnd, uint message, IntPtr wParam, IntPtr lParam){
         switch(message){
             case TouchpadHelper.WM_INPUT:
-                var (currentDevice, contacts, count) = TouchpadHelper.ParseInput(lParam);
-                ReceiveTouchpadContacts(currentDevice, contacts, count);
+                var (currentDevice, reports) = TouchpadHelper.ParseInput(lParam);
+                foreach(var (contacts, count) in reports) ReceiveTouchpadContacts(currentDevice, contacts, count);
                 break;
             case TouchpadHelper.WM_INPUT_DEVICE_CHANGE:
                 Logger.Info($"Device change detected, wParam: {wParam}, lParam: {lParam}");
@@ -51,86 +51,68 @@ public class ContactsManager{
 
 
     // Contacts managements
+
+    // A touchpad can split the contacts of a frame over several reports: the first one gives the number of contacts
+    // in the frame, and the next ones have a count of 0. These are the contacts received so far for such a frame.
     private List<TouchpadContact> _lastContacts = new();
-    private uint _targetContactCount;
+    private uint _targetContactCount; // 0 when no frame is being received
+    private IntPtr _lastDevice;
 
     private void ReceiveTouchpadContacts(IntPtr currentDevice, List<TouchpadContact> contacts, uint count){
-        if(contacts == null || contacts.Count == 0){
+        if(currentDevice != _lastDevice){
+            ClearFrame();
+            _lastDevice = currentDevice;
+        }
+
+        if(contacts.Count == 0){
             Logger.Debug("Receiving empty contacts with cC=" + count);
             return;
         }
 
-        // Regular contact list
-        if(count == contacts.Count){
-            Logger.Debug("Receiving regular contact list: " +  string.Join(", ", contacts.Select(c => c.ToString())));
-            _source.OnTouchpadContact(currentDevice, contacts);
-            _lastContacts.Clear();
-            return;
-        }
-
-        // Partial contact list (always sent after an incomplete contact list)
+        // Next contacts of a frame
         if(count == 0){
-            Logger.Debug("Receiving partial contact list: " + string.Join(", ", contacts.Select(c => c.ToString())));
-            _lastContacts.AddRange(contacts);
-            _lastContacts = RemoveDuplicates(_lastContacts);
-
             if(_targetContactCount == 0){
-                Logger.Warning("Target contact count not received yet through an invalid contact list.");
+                Logger.Debug("Partial contact list ignored, no contact is missing: " + Describe(contacts));
                 return;
             }
 
-            if(_lastContacts.Count > _targetContactCount){
-                Logger.Warning("LastContact list has more contacts than expected: " + string.Join(", ", _lastContacts.Select(c => c.ToString())));
-                _lastContacts = _lastContacts.Take((int) _targetContactCount).ToList();
-                _source.OnTouchpadContact(currentDevice, _lastContacts);
-                _lastContacts.Clear();
-
-            }
-            if(_lastContacts.Count == _targetContactCount){
-                Logger.Debug("LastContact list has correct length: " + string.Join(", ", _lastContacts.Select(c => c.ToString())));
-                _source.OnTouchpadContact(currentDevice, _lastContacts);
-                _lastContacts.Clear();
-            }
+            Logger.Debug("Receiving partial contact list: " + Describe(contacts));
+            _lastContacts.AddRange(contacts);
+            _lastContacts = RemoveDuplicates(_lastContacts);
+            if(_lastContacts.Count >= _targetContactCount) SubmitFrame(currentDevice);
             return;
         }
 
-        // Old partial contact list has not been submitted yet : duplicating
-        if(_lastContacts.Count != 0){
-            Logger.Warning("New incomplete contact list received while old lastContacts not empty: " + contacts.Count);
-
-            if(_lastContacts.Count < _targetContactCount){
-                var lastContact = _lastContacts.Last();
-                var maxId = _lastContacts.Max(c => c.ContactId);
-                for(int i = 1; i <= _targetContactCount - _lastContacts.Count; i++){
-                    _lastContacts.Add(new TouchpadContact(maxId + i, lastContact.X, lastContact.Y));
-                }
-                Logger.Debug("Duplicated last contact to fulfil list: " + string.Join(", ", _lastContacts.Select(c => c.ToString())));
-            }else if(_lastContacts.Count > _targetContactCount){
-                Logger.Warning("LastContact list has more contacts than expected: " + string.Join(", ", _lastContacts.Select(c => c.ToString())));
-                _lastContacts = _lastContacts.Take((int) _targetContactCount).ToList();
-            }
-
-            Logger.Debug("LastContact list has correct length: " + string.Join(", ", _lastContacts.Select(c => c.ToString())));
-
-            _source.OnTouchpadContact(currentDevice, _lastContacts);
-            _lastContacts.Clear();
+        // Start of a frame. If contacts are missing in the previous one, their positions are unknown: it is not used,
+        // as made up contacts would be counted as fingers and could move the cursor.
+        if(_targetContactCount != 0){
+            Logger.Warning($"Incomplete frame ignored, {_lastContacts.Count}/{_targetContactCount} contacts: " + Describe(_lastContacts));
         }
 
-        // Regular contact list with more contacts than expected (unlikely to happen)
-        if(count <= contacts.Count){
-            Logger.Warning("Received contact list with more contacts than expected: " + string.Join(", ", contacts.Select(c => c.ToString())));
-            contacts = contacts.Take((int) count).ToList();
-            Logger.Debug("Contact list has been clamped: " + string.Join(", ", contacts.Select(c => c.ToString())));
-            _source.OnTouchpadContact(currentDevice, contacts);
-            _lastContacts.Clear();
-            return;
-        }
-
-        // Here, 0 < contacts.Length < count and lastContacts is empty: incomplete contact list
         _targetContactCount = count;
         _lastContacts = contacts;
-        Logger.Debug("Receiving incomplete contact count, waiting for partial contacts: " + string.Join(", ", contacts.Select(c => c.ToString())));
+        if(contacts.Count >= count) SubmitFrame(currentDevice);
+        else Logger.Debug("Receiving incomplete contact list, waiting for partial contacts: " + Describe(contacts));
     }
+
+    private void SubmitFrame(IntPtr currentDevice){
+        var contacts = _lastContacts;
+        if(contacts.Count > _targetContactCount){
+            Logger.Warning($"More contacts than expected ({_targetContactCount}): " + Describe(contacts));
+            contacts = contacts.Take((int) _targetContactCount).ToList();
+        }
+
+        ClearFrame();
+        Logger.Debug("Contact list complete: " + Describe(contacts));
+        _source.OnTouchpadContact(currentDevice, contacts);
+    }
+
+    private void ClearFrame(){
+        _lastContacts = new();
+        _targetContactCount = 0;
+    }
+
+    private static string Describe(List<TouchpadContact> contacts) => string.Join(", ", contacts);
 
     private List<TouchpadContact> RemoveDuplicates(List<TouchpadContact> contacts){
         var uniqueContacts = new List<TouchpadContact>();
