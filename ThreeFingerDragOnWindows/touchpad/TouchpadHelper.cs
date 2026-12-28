@@ -427,9 +427,9 @@ internal static class TouchpadHelper {
     /// <summary>
     /// Reads a WM_INPUT message, in which Windows can group several reports of the touchpad.
     /// </summary>
-    /// <returns>The device, and the contacts and contact count of each report, oldest first</returns>
-    public static (IntPtr, List<(List<TouchpadContact> contacts, uint count)>) ParseInput(IntPtr lParam){
-        var reports = new List<(List<TouchpadContact>, uint)>();
+    /// <returns>The device, and the contacts, contact count and scan time of each report, oldest first</returns>
+    public static (IntPtr, List<(List<TouchpadContact> contacts, uint count, uint scanTime)>) ParseInput(IntPtr lParam){
+        var reports = new List<(List<TouchpadContact>, uint, uint)>();
 
         // Get RAWINPUT.
         uint rawInputSize = 0;
@@ -537,9 +537,9 @@ internal static class TouchpadHelper {
     }
 
     /// <summary>
-    /// Reads the contacts of a single report, and its contact count: 0 when it continues the previous report.
+    /// Reads the contacts of a single report, its contact count (0 when it continues the previous report), and its scan time.
     /// </summary>
-    private static (List<TouchpadContact>, uint) ParseReport(HIDP_VALUE_CAPS[] valueCaps, TouchpadDeviceInfo deviceInfo,
+    private static (List<TouchpadContact>, uint, uint) ParseReport(HIDP_VALUE_CAPS[] valueCaps, TouchpadDeviceInfo deviceInfo,
         IntPtr preparsedData, IntPtr report, uint reportLength){
         uint scanTime = 0;
         uint contactCount = 99;
@@ -624,7 +624,7 @@ internal static class TouchpadHelper {
         }
 
         Logger.Report($"Report: scanTime={scanTime}, contactCount={contactCount}, parsed={contacts.Count}");
-        return (contacts, contactCount);
+        return (contacts, contactCount, scanTime);
     }
 
     /// <summary>

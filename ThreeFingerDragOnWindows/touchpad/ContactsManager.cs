@@ -34,7 +34,7 @@ public class ContactsManager{
         switch(message){
             case TouchpadHelper.WM_INPUT:
                 var (currentDevice, reports) = TouchpadHelper.ParseInput(lParam);
-                foreach(var (contacts, count) in reports) ReceiveTouchpadContacts(currentDevice, contacts, count);
+                foreach(var (contacts, count, scanTime) in reports) ReceiveTouchpadContacts(currentDevice, contacts, count, scanTime);
                 break;
             case TouchpadHelper.WM_INPUT_DEVICE_CHANGE:
                 Logger.Info($"Device change detected, wParam: {wParam}, lParam: {lParam}");
@@ -58,7 +58,7 @@ public class ContactsManager{
     private uint _targetContactCount; // 0 when no frame is being received
     private IntPtr _lastDevice;
 
-    private void ReceiveTouchpadContacts(IntPtr currentDevice, List<TouchpadContact> contacts, uint count){
+    private void ReceiveTouchpadContacts(IntPtr currentDevice, List<TouchpadContact> contacts, uint count, uint scanTime){
         if(currentDevice != _lastDevice){
             ClearFrame();
             _lastDevice = currentDevice;
@@ -79,7 +79,7 @@ public class ContactsManager{
             Logger.Debug("Receiving partial contact list: " + Describe(contacts));
             _lastContacts.AddRange(contacts);
             _lastContacts = RemoveDuplicates(_lastContacts);
-            if(_lastContacts.Count >= _targetContactCount) SubmitFrame(currentDevice);
+            if(_lastContacts.Count >= _targetContactCount) SubmitFrame(currentDevice, scanTime);
             return;
         }
 
@@ -91,11 +91,11 @@ public class ContactsManager{
 
         _targetContactCount = count;
         _lastContacts = contacts;
-        if(contacts.Count >= count) SubmitFrame(currentDevice);
+        if(contacts.Count >= count) SubmitFrame(currentDevice, scanTime);
         else Logger.Debug("Receiving incomplete contact list, waiting for partial contacts: " + Describe(contacts));
     }
 
-    private void SubmitFrame(IntPtr currentDevice){
+    private void SubmitFrame(IntPtr currentDevice, uint scanTime){
         var contacts = _lastContacts;
         if(contacts.Count > _targetContactCount){
             Logger.Warning($"More contacts than expected ({_targetContactCount}): " + Describe(contacts));
@@ -104,7 +104,7 @@ public class ContactsManager{
 
         ClearFrame();
         Logger.Debug("Contact list complete: " + Describe(contacts));
-        _source.OnTouchpadContact(currentDevice, contacts);
+        _source.OnTouchpadContact(currentDevice, contacts, scanTime);
     }
 
     private void ClearFrame(){

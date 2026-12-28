@@ -71,9 +71,9 @@ public sealed partial class HandlerWindow : Window {
     // Called when a new set of contacts has been registered
 
     private TouchpadContact[] _oldContacts = Array.Empty<TouchpadContact>();
-    private long _lastContactCtms = Ctms();
+    private readonly ReportClock _reportClock = new();
 
-    public void OnTouchpadContact(IntPtr currentDevice, List<TouchpadContact> contacts){
+    public void OnTouchpadContact(IntPtr currentDevice, List<TouchpadContact> contacts, uint scanTime){
         _app.OnTouchpadContact(currentDevice, contacts.ToArray()); // Transfer to App for displaying contacts in SettingsWindow
 
         // Having only ignored contacts is the same as no contact: the touchpad sends nothing once the fingers are lifted.
@@ -82,11 +82,12 @@ public sealed partial class HandlerWindow : Window {
         var fingers = contacts.Where(c => !c.IsPalm && (_threeFingersDrag.IsDragging || c.IsPressed(minPressure))).ToArray();
         if(fingers.Length == 0) return;
 
+        var elapsed = _reportClock.Next(currentDevice, scanTime, Ctms());
+
         if(App.SettingsData.ActiveProfile.ThreeFingerDrag){
-            _threeFingersDrag.OnTouchpadContact(currentDevice, _oldContacts, fingers, Ctms() - _lastContactCtms);
+            _threeFingersDrag.OnTouchpadContact(currentDevice, _oldContacts, fingers, elapsed);
         }
 
-        _lastContactCtms = Ctms();
         _oldContacts = fingers;
     }
 
