@@ -62,6 +62,12 @@ public class MouseSpeedSettings : INotifyPropertyChanged
         get => _cursorSpeedProperty;
         set
         {
+            // The NumberBox gives NaN when it is emptied, which the slider and the settings file do not accept.
+            if (float.IsNaN(value))
+            {
+                OnPropertyChanged(nameof(CursorSpeedProperty)); // Shows the previous value again
+                return;
+            }
             if (_cursorSpeedProperty != value)
             {
                 _cursorSpeedProperty = value;
@@ -75,6 +81,11 @@ public class MouseSpeedSettings : INotifyPropertyChanged
         get => _cursorAccelerationProperty;
         set
         {
+            if (float.IsNaN(value))
+            {
+                OnPropertyChanged(nameof(CursorAccelerationProperty)); // Shows the previous value again
+                return;
+            }
             if (_cursorAccelerationProperty != value)
             {
                 _cursorAccelerationProperty = value; 
