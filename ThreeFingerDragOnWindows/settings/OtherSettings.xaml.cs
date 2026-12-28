@@ -26,7 +26,7 @@ public sealed partial class OtherSettings{
         _isInitializingLanguage = true;
         InitializeComponent();
 
-        var version = Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "2.0.7.0";
+        var version = Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "2.1.0.0";
         VersionText.Text = Localization.Format("Other_Version", version);
 
         InitializeLanguageSelector();

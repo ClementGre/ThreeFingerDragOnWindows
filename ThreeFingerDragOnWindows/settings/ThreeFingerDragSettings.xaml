@@ -25,7 +25,7 @@
 
             <wuc:SettingsCard
                 x:Uid="ThreeFingerDrag_Enable"
-                HeaderIcon="{wuc:BitmapIcon Source='ms-appx:///Assets/icon-threefinger.png', ShowAsMonochrome=True}">
+                HeaderIcon="{wuc:BitmapIcon Source='ms-appx:///Assets/icon-threefingers.png', ShowAsMonochrome=True}">
                 <ToggleSwitch x:Name="Enabled"
                               IsOn="{x:Bind EnabledProperty, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             </wuc:SettingsCard>

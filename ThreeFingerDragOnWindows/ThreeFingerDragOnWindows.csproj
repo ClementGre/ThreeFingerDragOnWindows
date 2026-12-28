@@ -17,7 +17,7 @@
     <PackageTags>touchpad;tool;automation;finger</PackageTags>
     <NeutralLanguage>en</NeutralLanguage>
     <DefaultLanguage>en-US</DefaultLanguage>
-    <AssemblyVersion>2.0.7.0</AssemblyVersion>
+    <AssemblyVersion>2.1.0.0</AssemblyVersion>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Title>ThreeFingerDragOnWindows</Title>
     <DisplayName>Three Finger Drag</DisplayName>
@@ -39,18 +39,6 @@
     <AppxPackageSigningEnabled>False</AppxPackageSigningEnabled>
     <AppxBundlePlatforms>x86|x64|arm64</AppxBundlePlatforms>
   </PropertyGroup>
-  <ItemGroup>
-    <Content Remove="Assets\logo-44.altform-lightunplated_targetsize-16.png" />
-    <Content Remove="Assets\logo-44.altform-lightunplated_targetsize-24.png" />
-    <Content Remove="Assets\logo-44.altform-lightunplated_targetsize-256.png" />
-    <Content Remove="Assets\logo-44.altform-lightunplated_targetsize-32.png" />
-    <Content Remove="Assets\logo-44.altform-lightunplated_targetsize-48.png" />
-    <Content Remove="Assets\logo-44.altform-unplated_targetsize-16.png" />
-    <Content Remove="Assets\logo-44.altform-unplated_targetsize-24.png" />
-    <Content Remove="Assets\logo-44.altform-unplated_targetsize-256.png" />
-    <Content Remove="Assets\logo-44.altform-unplated_targetsize-32.png" />
-    <Content Remove="Assets\logo-44.altform-unplated_targetsize-48.png" />
-  </ItemGroup>
   <ItemGroup>
     <None Remove="Assets\BadgeLogo.scale-100.png" />
     <None Remove="Assets\BadgeLogo.scale-125.png" />
