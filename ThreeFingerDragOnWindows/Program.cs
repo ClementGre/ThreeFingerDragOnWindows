@@ -11,7 +11,9 @@ using Utils = ThreeFingerDragOnWindows.utils.Utils;
 namespace ThreeFingerDragOnWindows;
 
 public class Program {
-    // Must not be async: [STAThread] is ignored on an async Main, and the clipboard requires an STA thread.
+    // Must not be async or return a Task: [STAThread] would be silently ignored, and the UI thread needs to be STA.
+    // Otherwise, the clipboard fails, and WinUI crashes (0xC000027B) when another program inspects the settings window
+    // through UI Automation. See https://github.com/microsoft/microsoft-ui-xaml/issues/11139
     [STAThread]
     static int Main(string[] args){
         WinRT.ComWrappersSupport.InitializeComWrappers();
