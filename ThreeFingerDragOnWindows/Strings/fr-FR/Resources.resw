@@ -185,6 +185,12 @@
   <data name="ThreeFingerDrag_CursorMove.Description" xml:space="preserve">
     <value>Par défaut, le mouvement à trois doigts sur le pavé tactile ne déplace pas le pointeur. ThreeFingerDragOnWindows gère le mouvement du curseur de façon autonome, ce qui peut entraîner de légères différences par rapport au contrôle à un doigt. Vous pouvez personnaliser ce comportement ici ou le désactiver si vous utilisez une autre méthode pour déplacer le curseur à trois doigts. Vous pouvez aussi le laisser désactivé si vous continuez toujours le glissement avec un seul doigt : Windows déplace alors lui-même le curseur, ce qui peut corriger des problèmes comme un curseur qui saute ou des mouvements irréguliers.</value>
   </data>
+  <data name="ThreeFingerDrag_MinPressure.Header" xml:space="preserve">
+    <value>Pression minimale</value>
+  </data>
+  <data name="ThreeFingerDrag_MinPressure.Description" xml:space="preserve">
+    <value>Les doigts qui appuient moins que cela ne peuvent ni démarrer un glissement ni déplacer le curseur. Ils n'arrêtent pas un glissement déjà commencé. Choisissez 1 si votre pavé tactile détecte des doigts qui ne le touchent pas. La page Pavé tactile affiche la pression de chaque doigt. 0 pour ne pas avoir de minimum.</value>
+  </data>
   <data name="ThreeFingerDrag_MouseSpeed.Header" xml:space="preserve">
     <value>Vitesse du curseur</value>
   </data>
@@ -428,7 +434,7 @@
     <value>Journaux</value>
   </data>
   <data name="Touchpad_ViewPrompt.Text" xml:space="preserve">
-    <value>Touchez le pavé tactile pour voir vos doigts.</value>
+    <value>Touchez le pavé tactile pour voir vos doigts. Les contacts que le pavé tactile signale comme des paumes sont affichés en rouge et ignorés par le glisser à trois doigts.</value>
   </data>
   <data name="Touchpad_DeviceFormat" xml:space="preserve">
     <value>Appareil : {0}</value>
@@ -438,6 +444,18 @@
   </data>
   <data name="Touchpad_SizeFormat" xml:space="preserve">
     <value>{0:0} × {1:0} mm</value>
+  </data>
+  <data name="Touchpad_ReportsFormat" xml:space="preserve">
+    <value>Signalé pour chaque contact : paume : {0}, taille : {1}, pression : {2}</value>
+  </data>
+  <data name="Touchpad_Yes" xml:space="preserve">
+    <value>oui</value>
+  </data>
+  <data name="Touchpad_No" xml:space="preserve">
+    <value>non</value>
+  </data>
+  <data name="Touchpad_Palm" xml:space="preserve">
+    <value>Paume</value>
   </data>
   <data name="Touchpad_EventInterval" xml:space="preserve">
     <value>Intervalle entre les entrées : {0} ms</value>

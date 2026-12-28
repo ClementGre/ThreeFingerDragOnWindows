@@ -52,12 +52,12 @@ internal static class TouchpadHelper {
             Marshal.FreeHGlobal(ptr);
         }
 
-        ReadAxes(touchpadDevice);
+        ReadCapabilities(touchpadDevice);
 
         return touchpadDevice;
     }
     
-    private static void ReadAxes(TouchpadDeviceInfo touchpadDevice)
+    private static void ReadCapabilities(TouchpadDeviceInfo touchpadDevice)
     {
         uint size = 0;
         if (GetRawInputDeviceInfo(touchpadDevice.hid, RIDI_PREPARSEDDATA, IntPtr.Zero, ref size) != 0 || size == 0)
@@ -80,6 +80,21 @@ internal static class TouchpadHelper {
                 if (cap.Usage == 0x30) touchpadDevice.X ??= ToAxis(cap);
                 else if (cap.Usage == 0x31) touchpadDevice.Y ??= ToAxis(cap);
             }
+
+            var contactUsages = valueCaps.Where(c => c.LinkCollection != 0 && c.UsagePage == 0x0D)
+                .Select(c => c.Usage).ToHashSet();
+            touchpadDevice.ReportsContactSize = contactUsages.Contains(0x48) || contactUsages.Contains(0x49);
+            touchpadDevice.ReportsPressure = contactUsages.Contains(0x30);
+            touchpadDevice.MaxPressure = valueCaps.Where(c => c.LinkCollection != 0 && c.UsagePage == 0x0D && c.Usage == 0x30)
+                .Select(c => c.LogicalMax).DefaultIfEmpty(0).Max();
+
+            var buttonLength = caps.NumberInputButtonCaps;
+            var buttonCaps = new HIDP_BUTTON_CAPS[buttonLength];
+            if (HidP_GetButtonCaps(HIDP_REPORT_TYPE.HidP_Input, buttonCaps, ref buttonLength, preparsedData) != HIDP_STATUS_SUCCESS)
+                return;
+            var contactFlags = buttonCaps.Where(c => c.LinkCollection != 0 && c.UsagePage == 0x0D).ToList();
+            touchpadDevice.ReportsPalms = contactFlags.Any(c => c.Contains(USAGE_CONFIDENCE));
+            touchpadDevice.ReportsTouching = contactFlags.Any(c => c.Contains(USAGE_TIP));
         }
         finally
         {
@@ -136,7 +151,7 @@ internal static class TouchpadHelper {
                 // Only set timestamp for NEW devices
                 deviceLastSeenTime[hwnd] = DateTime.Now;
                 deviceHasSentInput[hwnd] = false; // New devices haven't sent input yet
-                Logger.Log($"Added device: {hwnd}, deviceId: {newDeviceInfo.deviceId}, VID/PID: {newDeviceInfo.vendorId}/{newDeviceInfo.productId}, {newDeviceInfo.DescribeSize()}");
+                Logger.Log($"Added device: {hwnd}, deviceId: {newDeviceInfo.deviceId}, VID/PID: {newDeviceInfo.vendorId}/{newDeviceInfo.productId}, {newDeviceInfo.DescribeSize()}, {newDeviceInfo.DescribeContactData()}");
             }
             // Note: We don't update timestamp for existing devices during enumeration
             // Timestamps should only be updated when devices actually send input
@@ -500,7 +515,10 @@ internal static class TouchpadHelper {
 
             // Iterating though each value (scanTime, contactCount, contactId, x, y)
             // Sometimes, iterates also through contacts by looping these values for each contact
-            foreach(var valueCap in valueCaps.OrderBy(x => x.LinkCollection)){
+            // A contact is only created once its whole collection is read, as the order of the values is not specified.
+            var deviceInfo = GetDeivceInfo(currentDevice);
+            foreach(var collection in valueCaps.GroupBy(x => x.LinkCollection).OrderBy(x => x.Key)){
+                foreach(var valueCap in collection)
                 // In case this valueCap contains multiple contacts at a time (rawInput.Hid.dwCount), iterates over each contact
                 for(int contactIndex = 0; contactIndex < rawInput.Hid.dwCount; contactIndex++){
                     IntPtr rawHidRawDataPointerAdjusted = IntPtr.Add(rawHidRawDataPointer,
@@ -550,9 +568,33 @@ internal static class TouchpadHelper {
                                 case (0x01, 0x31): // Y
                                     creators[contactIndex].Y = (int) value;
                                     break;
+
+                                case (0x0D, 0x48): // Width
+                                    creators[contactIndex].Width = (int) value;
+                                    break;
+
+                                case (0x0D, 0x49): // Height
+                                    creators[contactIndex].Height = (int) value;
+                                    break;
+
+                                case (0x0D, 0x30): // Tip pressure
+                                    creators[contactIndex].Pressure = (int) value;
+                                    break;
                             }
 
                             break;
+                    }
+                }
+
+                if(deviceInfo != null && collection.Key != 0){
+                    for(int contactIndex = 0; contactIndex < creators.Count; contactIndex++){
+                        var flags = GetContactFlags(collection.Key, preparsedDataPointer,
+                            IntPtr.Add(rawHidRawDataPointer, (int) (rawInput.Hid.dwSizeHid * contactIndex)),
+                            (uint) rawHidRawData.Length);
+                        if(flags == null) continue;
+                        // A missing flag only has a meaning if the touchpad declares it.
+                        creators[contactIndex].IsPalm = deviceInfo.ReportsPalms && !flags.Contains(USAGE_CONFIDENCE);
+                        creators[contactIndex].IsTouching = !deviceInfo.ReportsTouching || flags.Contains(USAGE_TIP);
                     }
                 }
 
@@ -586,7 +628,22 @@ internal static class TouchpadHelper {
         }
     }
 
+    /// <summary>
+    /// The digitizer flags that are set for a contact, or null if they can't be read.
+    /// </summary>
+    private static ushort[] GetContactFlags(ushort linkCollection, IntPtr preparsedData, IntPtr report, uint reportLength){
+        var usages = new ushort[16];
+        var count = (uint) usages.Length;
+        return HidP_GetUsages(HIDP_REPORT_TYPE.HidP_Input, 0x0D, linkCollection, usages, ref count,
+            preparsedData, report, reportLength) == HIDP_STATUS_SUCCESS
+            ? usages.Take((int) count).ToArray()
+            : null;
+    }
+
     #region Win32
+
+    private const ushort USAGE_TIP = 0x42; // The contact is on the surface
+    private const ushort USAGE_CONFIDENCE = 0x47; // The contact is a finger, not a palm
 
     [DllImport("User32", SetLastError = true)]
     private static extern uint GetRawInputDeviceList(
@@ -705,10 +762,10 @@ internal static class TouchpadHelper {
         HIDP_REPORT_TYPE reportType,
         ushort usagePage,
         ushort linkCollection,
-        [Out] uint[] usageList,
+        [Out] ushort[] usageList,
         ref uint usageLength,
         IntPtr preparsedData,
-        byte[] report,
+        IntPtr report,
         uint reportLength
     );
 
@@ -736,6 +793,19 @@ internal static class TouchpadHelper {
         public readonly ushort NumberFeatureButtonCaps;
         public readonly ushort NumberFeatureValueCaps;
         public readonly ushort NumberFeatureDataIndices;
+    }
+
+    // Same size as the native structure, only the needed fields are declared.
+    [StructLayout(LayoutKind.Explicit, Size = 72)]
+    private struct HIDP_BUTTON_CAPS {
+        [FieldOffset(0)] public readonly ushort UsagePage;
+        [FieldOffset(6)] public readonly ushort LinkCollection;
+        [FieldOffset(12)] private readonly byte _isRange;
+        [FieldOffset(56)] private readonly ushort _usageMin; // The usage itself when this is not a range
+        [FieldOffset(58)] private readonly ushort _usageMax;
+
+        public bool Contains(ushort usage) =>
+            _isRange != 0 ? usage >= _usageMin && usage <= _usageMax : usage == _usageMin;
     }
 
     [DllImport("Hid.dll", CharSet = CharSet.Auto)]
@@ -819,62 +889,4 @@ internal static class TouchpadHelper {
         uint ReportLength);
 
     #endregion
-}
-
-[StructLayout(LayoutKind.Sequential)]
-public struct HIDP_BUTTON_CAPS
-{
-    public ushort UsagePage;
-    public byte ReportID;
-    public bool IsAlias;
-
-    public ushort BitField;
-    public ushort LinkCollection;
-    public ushort LinkUsage;
-    public ushort LinkUsagePage;
-
-    public bool IsRange;
-    public bool IsStringRange;
-    public bool IsDesignatorRange;
-    public bool IsAbsolute;
-
-    [StructLayout(LayoutKind.Explicit)]
-    public struct RangeOrNotRange
-    {
-        [FieldOffset(0)]
-        public ushort UsageMin;
-        [FieldOffset(2)]
-        public ushort UsageMax;
-        [FieldOffset(4)]
-        public ushort StringMin;
-        [FieldOffset(6)]
-        public ushort StringMax;
-        [FieldOffset(8)]
-        public ushort DesignatorMin;
-        [FieldOffset(10)]
-        public ushort DesignatorMax;
-        [FieldOffset(12)]
-        public ushort DataIndexMin;
-        [FieldOffset(14)]
-        public ushort DataIndexMax;
-
-        [FieldOffset(0)]
-        public ushort Usage;
-        [FieldOffset(2)]
-        public ushort Reserved1;
-        [FieldOffset(4)]
-        public ushort StringIndex;
-        [FieldOffset(6)]
-        public ushort Reserved2;
-        [FieldOffset(8)]
-        public ushort DesignatorIndex;
-        [FieldOffset(10)]
-        public ushort Reserved3;
-        [FieldOffset(12)]
-        public ushort DataIndex;
-        [FieldOffset(14)]
-        public ushort Reserved4;
-    }
-
-    public RangeOrNotRange Range;
 }

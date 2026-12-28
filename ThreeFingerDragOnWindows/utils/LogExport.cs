@@ -33,7 +33,7 @@ public static class LogExport{
         var devices = TouchpadHelper.GetAllDeivceInfos();
         if(devices.Count == 0) header.AppendLine("  none detected");
         foreach(var device in devices){
-            header.AppendLine($"  {device}  {device.DescribeSize()}");
+            header.AppendLine($"  {device}  {device.DescribeSize()}, {device.DescribeContactData()}");
         }
 
         var profile = settings.ActiveProfile;
@@ -47,7 +47,7 @@ public static class LogExport{
         foreach(var device in devices){
             var cursor = profile.GetCursorConfig(device);
             header.AppendLine($"  Cursor for {device.deviceId}: move {cursor.ThreeFingerDragCursorMove}, " +
-                              $"speed {cursor.ThreeFingerDragCursorSpeed}, acceleration {cursor.ThreeFingerDragCursorAcceleration}");
+                              $"speed {cursor.ThreeFingerDragCursorSpeed}, acceleration {cursor.ThreeFingerDragCursorAcceleration}, minimum pressure {cursor.MinPressure}");
         }
 
         return header.ToString().TrimEnd();

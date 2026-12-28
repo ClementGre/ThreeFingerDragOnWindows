@@ -43,6 +43,12 @@ public class ThreeFingerDragProfile{
         public float ThreeFingerDragCursorAcceleration { get; set; } = 10;
 
         /// <summary>
+        /// Pressure a finger needs to start a drag and to move the cursor. 0 for no minimum.
+        /// Per touchpad, as the pressure has no standard unit.
+        /// </summary>
+        public int MinPressure { get; set; }
+
+        /// <summary>
         /// Whether the speed is independent of the touchpad resolution. False for the settings saved
         /// before it was, which are converted when their touchpad is detected.
         /// </summary>

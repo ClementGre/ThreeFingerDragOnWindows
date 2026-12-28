@@ -6,6 +6,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Shapes;
 using ThreeFingerDragEngine.utils;
 using ThreeFingerDragOnWindows.touchpad;
+using ThreeFingerDragOnWindows.utils;
 
 namespace ThreeFingerDragOnWindows.settings;
 
@@ -15,11 +16,13 @@ public sealed partial class TouchpadView {
     private const double FingerSize = 36;
     private const double LabelWidth = 100;
     private const double LabelHeight = 18;
+    private const double PressureHeight = 16;
 
     // The touchpad sends contacts about every 10ms while touched, and nothing once the fingers are lifted.
     private readonly DispatcherTimer _releaseTimer = new(){ Interval = TimeSpan.FromMilliseconds(150) };
 
-    private readonly List<(Ellipse Circle, TextBlock Label)> _fingers = new();
+    private readonly List<(Ellipse Circle, TextBlock Label, TextBlock Pressure)> _fingers = new();
+    private int _minPressure;
     private TouchpadContact[] _contacts = Array.Empty<TouchpadContact>();
     private TouchpadDeviceInfo _device;
 
@@ -43,8 +46,10 @@ public sealed partial class TouchpadView {
         Resize();
     }
 
-    public void ShowContacts(TouchpadContact[] contacts){
+    /// <summary>Contacts under the minimum pressure are greyed out.</summary>
+    public void ShowContacts(TouchpadContact[] contacts, int minPressure){
         _contacts = contacts;
+        _minPressure = minPressure;
         foreach(var contact in contacts){
             if(_device?.X == null && contact.X > _seenMaxX){
                 _seenMaxX = contact.X;
@@ -89,10 +94,11 @@ public sealed partial class TouchpadView {
 
         var (x, y) = (AxisX, AxisY);
         for(var i = 0; i < _fingers.Count; i++){
-            var (circle, label) = _fingers[i];
+            var (circle, label, pressure) = _fingers[i];
             var visibility = i < _contacts.Length ? Visibility.Visible : Visibility.Collapsed;
             circle.Visibility = visibility;
             label.Visibility = visibility;
+            pressure.Visibility = visibility;
             if(i >= _contacts.Length) continue;
 
             var contact = _contacts[i];
@@ -102,7 +108,17 @@ public sealed partial class TouchpadView {
             Canvas.SetLeft(circle, left - FingerSize / 2);
             Canvas.SetTop(circle, top - FingerSize / 2);
 
-            label.Text = $"{contact.X}, {contact.Y}";
+            // Empty when the touchpad does not report the pressure.
+            pressure.Text = contact.Pressure?.ToString() ?? "";
+            Canvas.SetLeft(pressure, left - FingerSize / 2);
+            Canvas.SetTop(pressure, top - PressureHeight / 2);
+
+            var isTooLight = !contact.IsPalm && !contact.IsPressed(_minPressure);
+            circle.Fill = GetBrush(contact.IsPalm ? "SystemFillColorCriticalBrush"
+                : isTooLight ? "ControlStrongFillColorDisabledBrush"
+                : "AccentFillColorDefaultBrush");
+            pressure.Foreground = GetBrush(isTooLight ? "TextFillColorPrimaryBrush" : "TextOnAccentFillColorPrimaryBrush");
+            label.Text = contact.IsPalm ? Localization.Get("Touchpad_Palm") : $"{contact.X}, {contact.Y}";
             // Above the finger, or below it near the top edge. Kept inside the surface.
             var labelTop = top - FingerSize / 2 - LabelHeight;
             if(labelTop < 0) labelTop = top + FingerSize / 2;
@@ -111,11 +127,12 @@ public sealed partial class TouchpadView {
         }
     }
 
+    private static Brush GetBrush(string key) => (Brush) Application.Current.Resources[key];
+
     private void AddFinger(){
         var circle = new Ellipse{
             Width = FingerSize,
             Height = FingerSize,
-            Fill = (Brush) Application.Current.Resources["AccentFillColorDefaultBrush"],
             Opacity = 0.8
         };
         var label = new TextBlock{
@@ -123,8 +140,15 @@ public sealed partial class TouchpadView {
             FontSize = 12,
             TextAlignment = TextAlignment.Center
         };
+        var pressure = new TextBlock{
+            Width = FingerSize,
+            Height = PressureHeight,
+            FontSize = 11,
+            TextAlignment = TextAlignment.Center
+        };
         Fingers.Children.Add(circle);
         Fingers.Children.Add(label);
-        _fingers.Add((circle, label));
+        Fingers.Children.Add(pressure);
+        _fingers.Add((circle, label, pressure));
     }
 }

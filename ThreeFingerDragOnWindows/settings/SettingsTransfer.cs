@@ -78,6 +78,7 @@ public static class SettingsTransfer{
         foreach(var config in profile.ThreeFingerDeviceDragCursorConfigs.Values){
             config.ThreeFingerDragCursorSpeed = Math.Clamp(config.ThreeFingerDragCursorSpeed, 0, 100000);
             config.ThreeFingerDragCursorAcceleration = Math.Clamp(config.ThreeFingerDragCursorAcceleration, 0, 1000);
+            config.MinPressure = Math.Max(0, config.MinPressure);
         }
     }
 }

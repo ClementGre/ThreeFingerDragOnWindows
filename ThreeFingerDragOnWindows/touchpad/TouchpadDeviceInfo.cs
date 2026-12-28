@@ -20,6 +20,18 @@ public class TouchpadDeviceInfo
 
     public TouchpadAxis Y { get; set; }
 
+    // What the touchpad declares it can report about each contact, besides its position.
+    public bool ReportsPalms { get; set; }
+
+    public bool ReportsTouching { get; set; }
+
+    public bool ReportsContactSize { get; set; }
+
+    public bool ReportsPressure { get; set; }
+
+    // Pressure has no standard unit: its range depends on the touchpad.
+    public int MaxPressure { get; set; }
+
     // Resolution for which the cursor speed setting is used as is.
     private const double ReferenceUnitsPerMm = 36;
 
@@ -42,6 +54,10 @@ public class TouchpadDeviceInfo
         return string.Create(CultureInfo.InvariantCulture,
             $"size: {size}, X: {X.Min} to {X.Max}, Y: {Y.Min} to {Y.Max}, speed factor: {SpeedFactor:0.00}");
     }
+
+    /// <summary>What is reported about each contact, for the logs.</summary>
+    public string DescribeContactData() =>
+        $"palms: {ReportsPalms}, contact size: {ReportsContactSize}, pressure: {(ReportsPressure ? $"up to {MaxPressure}" : "False")}";
 
     public override string ToString()
     {

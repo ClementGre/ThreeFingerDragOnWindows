@@ -185,6 +185,12 @@
   <data name="ThreeFingerDrag_CursorMove.Description" xml:space="preserve">
     <value>By default, three-finger movement on the touchpad doesn't affect the mouse pointer. ThreeFingerDragOnWindows autonomously handles cursor movement. This might result in some variations compared to single-finger control. You can customize this behavior here or disable it if you found another way to move the cursor with three fingers. You can also keep it off if you always continue the drag with one finger: Windows then moves the cursor itself, which may fix issues such as a jumping cursor or irregular movement.</value>
   </data>
+  <data name="ThreeFingerDrag_MinPressure.Header" xml:space="preserve">
+    <value>Minimum pressure</value>
+  </data>
+  <data name="ThreeFingerDrag_MinPressure.Description" xml:space="preserve">
+    <value>Fingers pressing less than this can't start a drag nor move the cursor. They don't stop a drag that has already started. Set it to 1 if your touchpad detects fingers that do not touch it. The Touchpad page shows the pressure of each finger. 0 for no minimum.</value>
+  </data>
   <data name="ThreeFingerDrag_MouseSpeed.Header" xml:space="preserve">
     <value>Mouse Speed</value>
   </data>
@@ -428,7 +434,7 @@
     <value>Logs</value>
   </data>
   <data name="Touchpad_ViewPrompt.Text" xml:space="preserve">
-    <value>Touch the touchpad to see your fingers.</value>
+    <value>Touch the touchpad to see your fingers. Contacts that the touchpad reports as palms are shown in red, and ignored by the three finger drag.</value>
   </data>
   <data name="Touchpad_DeviceFormat" xml:space="preserve">
     <value>Device: {0}</value>
@@ -438,6 +444,18 @@
   </data>
   <data name="Touchpad_SizeFormat" xml:space="preserve">
     <value>{0:0} × {1:0} mm</value>
+  </data>
+  <data name="Touchpad_ReportsFormat" xml:space="preserve">
+    <value>Reported for each contact: palm: {0}, size: {1}, pressure: {2}</value>
+  </data>
+  <data name="Touchpad_Yes" xml:space="preserve">
+    <value>yes</value>
+  </data>
+  <data name="Touchpad_No" xml:space="preserve">
+    <value>no</value>
+  </data>
+  <data name="Touchpad_Palm" xml:space="preserve">
+    <value>Palm</value>
   </data>
   <data name="Touchpad_EventInterval" xml:space="preserve">
     <value>Input interval: {0} ms</value>

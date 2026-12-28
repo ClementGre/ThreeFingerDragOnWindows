@@ -185,6 +185,12 @@
   <data name="ThreeFingerDrag_CursorMove.Description" xml:space="preserve">
     <value>既定では、タッチパッド上の 3 本指の動きはマウス ポインターに影響しません。ThreeFingerDragOnWindows が独自にカーソル移動を処理するため、1 本指操作と感触が異なる場合があります。ここで動作をカスタマイズしたり、別の方法で 3 本指移動を行う場合は無効にできます。また、常に 1 本の指でドラッグを続ける場合は、無効のままでもかまいません。その場合は Windows 自体がカーソルを動かすため、カーソルの飛びや不規則な動きなどの問題が解消されることがあります。</value>
   </data>
+  <data name="ThreeFingerDrag_MinPressure.Header" xml:space="preserve">
+    <value>最小圧力</value>
+  </data>
+  <data name="ThreeFingerDrag_MinPressure.Description" xml:space="preserve">
+    <value>この圧力を下回る指では、ドラッグの開始やカーソルの移動ができません。すでに開始したドラッグは停止しません。触れていない指をタッチパッドが検出する場合は 1 に設定してください。各指の圧力はタッチパッドのページに表示されます。0 では最小値なしになります。</value>
+  </data>
   <data name="ThreeFingerDrag_MouseSpeed.Header" xml:space="preserve">
     <value>カーソル速度</value>
   </data>
@@ -428,7 +434,7 @@
     <value>ログ</value>
   </data>
   <data name="Touchpad_ViewPrompt.Text" xml:space="preserve">
-    <value>タッチパッドに触れると指の位置が表示されます。</value>
+    <value>タッチパッドに触れると指の位置が表示されます。タッチパッドが手のひらと判定した接触は赤で表示され、3 本指ドラッグでは無視されます。</value>
   </data>
   <data name="Touchpad_DeviceFormat" xml:space="preserve">
     <value>デバイス: {0}</value>
@@ -438,6 +444,18 @@
   </data>
   <data name="Touchpad_SizeFormat" xml:space="preserve">
     <value>{0:0} × {1:0} mm</value>
+  </data>
+  <data name="Touchpad_ReportsFormat" xml:space="preserve">
+    <value>接触ごとの報告内容: 手のひら: {0}、サイズ: {1}、圧力: {2}</value>
+  </data>
+  <data name="Touchpad_Yes" xml:space="preserve">
+    <value>あり</value>
+  </data>
+  <data name="Touchpad_No" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="Touchpad_Palm" xml:space="preserve">
+    <value>手のひら</value>
   </data>
   <data name="Touchpad_EventInterval" xml:space="preserve">
     <value>入力間隔: {0} ms</value>

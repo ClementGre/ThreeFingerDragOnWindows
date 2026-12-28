@@ -12,6 +12,7 @@ public class MouseSpeedSettings : INotifyPropertyChanged
     private bool _cursorMoveProperty;
     private float _cursorSpeedProperty;
     private float _cursorAccelerationProperty;
+    private int _minPressure;
     private readonly ThreeFingerDragProfile _profile;
     public TouchpadDeviceInfo TouchpadDevice { get; set; }
     public string Header { get; }
@@ -26,6 +27,7 @@ public class MouseSpeedSettings : INotifyPropertyChanged
         _cursorMoveProperty = config.ThreeFingerDragCursorMove;
         _cursorSpeedProperty = config.ThreeFingerDragCursorSpeed;
         _cursorAccelerationProperty = config.ThreeFingerDragCursorAcceleration;
+        _minPressure = config.MinPressure;
     }
 
     private void UpdateDragConfig()
@@ -35,6 +37,7 @@ public class MouseSpeedSettings : INotifyPropertyChanged
             ThreeFingerDragCursorMove = _cursorMoveProperty,
             ThreeFingerDragCursorSpeed = _cursorSpeedProperty,
             ThreeFingerDragCursorAcceleration = _cursorAccelerationProperty,
+            MinPressure = _minPressure,
             IsSpeedNormalized = true
         };
     }
@@ -78,6 +81,21 @@ public class MouseSpeedSettings : INotifyPropertyChanged
                 OnPropertyChanged(nameof(CursorAccelerationProperty));
             }
             
+        }
+    }
+
+    // A double as this is the type of the NumberBox, which gives NaN when it is emptied.
+    public double MinPressureProperty
+    {
+        get => _minPressure;
+        set
+        {
+            var minPressure = double.IsNaN(value) ? 0 : (int) value;
+            if (_minPressure != minPressure || double.IsNaN(value))
+            {
+                _minPressure = minPressure;
+                OnPropertyChanged(nameof(MinPressureProperty));
+            }
         }
     }
 

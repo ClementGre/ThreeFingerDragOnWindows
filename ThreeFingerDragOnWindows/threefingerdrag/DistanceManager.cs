@@ -10,6 +10,14 @@ namespace ThreeFingerDragOnWindows.threefingerdrag;
 
 public class DistanceManager {
 
+    // The touchpad sends contacts about every 10ms. After a longer gap, the fingers may have been lifted and put back
+    // elsewhere: the distance since the last contacts is not a movement.
+    private const int MAX_GAP_MS = 25;
+
+    // Part of the touchpad width a finger can't cross between two reports: this would be about 2 m/s.
+    // Happens when a contact takes the id of another one, or is reported at a wrong position.
+    private const int MAX_STEP_WIDTH_DIVISOR = 8;
+
     // List of contacts that exists but that can't be used for the distance calculation yet.
     // There is a delay of RELEASE_FINGERS_THRESHOLD_MS before they can affect the distance.
     private Dictionary<int, long> _quarantineContacts = new();
@@ -22,9 +30,10 @@ public class DistanceManager {
     /// </summary>
     /// <param name="oldContacts">First contacts list</param>
     /// <param name="newContacts">Second contacts list</param>
+    /// <param name="elapsed">Time in ms between the two lists</param>
     /// <param name="hasFingersReleased">Whether if fingers has been released and replaced on the touchpad</param>
     /// <returns>(ID of the TouchpadContact, Point distance (in x and y), 2D distance)</returns>
-    public (int, Point, float) GetLongestDist2D(TouchpadContact[] oldContacts, TouchpadContact[] newContacts, bool hasFingersReleased){
+    public (int, Point, float) GetLongestDist2D(IntPtr currentDevice, TouchpadContact[] oldContacts, TouchpadContact[] newContacts, int elapsed, bool hasFingersReleased){
         if(hasFingersReleased){
             _quarantineContacts.Clear();
             _trustedContacts.Clear();
@@ -34,6 +43,11 @@ public class DistanceManager {
         float longestDist2D = 0;
         int longestDistId = 0;
         Point longestDistPoint = Point.Empty;
+
+        // Fingers that are too light don't move the cursor. They go through the quarantine again once pressed,
+        // as the position of a finger is not stable while it is being put down.
+        int minPressure = GetCursorConfig(currentDevice).MinPressure;
+        newContacts = newContacts.Where(c => c.IsPressed(minPressure)).ToArray();
 
         // Quarantine system
 
@@ -58,8 +72,12 @@ public class DistanceManager {
             }
         }
 
+        if(elapsed > MAX_GAP_MS) return (0, Point.Empty, 0);
+
         // Checking the longest distance
 
+        var axisX = TouchpadHelper.GetDeivceInfo(currentDevice)?.X;
+        float maxStep = axisX == null ? float.MaxValue : (float) (axisX.Max - axisX.Min) / MAX_STEP_WIDTH_DIVISOR;
         foreach(var newContact in newContacts){
             // If the contact is not trusted, skip it
             if(!_trustedContacts.Contains(newContact.ContactId)) continue;
@@ -68,6 +86,10 @@ public class DistanceManager {
                 if(newContact.ContactId != oldContact.ContactId) continue;
 
                 float dist2D = newContact.GetDist2D(oldContact);
+                if(dist2D > maxStep){
+                    Logger.Debug($"Impossible move ignored: {oldContact} -> {newContact}");
+                    break;
+                }
                 if(dist2D > longestDist2D){
                     longestDist2D = dist2D;
                     longestDistId = newContact.ContactId;

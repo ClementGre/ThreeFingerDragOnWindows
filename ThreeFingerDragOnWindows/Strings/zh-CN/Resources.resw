@@ -185,6 +185,12 @@
   <data name="ThreeFingerDrag_CursorMove.Description" xml:space="preserve">
     <value>默认情况下，在触摸板上三指移动不会控制鼠标指针。ThreeFingerDragOnWindows 会独立处理光标移动，手感可能与单指控制略有差异。你可以在此处自定义行为，或者如果你通过其他方式实现了三指移动光标，可将其关闭。如果你总是用单指继续拖移，也可以将其保持关闭：此时由 Windows 自行移动光标，可能会解决光标跳动或移动不规则等问题。</value>
   </data>
+  <data name="ThreeFingerDrag_MinPressure.Header" xml:space="preserve">
+    <value>最小压力</value>
+  </data>
+  <data name="ThreeFingerDrag_MinPressure.Description" xml:space="preserve">
+    <value>压力低于此值的手指无法开始拖移，也不会移动光标，但不会中断已开始的拖移。如果触控板会检测到未接触的手指，请设为 1。触控板页面会显示每根手指的压力。设为 0 表示无最小值。</value>
+  </data>
   <data name="ThreeFingerDrag_MouseSpeed.Header" xml:space="preserve">
     <value>光标速度</value>
   </data>
@@ -428,7 +434,7 @@
     <value>日志</value>
   </data>
   <data name="Touchpad_ViewPrompt.Text" xml:space="preserve">
-    <value>触摸触控板即可查看手指位置。</value>
+    <value>触摸触控板即可查看手指位置。触控板报告为手掌的触点显示为红色，并会被三指拖移忽略。</value>
   </data>
   <data name="Touchpad_DeviceFormat" xml:space="preserve">
     <value>设备：{0}</value>
@@ -438,6 +444,18 @@
   </data>
   <data name="Touchpad_SizeFormat" xml:space="preserve">
     <value>{0:0} × {1:0} 毫米</value>
+  </data>
+  <data name="Touchpad_ReportsFormat" xml:space="preserve">
+    <value>每个触点报告的信息：手掌：{0}，大小：{1}，压力：{2}</value>
+  </data>
+  <data name="Touchpad_Yes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="Touchpad_No" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="Touchpad_Palm" xml:space="preserve">
+    <value>手掌</value>
   </data>
   <data name="Touchpad_EventInterval" xml:space="preserve">
     <value>输入间隔：{0} 毫秒</value>

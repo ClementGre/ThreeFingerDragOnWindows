@@ -74,13 +74,20 @@ public sealed partial class HandlerWindow : Window {
     private long _lastContactCtms = Ctms();
 
     public void OnTouchpadContact(IntPtr currentDevice, List<TouchpadContact> contacts){
+        _app.OnTouchpadContact(currentDevice, contacts.ToArray()); // Transfer to App for displaying contacts in SettingsWindow
+
+        // Having only ignored contacts is the same as no contact: the touchpad sends nothing once the fingers are lifted.
+        // Once dragging, a finger that gets too light only stops moving the cursor: see ThreeFingerDrag.
+        var minPressure = DistanceManager.GetCursorConfig(currentDevice).MinPressure;
+        var fingers = contacts.Where(c => !c.IsPalm && (_threeFingersDrag.IsDragging || c.IsPressed(minPressure))).ToArray();
+        if(fingers.Length == 0) return;
+
         if(App.SettingsData.ActiveProfile.ThreeFingerDrag){
-            _threeFingersDrag.OnTouchpadContact(currentDevice, _oldContacts, contacts.ToArray(), Ctms() - _lastContactCtms);
+            _threeFingersDrag.OnTouchpadContact(currentDevice, _oldContacts, fingers, Ctms() - _lastContactCtms);
         }
 
-        _app.OnTouchpadContact(currentDevice, contacts.ToArray()); // Transfer to App for displaying contacts in SettingsWindow
         _lastContactCtms = Ctms();
-        _oldContacts = contacts.ToArray();
+        _oldContacts = fingers;
     }
 
     private static long Ctms(){

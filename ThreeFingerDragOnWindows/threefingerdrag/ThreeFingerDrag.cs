@@ -16,6 +16,7 @@ public class ThreeFingerDrag{
     private readonly RecentMovement _recentMovement = new();
     private readonly Timer _dragEndTimer = new();
     private bool _isDragging;
+    public bool IsDragging => _isDragging;
     private bool _isOneFingerDrag; // Whether the drag is continued with the last finger left on the touchpad
 
     public ThreeFingerDrag(){
@@ -32,18 +33,22 @@ public class ThreeFingerDrag{
         Logger.Debug($"Contacts: {string.Join(", ", oldContacts)} -> {string.Join(", ", contacts)} after {elapsed} ms");
 
         (_, Point longestDistDelta, float longestDist2D) =
-            _distanceManager.GetLongestDist2D(oldContacts, contacts, hasFingersReleased);
+            _distanceManager.GetLongestDist2D(currentDevice, oldContacts, contacts, (int) elapsed, hasFingersReleased);
         int maxMoveDistance = App.SettingsData.ActiveProfile.ThreeFingerDragMaxFingerMoveDistance;
         bool isMoveTooLarge = maxMoveDistance != 0 && longestDist2D > maxMoveDistance;
 
         if(hasFingersReleased) _recentMovement.Clear();
         else _recentMovement.Add(isMoveTooLarge ? Point.Empty : longestDistDelta, (int)elapsed);
 
+        // Fingers that are all too light are the same as lifted fingers: the drag ends after the release delay.
+        int minPressure = DistanceManager.GetCursorConfig(currentDevice).MinPressure;
+        bool isAnyFingerPressed = contacts.Any(c => c.IsPressed(minPressure));
+
         bool wasOneFingerDrag = _isOneFingerDrag;
         _isOneFingerDrag = IsDragContinuedWithOneFinger(currentDevice, oldContacts, contacts, hasFingersReleased);
         if(_isOneFingerDrag){
             // Windows moves the cursor by itself when there is only one finger.
-            RestartDragEndTimer();
+            if(isAnyFingerPressed) RestartDragEndTimer();
             return;
         }
 
@@ -96,7 +101,7 @@ public class ThreeFingerDrag{
                 }
             }
 
-            RestartDragEndTimer();
+            if(isAnyFingerPressed) RestartDragEndTimer();
         }
     }
 

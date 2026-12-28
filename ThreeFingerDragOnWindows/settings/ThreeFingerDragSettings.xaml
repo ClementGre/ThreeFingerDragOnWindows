@@ -103,6 +103,7 @@
             <ItemsControl ItemsSource="{x:Bind MouseSpeedSettingItems}" Style="{x:Null}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="local:MouseSpeedSettings">
+                        <StackPanel Spacing="5">
                         <wuc:SettingsExpander
                             x:Uid="ThreeFingerDrag_CursorMove"
                             IsEnabled="{Binding ElementName=Enabled, Path=IsOn}"
@@ -155,7 +156,19 @@
                             </wuc:SettingsExpander.Items>
 
                         </wuc:SettingsExpander>
-                        
+
+                        <wuc:SettingsCard x:Uid="ThreeFingerDrag_MinPressure"
+                                          Visibility="{x:Bind TouchpadDevice.ReportsPressure}"
+                                          IsEnabled="{Binding ElementName=Enabled, Path=IsOn}">
+                            <NumberBox MinWidth="80"
+                                       Minimum="0"
+                                       Maximum="{x:Bind TouchpadDevice.MaxPressure}"
+                                       Value="{x:Bind MinPressureProperty, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                       SmallChange="1"
+                                       LargeChange="10"
+                                       SpinButtonPlacementMode="Compact" />
+                        </wuc:SettingsCard>
+                        </StackPanel>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
