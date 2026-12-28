@@ -43,6 +43,17 @@ public class TouchpadDeviceInfo
         ? (float) (ReferenceUnitsPerMm * X.LengthMm / (X.Max - X.Min))
         : 1;
 
+    // Width assumed for the touchpads that do not report their physical size.
+    private const double DefaultWidthMm = 105;
+
+    /// <summary>
+    /// Converts millimeters to the units of the contact coordinates, to use the same distances on every touchpad.
+    /// Estimated when the touchpad does not report its physical size, null when its coordinate range is unknown.
+    /// </summary>
+    public float? UnitsPerMm => X == null
+        ? null
+        : (float) ((X.Max - X.Min) / (X.LengthMm > 0 ? X.LengthMm : DefaultWidthMm));
+
     /// <summary>The physical size and the coordinate ranges, for the logs.</summary>
     public string DescribeSize()
     {

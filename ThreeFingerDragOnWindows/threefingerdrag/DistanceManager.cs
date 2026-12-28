@@ -14,9 +14,9 @@ public class DistanceManager {
     // elsewhere: the distance since the last contacts is not a movement.
     private const int MAX_GAP_MS = 25;
 
-    // Part of the touchpad width a finger can't cross between two reports: this would be about 2 m/s.
+    // Distance a finger can't cross between two reports: this would be about 2 m/s.
     // Happens when a contact takes the id of another one, or is reported at a wrong position.
-    private const int MAX_STEP_WIDTH_DIVISOR = 8;
+    private const int MAX_STEP_MM = 20;
 
     // List of contacts that exists but that can't be used for the distance calculation yet.
     // There is a delay of RELEASE_FINGERS_THRESHOLD_MS before they can affect the distance.
@@ -82,22 +82,21 @@ public class DistanceManager {
 
         // Checking the longest distance
 
-        var axisX = TouchpadHelper.GetDeivceInfo(currentDevice)?.X;
-        float? width = axisX == null ? null : axisX.Max - axisX.Min;
+        float? unitsPerMm = TouchpadHelper.GetDeivceInfo(currentDevice)?.UnitsPerMm;
         var moves = new List<(Point, bool)>();
         foreach(var newContact in newContacts){
             foreach(var oldContact in oldContacts){
                 if(newContact.ContactId != oldContact.ContactId) continue;
 
                 var move = new Point((float) (newContact.X - oldContact.X) / horizontalScale, newContact.Y - oldContact.Y);
-                if(move.Length() > width / MAX_STEP_WIDTH_DIVISOR) Logger.Debug($"Impossible move ignored: {oldContact} -> {newContact}");
+                if(move.Length() > MAX_STEP_MM * unitsPerMm) Logger.Debug($"Impossible move ignored: {oldContact} -> {newContact}");
                 // If the contact is not trusted, it can't move the cursor
                 else moves.Add((move, _trustedContacts.Contains(newContact.ContactId)));
                 break;
             }
         }
 
-        return _jumpFilter.GetLongestMove(moves, width, elapsed);
+        return _jumpFilter.GetLongestMove(moves, unitsPerMm, elapsed);
     }
 
 
