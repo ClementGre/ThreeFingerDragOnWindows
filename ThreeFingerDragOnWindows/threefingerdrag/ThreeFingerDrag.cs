@@ -17,6 +17,16 @@ public class ThreeFingerDrag{
     private readonly Timer _dragEndTimer = new();
     private bool _isDragging;
     public bool IsDragging => _isDragging;
+
+    // During a drag, the fingers can be lifted for the release delay before the click is released.
+    /// <summary>The fingers have been lifted during a drag, which can still go on.</summary>
+    public event Action FingersLifted;
+    /// <summary>After FingersLifted: the fingers are back on the touchpad, or the drag has ended.</summary>
+    public event Action FingersLiftedEnded;
+    private readonly object _dragEndLock = new(); // The timer runs on another thread
+    private bool _areFingersLifted;
+    private long _dragEndTimerStart;
+
     private bool _isOneFingerDrag; // Whether the drag is continued with the last finger left on the touchpad
 
     public ThreeFingerDrag(){
@@ -129,21 +139,64 @@ public class ThreeFingerDrag{
     }
 
     private void RestartDragEndTimer(){
-        _dragEndTimer.Stop();
-        _dragEndTimer.Interval = GetReleaseDelay();
-        _dragEndTimer.Start();
+        lock(_dragEndLock){
+            SetFingersLifted(false);
+            StartDragEndTimer(RELEASE_FINGERS_THRESHOLD_MS);
+        }
     }
 
+    private void StartDragEndTimer(int delay){
+        _dragEndTimer.Stop();
+        _dragEndTimer.Interval = delay;
+        _dragEndTimer.Start();
+        _dragEndTimerStart = Environment.TickCount64;
+    }
+
+    // The timer runs a first time when the fingers are considered lifted, then once the release delay is over.
     private void OnTimerElapsed(object source, ElapsedEventArgs e){
-        if(_isDragging){
+        lock(_dragEndLock){
+            // The timer may have been restarted while this call was waiting: it will run again.
+            if(!_isDragging || Environment.TickCount64 - _dragEndTimerStart < _dragEndTimer.Interval / 2) return;
+
+            int remainingDelay = GetReleaseDelay() - RELEASE_FINGERS_THRESHOLD_MS;
+            if(!_areFingersLifted && remainingDelay > 0){
+                SetFingersLifted(true);
+                StartDragEndTimer(remainingDelay);
+                return;
+            }
+
             Logger.Info("Drag stopped after the release delay (click up)");
             StopDrag();
         }
     }
 
+    /// <summary>
+    /// Releases the click without waiting for the end of the release delay: applications ignore shortcuts such as
+    /// Ctrl+C while the mouse button is down (issue #86).
+    /// </summary>
+    public void OnKeyPressed(){
+        lock(_dragEndLock){
+            if(!_isDragging || !_areFingersLifted) return;
+
+            Logger.Info("Drag stopped by a key press (click up)");
+            StopDrag();
+        }
+    }
+
+    private void SetFingersLifted(bool areLifted){
+        if(_areFingersLifted == areLifted) return;
+        _areFingersLifted = areLifted;
+        if(areLifted) FingersLifted?.Invoke();
+        else FingersLiftedEnded?.Invoke();
+    }
+
     private void StopDrag(){
-        _isDragging = false;
-        MouseOperations.ThreeFingersDragMouseUp();
+        lock(_dragEndLock){
+            SetFingersLifted(false);
+            if(!_isDragging) return;
+            _isDragging = false;
+            MouseOperations.ThreeFingersDragMouseUp();
+        }
     }
 
     private int GetReleaseDelay(){

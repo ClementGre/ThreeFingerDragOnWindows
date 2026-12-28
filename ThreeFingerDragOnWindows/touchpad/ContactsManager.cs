@@ -15,10 +15,13 @@ public class ContactsManager{
     private readonly IntPtr _hwnd;
     private IntPtr _oldWndProc;
 
+    public KeyPressListener KeyPressListener{ get; }
+
     public ContactsManager(HandlerWindow source){
         _source = source;
 
         _hwnd = WindowNative.GetWindowHandle(_source);
+        KeyPressListener = new KeyPressListener(_hwnd);
         _oldWndProc = Interop.SetWndProc(_hwnd, WindowProcess);
     }
 
@@ -33,6 +36,11 @@ public class ContactsManager{
     private IntPtr WindowProcess(IntPtr hwnd, uint message, IntPtr wParam, IntPtr lParam){
         switch(message){
             case TouchpadHelper.WM_INPUT:
+                if(KeyPressListener.TryRead(lParam, out var isKeyPress)){
+                    if(isKeyPress) _source.OnKeyPressed();
+                    break;
+                }
+
                 var (currentDevice, reports) = TouchpadHelper.ParseInput(lParam);
                 foreach(var (contacts, count, scanTime) in reports) ReceiveTouchpadContacts(currentDevice, contacts, count, scanTime);
                 break;

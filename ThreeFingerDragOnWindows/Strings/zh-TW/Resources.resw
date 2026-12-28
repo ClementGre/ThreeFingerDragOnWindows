@@ -159,7 +159,7 @@
     <value>允許放開手指並重新拖曳而不釋放按鍵</value>
   </data>
   <data name="ThreeFingerDrag_ReleaseAndRestart.Description" xml:space="preserve">
-    <value>放開三指後，若立即使用單指或雙指操作會立刻釋放按鍵；若保持手指離開，按鍵會在短暫延遲後才釋放。此功能可讓你在觸控板上重新調整手指位置而不中斷拖曳。</value>
+    <value>放開三指後，若立即使用單指或雙指操作會立刻釋放按鍵；若保持手指離開，按鍵會在短暫延遲後才釋放。此功能可讓你在觸控板上重新調整手指位置而不中斷拖曳。按下 Ctrl 等鍵會立即釋放點擊。</value>
   </data>
   <data name="ThreeFingerDrag_ReleaseDelay.Header" xml:space="preserve">
     <value>釋放按鍵前的延遲（毫秒）</value>

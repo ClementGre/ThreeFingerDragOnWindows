@@ -159,7 +159,7 @@
     <value>Permettre de lever les doigts et reprendre le glissement sans relâcher le clic</value>
   </data>
   <data name="ThreeFingerDrag_ReleaseAndRestart.Description" xml:space="preserve">
-    <value>Après avoir levé les trois doigts, l'utilisation d'un ou deux doigts relâche instantanément le clic. En revanche, si vous attendez, le clic n'est relâché qu'après un court délai. Cela vous permet de repositionner vos doigts sur le pavé tactile sans interrompre le glissement.</value>
+    <value>Après avoir levé les trois doigts, l'utilisation d'un ou deux doigts relâche instantanément le clic. En revanche, si vous attendez, le clic n'est relâché qu'après un court délai. Cela vous permet de repositionner vos doigts sur le pavé tactile sans interrompre le glissement. Appuyer sur une touche, comme Ctrl, le relâche immédiatement.</value>
   </data>
   <data name="ThreeFingerDrag_ReleaseDelay.Header" xml:space="preserve">
     <value>Délai avant le relâchement du clic (ms)</value>

@@ -159,7 +159,7 @@
     <value>允许抬起手指并继续拖移而不松开按键</value>
   </data>
   <data name="ThreeFingerDrag_ReleaseAndRestart.Description" xml:space="preserve">
-    <value>抬起三指后，若立即使用单指或双指操作会立刻松开按键；若保持手指离开，按键会在短暂延迟后松开。此功能可让你在触摸板上重新调整手指位置而不中断拖移。</value>
+    <value>抬起三指后，若立即使用单指或双指操作会立刻松开按键；若保持手指离开，按键会在短暂延迟后松开。此功能可让你在触摸板上重新调整手指位置而不中断拖移。按下 Ctrl 等键会立即松开点击。</value>
   </data>
   <data name="ThreeFingerDrag_ReleaseDelay.Header" xml:space="preserve">
     <value>松开按键前的延迟（毫秒）</value>

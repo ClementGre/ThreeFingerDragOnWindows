@@ -159,7 +159,7 @@
     <value>指を離してドラッグを再開してもクリックを解除しない</value>
   </data>
   <data name="ThreeFingerDrag_ReleaseAndRestart.Description" xml:space="preserve">
-    <value>3 本の指を離した後、1 本または 2 本の指で操作すると即座にクリックが解除されます。そのまま待った場合は短い遅延の後にクリックが解除されるため、ドラッグを中断せずに指の位置を戻せます。</value>
+    <value>3 本の指を離した後、1 本または 2 本の指で操作すると即座にクリックが解除されます。そのまま待った場合は短い遅延の後にクリックが解除されるため、ドラッグを中断せずに指の位置を戻せます。Ctrl などのキーを押すと、すぐに解除されます。</value>
   </data>
   <data name="ThreeFingerDrag_ReleaseDelay.Header" xml:space="preserve">
     <value>クリック解除までの遅延（ms）</value>

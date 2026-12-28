@@ -28,6 +28,8 @@ public sealed partial class HandlerWindow : Window {
         _app = app;
         _contactsManager = new ContactsManager(this);
         _threeFingersDrag = new ThreeFingerDrag();
+        _threeFingersDrag.FingersLifted += _contactsManager.KeyPressListener.Start;
+        _threeFingersDrag.FingersLiftedEnded += _contactsManager.KeyPressListener.Stop;
         SetTaskbarIconVisible(App.SettingsData.ShowSystemTrayIcon);
 
         // Let the _handlerWindow to be defined in App.xaml.cs before initializing the source
@@ -94,6 +96,8 @@ public sealed partial class HandlerWindow : Window {
 
         _oldContacts = fingers;
     }
+
+    public void OnKeyPressed() => _threeFingersDrag.OnKeyPressed();
 
     private static long Ctms(){
         return new DateTimeOffset(DateTime.UtcNow).ToUnixTimeMilliseconds();

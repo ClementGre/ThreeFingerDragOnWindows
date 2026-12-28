@@ -159,7 +159,7 @@
     <value>Allow releasing fingers and restarting drag without releasing the click</value>
   </data>
   <data name="ThreeFingerDrag_ReleaseAndRestart.Description" xml:space="preserve">
-    <value>After releasing the three fingers, using only one or two fingers will instantly release the click. However, if you hang on, the click will be released only after a short delay. This feature allows you to reposition your fingers on the touchpad without releasing the click.</value>
+    <value>After releasing the three fingers, using only one or two fingers will instantly release the click. However, if you hang on, the click will be released only after a short delay. This feature allows you to reposition your fingers on the touchpad without releasing the click. Pressing a key such as Ctrl releases the click immediately.</value>
   </data>
   <data name="ThreeFingerDrag_ReleaseDelay.Header" xml:space="preserve">
     <value>Delay before click release (ms)</value>
