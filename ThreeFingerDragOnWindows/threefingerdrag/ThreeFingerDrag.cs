@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Timers;
 using ThreeFingerDragEngine.utils;
@@ -25,7 +26,8 @@ public class ThreeFingerDrag{
     public event Action FingersLiftedEnded;
     private readonly object _dragEndLock = new(); // The timer runs on another thread
     private bool _areFingersLifted;
-    private long _dragEndTimerStart;
+    private long _dragEndTimerStart; // Stopwatch timestamp
+    private int _dragEndTimerDelay;
 
     private bool _isOneFingerDrag; // Whether the drag is continued with the last finger left on the touchpad
 
@@ -146,17 +148,29 @@ public class ThreeFingerDrag{
     }
 
     private void StartDragEndTimer(int delay){
+        _dragEndTimerStart = Stopwatch.GetTimestamp();
+        _dragEndTimerDelay = delay;
+        RunDragEndTimer(delay);
+    }
+
+    private void RunDragEndTimer(double interval){
         _dragEndTimer.Stop();
-        _dragEndTimer.Interval = delay;
+        _dragEndTimer.Interval = interval;
         _dragEndTimer.Start();
-        _dragEndTimerStart = Environment.TickCount64;
     }
 
     // The timer runs a first time when the fingers are considered lifted, then once the release delay is over.
     private void OnTimerElapsed(object source, ElapsedEventArgs e){
         lock(_dragEndLock){
-            // The timer may have been restarted while this call was waiting: it will run again.
-            if(!_isDragging || Environment.TickCount64 - _dragEndTimerStart < _dragEndTimer.Interval / 2) return;
+            if(!_isDragging) return;
+
+            // Too early: the timer was restarted while this call was waiting, or it is not precise (about 15 ms).
+            // Always wait again for the remaining time, otherwise the click could never be released.
+            double remainingTime = _dragEndTimerDelay - Stopwatch.GetElapsedTime(_dragEndTimerStart).TotalMilliseconds;
+            if(remainingTime > 0){
+                RunDragEndTimer(Math.Max(1, remainingTime));
+                return;
+            }
 
             int remainingDelay = GetReleaseDelay() - RELEASE_FINGERS_THRESHOLD_MS;
             if(!_areFingersLifted && remainingDelay > 0){

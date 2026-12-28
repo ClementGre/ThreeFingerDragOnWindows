@@ -66,6 +66,8 @@ public partial class App {
             SettingsData.save();
         }
 
+        if(SettingsData.RunElevated && Utils.IsAppRunningAsAdministrator()) StartupManager.RepairElevatedStartup();
+
         if(SettingsData.DidVersionChanged || openOtherSettings){
             Logger.Log("First run detected, or StartupAction not NONE.");
             OpenSettingsWindow(openOtherSettings);

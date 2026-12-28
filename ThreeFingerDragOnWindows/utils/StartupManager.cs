@@ -52,6 +52,26 @@ public static class StartupManager {
         folder.AllTasks.ToList().ForEach(task => folder.DeleteTask(task.Name, false));
         taskService.RootFolder.DeleteFolder("ThreeFingerDragOnWindows", false);
     }
+    /// <summary>
+    /// The path of the app contains its version: after an update, the startup task targets a program that does not exist
+    /// anymore. Registers it again in this case. Requires administrator privileges.
+    /// </summary>
+    public static void RepairElevatedStartup(){
+        try{
+            using TaskService taskService = new TaskService();
+            var folder = taskService.RootFolder.SubFolders.FirstOrDefault(f => f.Name == "ThreeFingerDragOnWindows");
+            if(folder == null || folder.Tasks.Count == 0) return;
+
+            var appPath = Utils.GetAppPath();
+            if(folder.Tasks.Any(task => task.Definition.Actions.OfType<ExecAction>()
+                   .Any(action => string.Equals(action.Path, appPath, StringComparison.OrdinalIgnoreCase)))) return;
+
+            Logger.Log("The elevated startup task targets another version of the app, updating it...");
+            EnableElevatedStartup();
+        } catch(Exception e){
+            Logger.Error($"Could not update the elevated startup task: {e.Message}");
+        }
+    }
     public static bool IsElevatedStartupOn(){
         using TaskService taskService = new TaskService();
         return taskService.RootFolder.SubFolders.Any(folder => folder.Name == "ThreeFingerDragOnWindows" && folder.Tasks.Count != 0);
