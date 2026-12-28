@@ -189,7 +189,7 @@
     <value>最小压力</value>
   </data>
   <data name="ThreeFingerDrag_MinPressure.Description" xml:space="preserve">
-    <value>手指的压力达到此值后才会计入，直到手指抬起。如果触控板会检测到未接触的手指，请设为 1。触控板页面会显示每根手指的压力。设为 0 表示无最小值。</value>
+    <value>手指的压力达到此值后才会计入，直到手指抬起。如果触控板会检测到未接触的手指，请设为 1。如果抬起手指时光标抖动，请调高此值：所有手指的压力都低于此值后，光标便不再移动。触控板页面会显示每根手指的压力。设为 0 表示无最小值。</value>
   </data>
   <data name="ThreeFingerDrag_MouseSpeed.Header" xml:space="preserve">
     <value>光标速度</value>

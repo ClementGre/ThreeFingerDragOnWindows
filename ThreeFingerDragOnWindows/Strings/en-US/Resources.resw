@@ -189,7 +189,7 @@
     <value>Minimum pressure</value>
   </data>
   <data name="ThreeFingerDrag_MinPressure.Description" xml:space="preserve">
-    <value>A finger only counts once it has pressed at least this much, and until it is lifted. Set it to 1 if your touchpad detects fingers that do not touch it. The Touchpad page shows the pressure of each finger. 0 for no minimum.</value>
+    <value>A finger only counts once it has pressed at least this much, and until it is lifted. Set it to 1 if your touchpad detects fingers that do not touch it. Increase it if the cursor wiggles when you lift your fingers: it stops moving once they all press less than this. The Touchpad page shows the pressure of each finger. 0 for no minimum.</value>
   </data>
   <data name="ThreeFingerDrag_MouseSpeed.Header" xml:space="preserve">
     <value>Mouse Speed</value>
