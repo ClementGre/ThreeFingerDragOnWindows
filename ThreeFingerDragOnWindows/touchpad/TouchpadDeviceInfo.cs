@@ -1,5 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
+using ThreeFingerDragEngine.utils;
 
 namespace ThreeFingerDragOnWindows.touchpad;
 
@@ -15,10 +18,38 @@ public class TouchpadDeviceInfo
     
     public IntPtr hid { get; set; }
 
-    // Coordinate space of the contacts, read from the HID report descriptor. Null if it could not be read.
-    public TouchpadAxis X { get; set; }
+    // Width and height below which the size declared by a touchpad is considered wrong.
+    private const double MinWidthMm = 40;
+    private const double MinHeightMm = 20;
 
-    public TouchpadAxis Y { get; set; }
+    // Size assumed for the touchpads that do not report their physical size, or report an impossible one.
+    private const double DefaultWidthMm = 105;
+    private const double DefaultHeightMm = 65;
+
+    private readonly TouchpadAxisEstimator _x = new(MinWidthMm, DefaultWidthMm);
+    private readonly TouchpadAxisEstimator _y = new(MinHeightMm, DefaultHeightMm);
+
+    // Coordinate space of the contacts, read from the HID report descriptor and corrected if it is impossible.
+    // Null while it is unknown.
+    public TouchpadAxis X
+    {
+        get => _x.Axis;
+        set => _x.Declared = value;
+    }
+
+    public TouchpadAxis Y
+    {
+        get => _y.Axis;
+        set => _y.Declared = value;
+    }
+
+    /// <summary>To be called with the contacts of each report, to correct the coordinate ranges that are wrong.</summary>
+    public void ObserveContacts(IReadOnlyCollection<TouchpadContact> contacts)
+    {
+        if (contacts.Count == 0) return;
+        _x.Observe(contacts.Max(c => c.X));
+        _y.Observe(contacts.Max(c => c.Y));
+    }
 
     // What the touchpad declares it can report about each contact, besides its position.
     public bool ReportsPalms { get; set; }
@@ -37,14 +68,9 @@ public class TouchpadDeviceInfo
 
     /// <summary>
     /// Multiplies the cursor speed, so that the same finger movement gives the same cursor movement on
-    /// every touchpad. 1 when the touchpad does not report its physical size.
+    /// every touchpad. Estimated when the touchpad does not report its physical size, 1 when its coordinate range is unknown.
     /// </summary>
-    public float SpeedFactor => X is { LengthMm: > 0 }
-        ? (float) (ReferenceUnitsPerMm * X.LengthMm / (X.Max - X.Min))
-        : 1;
-
-    // Width assumed for the touchpads that do not report their physical size.
-    private const double DefaultWidthMm = 105;
+    public float SpeedFactor => (float) ReferenceUnitsPerMm / UnitsPerMm ?? 1;
 
     /// <summary>
     /// Converts millimeters to the units of the contact coordinates, to use the same distances on every touchpad.
@@ -57,13 +83,14 @@ public class TouchpadDeviceInfo
     /// <summary>The physical size and the coordinate ranges, for the logs.</summary>
     public string DescribeSize()
     {
-        if (X == null || Y == null) return "size not reported";
+        var declared = X == _x.Declared && Y == _y.Declared ? "" : $", declared by the touchpad: {_x.Declared}, {_y.Declared}";
+        if (X == null || Y == null) return "size not reported" + declared;
 
         var size = X.LengthMm > 0 && Y.LengthMm > 0
             ? string.Create(CultureInfo.InvariantCulture, $"{X.LengthMm:0.0} x {Y.LengthMm:0.0} mm")
             : "physical size not reported";
         return string.Create(CultureInfo.InvariantCulture,
-            $"size: {size}, X: {X.Min} to {X.Max}, Y: {Y.Min} to {Y.Max}, speed factor: {SpeedFactor:0.00}");
+            $"size: {size}, X: {X.Min} to {X.Max}, Y: {Y.Min} to {Y.Max}, speed factor: {SpeedFactor:0.00}{declared}");
     }
 
     /// <summary>What is reported about each contact, for the logs.</summary>

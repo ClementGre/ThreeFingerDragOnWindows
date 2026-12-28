@@ -30,6 +30,8 @@ public sealed partial class TouchpadView {
     private int _seenMaxX = 1600;
     private int _seenMaxY = 1000;
 
+    private (TouchpadAxis, TouchpadAxis) _shownAxes;
+
     public TouchpadView(){
         InitializeComponent();
         _releaseTimer.Tick += (_, _) => {
@@ -51,17 +53,13 @@ public sealed partial class TouchpadView {
         _contacts = contacts;
         _minPressure = minPressure;
         foreach(var contact in contacts){
-            if(_device?.X == null && contact.X > _seenMaxX){
-                _seenMaxX = contact.X;
-                Resize();
-            }
-            if(_device?.Y == null && contact.Y > _seenMaxY){
-                _seenMaxY = contact.Y;
-                Resize();
-            }
+            _seenMaxX = Math.Max(_seenMaxX, contact.X);
+            _seenMaxY = Math.Max(_seenMaxY, contact.Y);
         }
 
-        DrawFingers();
+        // The ranges can change while the touchpad is used, if they are estimated.
+        if(_shownAxes != (AxisX, AxisY)) Resize();
+        else DrawFingers();
         _releaseTimer.Stop();
         _releaseTimer.Start();
     }
@@ -75,7 +73,7 @@ public sealed partial class TouchpadView {
 
     private void Resize(){
         if(Area.ActualWidth <= 0 || Area.ActualHeight <= 0) return;
-        var (x, y) = (AxisX, AxisY);
+        var (x, y) = _shownAxes = (AxisX, AxisY);
         // The physical size gives the true shape: the two axes can have different resolutions.
         var ratio = x.LengthMm > 0 && y.LengthMm > 0
             ? y.LengthMm / x.LengthMm

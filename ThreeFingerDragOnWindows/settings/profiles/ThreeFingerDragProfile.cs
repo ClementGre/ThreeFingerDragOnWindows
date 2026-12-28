@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using ThreeFingerDragOnWindows.touchpad;
 using ThreeFingerDragOnWindows.utils;
 
@@ -81,8 +82,21 @@ public class ThreeFingerDragProfile{
 
     public bool IsAssociatedWith(string programPath){
         return SmartSwitchingEnabled && programPath != null
-            && AssociatedPrograms.Any(p => string.Equals(p, programPath, StringComparison.OrdinalIgnoreCase));
+            && AssociatedPrograms.Any(p => IsSameProgram(p, programPath));
     }
+
+    /// <summary>
+    /// Compares two program paths without their version numbers: the folder of some programs contains their version,
+    /// such as the Store apps, and changes with each update.
+    /// </summary>
+    public static bool IsSameProgram(string path, string otherPath){
+        return string.Equals(WithoutVersions(path), WithoutVersions(otherPath), StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static string WithoutVersions(string path) => VersionRegex.Replace(path, "*");
+
+    // At least two numbers separated by dots, such as 1.0.9164
+    private static readonly Regex VersionRegex = new(@"\d+(\.\d+)+", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     /// <summary>Copies every setting. Program associations are copied too.</summary>
     public ThreeFingerDragProfile Duplicate(string name){

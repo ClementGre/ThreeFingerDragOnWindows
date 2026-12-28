@@ -39,11 +39,6 @@ public class JumpFilter{
         _held = null;
     }
 
-    /// <summary>To be called when the movement since the last contacts is unknown.</summary>
-    public void Skip(){
-        _held = null;
-    }
-
     /// <param name="moves">Move of each finger, and whether this finger can move the cursor</param>
     /// <param name="unitsPerMm">Resolution of the touchpad, null if unknown</param>
     /// <param name="elapsed">Duration of these moves in ms</param>

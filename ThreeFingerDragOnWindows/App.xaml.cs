@@ -58,7 +58,6 @@ public partial class App {
                         break;
                     case SettingsData.StartupActionType.DISABLE_ELEVATED_STARTUP :
                         StartupManager.DisableElevatedStartup();
-                        _ = StartupManager.EnableUnelevatedStartup();
                         break;
                 }
             }
@@ -71,7 +70,9 @@ public partial class App {
         if(SettingsData.DidVersionChanged || openOtherSettings){
             Logger.Log("First run detected, or StartupAction not NONE.");
             OpenSettingsWindow(openOtherSettings);
-            Utils.runOnMainThreadAfter(3000, () => HandlerWindow = new HandlerWindow(this));
+            // Created now, as the app exits when its last window is closed. Only listening to the touchpad is delayed,
+            // as it used to fail while the settings window was opening.
+            HandlerWindow = new HandlerWindow(this, 1000);
         } else{
             HandlerWindow = new HandlerWindow(this);
         }

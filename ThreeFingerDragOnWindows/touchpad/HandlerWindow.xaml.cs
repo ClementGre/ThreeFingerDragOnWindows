@@ -20,7 +20,8 @@ public sealed partial class HandlerWindow : Window {
     public bool TouchpadExists;
     public bool InputReceiverInstalled;
 
-    public HandlerWindow(App app){
+    /// <param name="inputDelayMs">Time to wait before listening to the touchpad</param>
+    public HandlerWindow(App app, int inputDelayMs = 100){
         Logger.Log("Starting HandlerWindow...");
         InitializeComponent();
         TaskbarIcon.ToolTipText = Localization.Get("Taskbar_Tooltip");
@@ -33,7 +34,7 @@ public sealed partial class HandlerWindow : Window {
         SetTaskbarIconVisible(App.SettingsData.ShowSystemTrayIcon);
 
         // Let the _handlerWindow to be defined in App.xaml.cs before initializing the source
-        Utils.runOnMainThreadAfter(100, () => {
+        Utils.runOnMainThreadAfter(inputDelayMs, () => {
             _contactsManager.InitializeSource();
         });
 

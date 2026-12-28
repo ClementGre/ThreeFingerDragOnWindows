@@ -104,8 +104,6 @@ internal static class TouchpadHelper {
 
     private static TouchpadAxis ToAxis(HIDP_VALUE_CAPS cap)
     {
-        if (cap.LogicalMax <= cap.LogicalMin) return null;
-
         // HID units: 0x11 is centimeters, 0x13 is inches. The exponent is a signed 4 bits number.
         double unitMm = cap.Units switch { 0x11 => 10, 0x13 => 25.4, _ => 0 };
         var exponent = (int)(cap.UnitsExp & 0xF);
@@ -538,6 +536,8 @@ internal static class TouchpadHelper {
                 reports.Add(ParseReport(valueCaps, deviceInfo, preparsedDataPointer,
                     IntPtr.Add(rawHidRawDataPointer, (int) rawInput.Hid.dwSizeHid * i), rawInput.Hid.dwSizeHid));
             }
+
+            foreach(var (contacts, _, _) in reports) deviceInfo?.ObserveContacts(contacts);
 
             LogOnce(LogLevel.Info, $"First input received from touchpad {currentDevice} ({deviceInfo?.deviceId ?? "unknown"}): " +
                                    $"{rawInput.Hid.dwCount} report(s) of {rawInput.Hid.dwSizeHid} bytes", $"{currentDevice} first");

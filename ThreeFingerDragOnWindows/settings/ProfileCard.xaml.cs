@@ -114,6 +114,8 @@ public sealed partial class ProfileCard : UserControl{
 
     private void AddProgram(string path){
         if(Profile.AssociatedPrograms.Contains(path, StringComparer.OrdinalIgnoreCase)) return;
+        // Replaces the path of another version of this program.
+        Profile.AssociatedPrograms.RemoveAll(p => ThreeFingerDragProfile.IsSameProgram(p, path));
         Profile.AssociatedPrograms.Add(path);
         App.SettingsData.SaveAssociations();
     }

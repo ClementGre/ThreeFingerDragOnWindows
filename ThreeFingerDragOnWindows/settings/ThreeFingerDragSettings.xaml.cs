@@ -43,6 +43,14 @@ public sealed partial class ThreeFingerDragSettings : INotifyPropertyChanged{
     }
 
 
+    /// <summary>A NumberBox gives NaN when it is emptied: its previous value is shown again.</summary>
+    private bool TryGetNumber(double value, string propertyName, out int number){
+        number = double.IsNaN(value) ? 0 : (int) value;
+        if(!double.IsNaN(value)) return true;
+        OnPropertyChanged(propertyName);
+        return false;
+    }
+
     public bool EnabledProperty {
         get{ return _profile.ThreeFingerDrag; }
         set{ _profile.ThreeFingerDrag = value; }
@@ -58,9 +66,11 @@ public sealed partial class ThreeFingerDragSettings : INotifyPropertyChanged{
         set{ _profile.ThreeFingerDragAllowReleaseAndRestart = value; }
     }
 
-    public int ReleaseDelayProperty {
+    public double ReleaseDelayProperty {
         get{ return _profile.ThreeFingerDragReleaseDelay; }
-        set{ _profile.ThreeFingerDragReleaseDelay = value; }
+        set{
+            if(TryGetNumber(value, nameof(ReleaseDelayProperty), out var number)) _profile.ThreeFingerDragReleaseDelay = number;
+        }
     }
 
     public bool AllowOneFingerProperty {
@@ -68,11 +78,12 @@ public sealed partial class ThreeFingerDragSettings : INotifyPropertyChanged{
         set{ _profile.ThreeFingerDragAllowOneFinger = value; }
     }
 
-    public int OneFingerMinSpeedProperty {
+    public double OneFingerMinSpeedProperty {
         get{ return _profile.ThreeFingerDragOneFingerMinSpeed; }
         set{
-            if(_profile.ThreeFingerDragOneFingerMinSpeed != value){
-                _profile.ThreeFingerDragOneFingerMinSpeed = value;
+            if(!TryGetNumber(value, nameof(OneFingerMinSpeedProperty), out var number)) return;
+            if(_profile.ThreeFingerDragOneFingerMinSpeed != number){
+                _profile.ThreeFingerDragOneFingerMinSpeed = number;
                 OnPropertyChanged(nameof(OneFingerMinSpeedProperty));
             }
         }
@@ -81,48 +92,52 @@ public sealed partial class ThreeFingerDragSettings : INotifyPropertyChanged{
     public ObservableCollection<MouseSpeedSettings> MouseSpeedSettingItems =>
         new(TouchpadHelper.GetAllDeivceInfos().Select(device => new MouseSpeedSettings(_profile, device)));
 
-    public int CursorAveragingProperty {
+    public double CursorAveragingProperty {
         get{ return _profile.ThreeFingerDragCursorAveraging; }
         set{
-            if(_profile.ThreeFingerDragCursorAveraging != value){
-                _profile.ThreeFingerDragCursorAveraging = value;
+            if(!TryGetNumber(value, nameof(CursorAveragingProperty), out var number)) return;
+            if(_profile.ThreeFingerDragCursorAveraging != number){
+                _profile.ThreeFingerDragCursorAveraging = number;
             }
         }
     }
 
-    public int StartDragThresholdProperty {
+    public double StartDragThresholdProperty {
         get{ return _profile.ThreeFingerDragStartThreshold; }
         set{
-            if(_profile.ThreeFingerDragStartThreshold != value){
-                _profile.ThreeFingerDragStartThreshold = value;
+            if(!TryGetNumber(value, nameof(StartDragThresholdProperty), out var number)) return;
+            if(_profile.ThreeFingerDragStartThreshold != number){
+                _profile.ThreeFingerDragStartThreshold = number;
                 OnPropertyChanged(nameof(StartDragThresholdProperty));
 
-                if(value < _profile.ThreeFingerDragStopThreshold){
-                    _profile.ThreeFingerDragStopThreshold = value;
+                if(number < _profile.ThreeFingerDragStopThreshold){
+                    _profile.ThreeFingerDragStopThreshold = number;
                     OnPropertyChanged(nameof(StopDragThresholdProperty));
                 }
             }
         }
     }
-    public int StopDragThresholdProperty {
+    public double StopDragThresholdProperty {
         get{ return _profile.ThreeFingerDragStopThreshold; }
         set{
-            if(_profile.ThreeFingerDragStopThreshold != value){
-                _profile.ThreeFingerDragStopThreshold = value;
+            if(!TryGetNumber(value, nameof(StopDragThresholdProperty), out var number)) return;
+            if(_profile.ThreeFingerDragStopThreshold != number){
+                _profile.ThreeFingerDragStopThreshold = number;
                 OnPropertyChanged(nameof(StopDragThresholdProperty));
 
-                if(value > _profile.ThreeFingerDragStartThreshold){
-                    _profile.ThreeFingerDragStartThreshold = value;
+                if(number > _profile.ThreeFingerDragStartThreshold){
+                    _profile.ThreeFingerDragStartThreshold = number;
                     OnPropertyChanged(nameof(StartDragThresholdProperty));
                 }
             }
         }
     }
-    public int MaxFingerMoveDistanceProperty {
+    public double MaxFingerMoveDistanceProperty {
         get{ return _profile.ThreeFingerDragMaxFingerMoveDistance; }
         set{
-            if(_profile.ThreeFingerDragMaxFingerMoveDistance != value){
-                _profile.ThreeFingerDragMaxFingerMoveDistance = value;
+            if(!TryGetNumber(value, nameof(MaxFingerMoveDistanceProperty), out var number)) return;
+            if(_profile.ThreeFingerDragMaxFingerMoveDistance != number){
+                _profile.ThreeFingerDragMaxFingerMoveDistance = number;
                 OnPropertyChanged(nameof(MaxFingerMoveDistanceProperty));
             }
         }

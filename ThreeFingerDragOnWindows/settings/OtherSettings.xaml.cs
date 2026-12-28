@@ -72,7 +72,11 @@ public sealed partial class OtherSettings{
     }
 
     private void DetectionInterval_ValueChanged(NumberBox sender, NumberBoxValueChangedEventArgs args){
-        if(double.IsNaN(args.NewValue) || (int) args.NewValue == App.SettingsData.DetectionInterval) return;
+        if(double.IsNaN(args.NewValue)){ // The box was emptied: shows the previous value again
+            sender.Value = App.SettingsData.DetectionInterval;
+            return;
+        }
+        if((int) args.NewValue == App.SettingsData.DetectionInterval) return;
 
         App.SettingsData.DetectionInterval = (int) args.NewValue;
         App.SettingsData.save();
@@ -212,9 +216,8 @@ public sealed partial class OtherSettings{
                         false); // The settings will be changed after the restart, with the settings StartupAction
 
                     if(!App.RestartElevated(SettingsData.StartupActionType.ENABLE_ELEVATED_RUN_WITH_STARTUP)){
-                        StartupManager.DisableUnelevatedStartup()
-                            .ContinueWith(_ => DispatcherQueue.TryEnqueue(UpdateStartupStatus));
-                        RunElevated.IsOn = true;
+                        // The user declined: nothing changes, the unelevated startup task stays enabled.
+                        RunElevated.IsOn = false;
                     }
                 } else{
                     App.SettingsData.save();

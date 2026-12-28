@@ -10,10 +10,6 @@ namespace ThreeFingerDragOnWindows.threefingerdrag;
 
 public class DistanceManager {
 
-    // The touchpad sends contacts about every 10ms. After a longer gap, the fingers may have been lifted and put back
-    // elsewhere: the distance since the last contacts is not a movement.
-    private const int MAX_GAP_MS = 25;
-
     // Distance a finger can't cross between two reports: this would be about 2 m/s.
     // Happens when a contact takes the id of another one, or is reported at a wrong position.
     private const int MAX_STEP_MM = 20;
@@ -73,11 +69,6 @@ public class DistanceManager {
                 // Contact is new
                 _quarantineContacts.Add(newContact.ContactId, Ctms());
             }
-        }
-
-        if(elapsed > MAX_GAP_MS){
-            _jumpFilter.Skip();
-            return (Point.Empty, elapsed, 0);
         }
 
         // Checking the longest distance
