@@ -95,6 +95,8 @@
     <None Remove="Assets\WideTile.scale-400.png" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Only used by the README -->
+    <Content Remove="Assets\Screenshot-*.png" />
     <Content Include="Assets\icon.ico" />
   </ItemGroup>
   <ItemGroup>

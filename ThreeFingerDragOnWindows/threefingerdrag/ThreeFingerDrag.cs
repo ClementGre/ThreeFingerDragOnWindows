@@ -77,6 +77,10 @@ public class ThreeFingerDrag{
         Logger.Debug("Fingers: " + fingersCount + ", original: " + originalFingersCount + ", moving: " +
                    shortDelayMovingFingersCount + "/" + longDelayMovingFingersCount + ", dist: " + longestDist2D);
 
+        // Three fingers are back in time: the drag must not end while they are on the touchpad. When they have new ids,
+        // they are only counted as original fingers once they have moved enough.
+        if(_isDragging && fingersCount == 3 && originalFingersCount <= 1 && isAnyFingerPressed) RestartDragEndTimer();
+
         if(fingersCount >= 3 && areContactsIdsCommons && longDelayMovingFingersCount == 3 &&
            originalFingersCount == 3 && !_isDragging){
             // Start dragging

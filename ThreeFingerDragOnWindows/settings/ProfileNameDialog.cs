@@ -5,7 +5,6 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using ThreeFingerDragOnWindows.settings.profiles;
 using ThreeFingerDragOnWindows.utils;
-using WinUICommunity;
 
 namespace ThreeFingerDragOnWindows.settings;
 
@@ -35,6 +34,6 @@ internal static class ProfileNameDialog{
         textBox.TextChanged += (_, _) => Validate();
         Validate();
 
-        return await dialog.ShowAsyncDraggable() == ContentDialogResult.Primary ? textBox.Text.Trim() : null;
+        return await dialog.ShowIfNoneOpenAsync() == ContentDialogResult.Primary ? textBox.Text.Trim() : null;
     }
 }

@@ -120,7 +120,7 @@
                                 <wuc:SettingsCard x:Uid="ThreeFingerDrag_MouseSpeed"
                                                   IsEnabled="{Binding ElementName=CursorMove, Path=IsOn}">
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="10">
-                                        <!-- Slider -->
+                                        <!-- Slider: only covers the usual speeds, higher ones can be typed in the NumberBox -->
                                         <Slider MinWidth="200"
                                                 StepFrequency="1"
                                                 Maximum="400"

@@ -9,7 +9,6 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using ThreeFingerDragOnWindows.settings.profiles;
 using ThreeFingerDragOnWindows.utils;
-using WinUICommunity;
 
 namespace ThreeFingerDragOnWindows.settings;
 
@@ -196,7 +195,7 @@ public class SettingsData
                             Content = Localization.Get("Dialog_StartupFixContent"),
                             CloseButtonText = Localization.Get("Common_Ok")
                         };
-                        dialog.ShowAsyncDraggable();
+                        _ = dialog.ShowIfNoneOpenAsync();
                     });
                 }
             }

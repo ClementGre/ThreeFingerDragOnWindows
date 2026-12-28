@@ -14,7 +14,6 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using ThreeFingerDragOnWindows.utils;
 using WinRT.Interop;
-using WinUICommunity;
 
 namespace ThreeFingerDragOnWindows.settings;
 
@@ -220,8 +219,12 @@ public sealed partial class OtherSettings{
                         RunElevated.IsOn = false;
                     }
                 } else{
-                    App.SettingsData.save();
-                    App.RestartElevated();
+                    if(!App.RestartElevated()){
+                        // The user declined: otherwise, the prompt would be shown again at each launch.
+                        setRunElevatedProperty(false);
+                        App.SettingsData.save();
+                        RunElevated.IsOn = false;
+                    }
                 }
             } else{
                 if(DoRunAtStartup){
@@ -377,7 +380,7 @@ public sealed partial class OtherSettings{
             CloseButtonText = Localization.Get("Profile_Cancel"),
             DefaultButton = ContentDialogButton.Close
         };
-        return await dialog.ShowAsyncDraggable() == ContentDialogResult.Primary;
+        return await dialog.ShowIfNoneOpenAsync() == ContentDialogResult.Primary;
     }
 
     /// <summary>Applies the settings everywhere. The app restarts if the language changed.</summary>

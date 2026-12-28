@@ -41,6 +41,7 @@ public static class Logger{
     private static readonly Queue<LogEntry> _events = new();
     private static readonly Queue<LogEntry> _debug = new();
     private static long _sequence;
+    private static readonly string _userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
 
     private static bool RecordsDebug => App.SettingsData?.RecordLogs ?? false;
 
@@ -68,6 +69,8 @@ public static class Logger{
     private static void Add(LogLevel level, string message, string file, bool startsReport = false){
         // "C:\...\TouchpadHelper.cs" or "...\HandlerWindow.xaml.cs" -> the class name
         var source = Path.GetFileName(file).Split('.')[0];
+        // Paths are logged in a few places: keep the Windows user name out of the logs, which are meant to be shared.
+        if(_userProfile.Length > 0) message = message.Replace(_userProfile, "%USERPROFILE%", StringComparison.OrdinalIgnoreCase);
         lock(_lock){
             var buffer = level == LogLevel.Debug ? _debug : _events;
             if(buffer.Count >= (level == LogLevel.Debug ? MaxDebugCount : MaxEventCount)) buffer.Dequeue();
@@ -93,11 +96,8 @@ public static class Logger{
     }
 
     public static Task ExportLogsAsync(string path, string header){
-        // Paths are logged in a few places: keep the Windows user name out of the shared file.
-        var userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         var lines = new[]{ header, "" }.Concat(GetEntries().Select(e =>
-            (e.StartsReport ? Environment.NewLine : "") +
-            e.ToString().Replace(userProfile, "%USERPROFILE%", StringComparison.OrdinalIgnoreCase)));
+            (e.StartsReport ? Environment.NewLine : "") + e));
         return File.WriteAllLinesAsync(path, lines);
     }
 }

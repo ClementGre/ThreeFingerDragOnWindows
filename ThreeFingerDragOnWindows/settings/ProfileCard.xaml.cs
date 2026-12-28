@@ -5,7 +5,6 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using ThreeFingerDragOnWindows.settings.profiles;
 using ThreeFingerDragOnWindows.utils;
-using WinUICommunity;
 
 namespace ThreeFingerDragOnWindows.settings;
 
@@ -107,7 +106,7 @@ public sealed partial class ProfileCard : UserControl{
             DefaultButton = ContentDialogButton.Primary
         };
 
-        if(await dialog.ShowAsyncDraggable() == ContentDialogResult.Primary && list.SelectedItem is string path){
+        if(await dialog.ShowIfNoneOpenAsync() == ContentDialogResult.Primary && list.SelectedItem is string path){
             AddProgram(path);
         }
     }
@@ -154,6 +153,6 @@ public sealed partial class ProfileCard : UserControl{
             CloseButtonText = Localization.Get("Profile_Cancel"),
             DefaultButton = ContentDialogButton.Close
         };
-        if(await dialog.ShowAsyncDraggable() == ContentDialogResult.Primary) App.SettingsData.RemoveProfile(Profile);
+        if(await dialog.ShowIfNoneOpenAsync() == ContentDialogResult.Primary) App.SettingsData.RemoveProfile(Profile);
     }
 }
