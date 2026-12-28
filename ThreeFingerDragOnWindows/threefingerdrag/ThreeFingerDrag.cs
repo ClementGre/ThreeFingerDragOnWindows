@@ -32,10 +32,10 @@ public class ThreeFingerDrag{
         bool hasFingersReleased = elapsed > RELEASE_FINGERS_THRESHOLD_MS;
         Logger.Debug($"Contacts: {string.Join(", ", oldContacts)} -> {string.Join(", ", contacts)} after {elapsed} ms");
 
-        (_, Point longestDistDelta, float longestDist2D) =
+        (Point longestDistDelta, int moveDuration, float longestDist2D) =
             _distanceManager.GetLongestDist2D(currentDevice, oldContacts, contacts, (int) elapsed, hasFingersReleased);
         int maxMoveDistance = App.SettingsData.ActiveProfile.ThreeFingerDragMaxFingerMoveDistance;
-        bool isMoveTooLarge = maxMoveDistance != 0 && longestDist2D > maxMoveDistance;
+        bool isMoveTooLarge = maxMoveDistance != 0 && longestDistDelta.Length() > maxMoveDistance;
 
         if(hasFingersReleased) _recentMovement.Clear();
         else _recentMovement.Add(isMoveTooLarge ? Point.Empty : longestDistDelta, (int)elapsed);
@@ -83,7 +83,7 @@ public class ThreeFingerDrag{
                 if(isMoveTooLarge){
                     Logger.Debug("Move discarded, too large: (" + longestDistDelta.x + ", " + longestDistDelta.y + ")");
                 } else if(!longestDistDelta.IsNull()){
-                    Point delta = DistanceManager.ApplySpeedAndAcc(currentDevice, longestDistDelta, (int)elapsed);
+                    Point delta = DistanceManager.ApplySpeedAndAcc(currentDevice, longestDistDelta, moveDuration);
                     Logger.Debug("Move to average: (" + longestDistDelta.x + ", " + longestDistDelta.y + ")");
                     if(App.SettingsData.ActiveProfile.ThreeFingerDragCursorAveraging > 1){
                         _averagingX += delta.x;

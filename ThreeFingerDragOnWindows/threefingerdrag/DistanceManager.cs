@@ -22,7 +22,8 @@ public class DistanceManager {
     // There is a delay of RELEASE_FINGERS_THRESHOLD_MS before they can affect the distance.
     private Dictionary<int, long> _quarantineContacts = new();
     private List<int> _trustedContacts = new();
-    private readonly HorizontalJumpFilter _jumpFilter = new();
+    private readonly HorizontalJumpFilter _horizontalJumpFilter = new();
+    private readonly JumpFilter _jumpFilter = new();
 
     /// <summary>
     /// Find the longest distance between two TouchpadContact of same ID.
@@ -33,25 +34,22 @@ public class DistanceManager {
     /// <param name="newContacts">Second contacts list</param>
     /// <param name="elapsed">Time in ms between the two lists</param>
     /// <param name="hasFingersReleased">Whether if fingers has been released and replaced on the touchpad</param>
-    /// <returns>(ID of the TouchpadContact, Point distance (in x and y), 2D distance)</returns>
-    public (int, Point, float) GetLongestDist2D(IntPtr currentDevice, TouchpadContact[] oldContacts, TouchpadContact[] newContacts, int elapsed, bool hasFingersReleased){
+    /// <returns>(Point distance (in x and y) for the cursor, duration of this move in ms, 2D distance including the jumps that do not move the cursor)</returns>
+    public (Point, int, float) GetLongestDist2D(IntPtr currentDevice, TouchpadContact[] oldContacts, TouchpadContact[] newContacts, int elapsed, bool hasFingersReleased){
         if(hasFingersReleased){
             _quarantineContacts.Clear();
             _trustedContacts.Clear();
+            _horizontalJumpFilter.Reset();
             _jumpFilter.Reset();
-            return (0, new Point(0, 0), 0);
+            return (Point.Empty, elapsed, 0);
         }
-
-        float longestDist2D = 0;
-        int longestDistId = 0;
-        Point longestDistPoint = Point.Empty;
 
         // Fingers that are too light don't move the cursor. They go through the quarantine again once pressed,
         // as the position of a finger is not stable while it is being put down.
         int minPressure = GetCursorConfig(currentDevice).MinPressure;
         newContacts = newContacts.Where(c => c.IsPressed(minPressure)).ToArray();
 
-        int horizontalScale = _jumpFilter.GetScale(currentDevice, oldContacts, newContacts);
+        int horizontalScale = _horizontalJumpFilter.GetScale(currentDevice, oldContacts, newContacts);
 
         // Quarantine system
 
@@ -76,36 +74,29 @@ public class DistanceManager {
             }
         }
 
-        if(elapsed > MAX_GAP_MS) return (0, Point.Empty, 0);
+        if(elapsed > MAX_GAP_MS){
+            _jumpFilter.Skip();
+            return (Point.Empty, elapsed, 0);
+        }
 
         // Checking the longest distance
 
         var axisX = TouchpadHelper.GetDeivceInfo(currentDevice)?.X;
-        float maxStep = axisX == null ? float.MaxValue : (float) (axisX.Max - axisX.Min) / MAX_STEP_WIDTH_DIVISOR;
+        float? width = axisX == null ? null : axisX.Max - axisX.Min;
+        var moves = new List<(Point, bool)>();
         foreach(var newContact in newContacts){
-            // If the contact is not trusted, skip it
-            if(!_trustedContacts.Contains(newContact.ContactId)) continue;
-            
             foreach(var oldContact in oldContacts){
                 if(newContact.ContactId != oldContact.ContactId) continue;
 
                 var move = new Point((float) (newContact.X - oldContact.X) / horizontalScale, newContact.Y - oldContact.Y);
-                float dist2D = move.Length();
-                if(dist2D > maxStep){
-                    Logger.Debug($"Impossible move ignored: {oldContact} -> {newContact}");
-                    break;
-                }
-                if(dist2D > longestDist2D){
-                    longestDist2D = dist2D;
-                    longestDistId = newContact.ContactId;
-                    longestDistPoint = move;
-                }
-
+                if(move.Length() > width / MAX_STEP_WIDTH_DIVISOR) Logger.Debug($"Impossible move ignored: {oldContact} -> {newContact}");
+                // If the contact is not trusted, it can't move the cursor
+                else moves.Add((move, _trustedContacts.Contains(newContact.ContactId)));
                 break;
             }
         }
 
-        return (longestDistId, longestDistPoint, longestDist2D);
+        return _jumpFilter.GetLongestMove(moves, width, elapsed);
     }
 
 
