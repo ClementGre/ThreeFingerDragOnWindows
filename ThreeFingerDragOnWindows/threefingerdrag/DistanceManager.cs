@@ -44,10 +44,11 @@ public class DistanceManager {
             return (Point.Empty, elapsed, 0);
         }
 
-        // Fingers that are too light don't move the cursor. They go through the quarantine again once pressed,
+        // Fingers that have never been pressed enough don't move the cursor. They go through the quarantine once pressed,
         // as the position of a finger is not stable while it is being put down.
+        // When all of them are light, they are being lifted and can slide.
         int minPressure = GetCursorConfig(currentDevice).MinPressure;
-        newContacts = newContacts.Where(c => c.IsPressed(minPressure)).ToArray();
+        newContacts = newContacts.Any(c => c.IsPressed(minPressure)) ? newContacts.Where(c => c.HasBeenPressed).ToArray() : [];
 
         int horizontalScale = _horizontalJumpFilter.GetScale(currentDevice, oldContacts, newContacts);
 

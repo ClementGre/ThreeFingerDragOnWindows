@@ -11,8 +11,11 @@ public struct TouchpadContact : IEquatable<TouchpadContact> {
     /// <summary>The touchpad reports that this contact is not a finger. Always false if it can't tell.</summary>
     public bool IsPalm{ get; init; }
 
-    /// <summary>False if the touchpad reports that the contact is not on its surface. Only used for display.</summary>
+    /// <summary>False if the touchpad reports that the contact is not on its surface.</summary>
     public bool IsTouching{ get; init; } = true;
+
+    /// <summary>Whether this finger has reached the minimum pressure since it was put down: see PressedFingers.</summary>
+    public bool HasBeenPressed{ get; init; }
 
     // Raw values, null when the touchpad does not report them.
     public int? Width{ get; init; }

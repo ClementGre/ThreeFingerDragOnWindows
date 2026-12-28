@@ -189,7 +189,7 @@
     <value>Pression minimale</value>
   </data>
   <data name="ThreeFingerDrag_MinPressure.Description" xml:space="preserve">
-    <value>Les doigts qui appuient moins que cela ne peuvent ni démarrer un glissement ni déplacer le curseur. Ils n'arrêtent pas un glissement déjà commencé. Choisissez 1 si votre pavé tactile détecte des doigts qui ne le touchent pas. La page Pavé tactile affiche la pression de chaque doigt. 0 pour ne pas avoir de minimum.</value>
+    <value>Un doigt ne compte qu'une fois qu'il a appuyé au moins autant, et jusqu'à ce qu'il soit levé. Choisissez 1 si votre pavé tactile détecte des doigts qui ne le touchent pas. La page Pavé tactile affiche la pression de chaque doigt. 0 pour ne pas avoir de minimum.</value>
   </data>
   <data name="ThreeFingerDrag_MouseSpeed.Header" xml:space="preserve">
     <value>Vitesse du curseur</value>

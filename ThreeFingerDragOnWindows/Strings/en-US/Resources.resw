@@ -189,7 +189,7 @@
     <value>Minimum pressure</value>
   </data>
   <data name="ThreeFingerDrag_MinPressure.Description" xml:space="preserve">
-    <value>Fingers pressing less than this can't start a drag nor move the cursor. They don't stop a drag that has already started. Set it to 1 if your touchpad detects fingers that do not touch it. The Touchpad page shows the pressure of each finger. 0 for no minimum.</value>
+    <value>A finger only counts once it has pressed at least this much, and until it is lifted. Set it to 1 if your touchpad detects fingers that do not touch it. The Touchpad page shows the pressure of each finger. 0 for no minimum.</value>
   </data>
   <data name="ThreeFingerDrag_MouseSpeed.Header" xml:space="preserve">
     <value>Mouse Speed</value>

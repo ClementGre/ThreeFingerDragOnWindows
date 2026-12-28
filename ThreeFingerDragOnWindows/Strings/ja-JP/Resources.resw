@@ -189,7 +189,7 @@
     <value>最小圧力</value>
   </data>
   <data name="ThreeFingerDrag_MinPressure.Description" xml:space="preserve">
-    <value>この圧力を下回る指では、ドラッグの開始やカーソルの移動ができません。すでに開始したドラッグは停止しません。触れていない指をタッチパッドが検出する場合は 1 に設定してください。各指の圧力はタッチパッドのページに表示されます。0 では最小値なしになります。</value>
+    <value>指は、一度この圧力に達してから離れるまでの間だけ認識されます。触れていない指をタッチパッドが検出する場合は 1 に設定してください。各指の圧力はタッチパッドのページに表示されます。0 では最小値なしになります。</value>
   </data>
   <data name="ThreeFingerDrag_MouseSpeed.Header" xml:space="preserve">
     <value>カーソル速度</value>
